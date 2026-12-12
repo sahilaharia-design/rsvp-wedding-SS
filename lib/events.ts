@@ -3,7 +3,7 @@
 export type EventId = 'bloom' | 'promise' | 'romance' | 'legacy'
 export type VenueId = 'ramada' | 'victoria'
 
-export const VENUES: Record<VenueId, { name: string; short: string; address: string; maps: string }> = {
+export const VENUES: Record<VenueId, { name: string; short: string; address: string; maps: string; listedAs?: string }> = {
   ramada: {
     name: 'Ramada by Wyndham',
     short: 'Ramada, Pitampura',
@@ -13,8 +13,9 @@ export const VENUES: Record<VenueId, { name: string; short: string; address: str
   victoria: {
     name: 'Club Victoria by Kawatra',
     short: 'Club Victoria, Pitampura',
+    listedAs: 'The Sherioan by Kawatra',
     address: 'Adjacent to D.C.P. Office, near Keshav Mahavidyalaya, Pitampura, New Delhi 110034',
-    maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Club Victoria by Kawatra, near Keshav Mahavidyalaya, Pitampura, New Delhi 110034')}`,
+    maps: 'https://maps.app.goo.gl/Mb8VHZ3NHj6famhPA',
   },
 }
 

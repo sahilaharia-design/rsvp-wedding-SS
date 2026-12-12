@@ -21,9 +21,8 @@ export default function PhotoLove() {
         >
           <button type="button" onClick={() => setTaps((n) => n + 1)} aria-label={t.phTap}
             className="block w-full bg-white p-2 rounded-md shadow-[0_18px_40px_rgba(58,15,34,0.28)] active:scale-[0.97] transition-transform">
-            <span className="relative block w-full aspect-[3/4] overflow-hidden rounded-sm" style={{ background: 'linear-gradient(170deg,#ff3d6e,#ff9a1f)' }}>
-              <span aria-hidden="true" className="sunburst" />
-              <Image src="/photos/us-smile-sticker.webp" alt="Sakshi and Dr. Sahil smiling together" fill unoptimized className="object-contain object-bottom" />
+            <span className="relative block w-full aspect-[3/4] overflow-hidden rounded-sm">
+              <Image src="/photos/us-hall-smile.jpg" alt="Sakshi and Dr. Sahil smiling beneath a floral arch" fill sizes="(min-width: 640px) 480px, 300px" className="object-cover" />
             </span>
           </button>
           <HeartBurst tick={taps} />

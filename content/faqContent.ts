@@ -201,7 +201,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'Where is the Wedding venue?',
-          answer: 'Club Victoria by Kawatra, adjacent to the D.C.P. Office near Keshav Mahavidyalaya, Pitampura. It is about 400 metres from the Ramada.',
+          answer: 'Club Victoria by Kawatra, adjacent to the D.C.P. Office near Keshav Mahavidyalaya, Pitampura. On Google Maps it appears as The Sherioan by Kawatra; use the Directions button on the home page.',
         },
         {
           id: 'wedding-venue-transport',
@@ -556,7 +556,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'शादी का वेन्यू कहाँ है?',
-          answer: 'Club Victoria by Kawatra, D.C.P. ऑफ़िस के पास, केशव महाविद्यालय के नज़दीक, पीतमपुरा। यह Ramada से लगभग 400 मीटर दूर है।',
+          answer: 'Club Victoria by Kawatra, D.C.P. ऑफ़िस के पास, केशव महाविद्यालय के नज़दीक, पीतमपुरा। Google Maps पर इसका नाम The Sherioan by Kawatra दिखता है; होम पेज के ‘रास्ता’ बटन से जाएँ।',
         },
         {
           id: 'wedding-venue-transport',
@@ -911,7 +911,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'લગ્નનું વેન્યુ ક્યાં છે?',
-          answer: 'Club Victoria by Kawatra, D.C.P. ઑફિસની બાજુમાં, કેશવ મહાવિદ્યાલય પાસે, પીતમપુરા. તે Ramada થી લગભગ 400 મીટર દૂર છે.',
+          answer: 'Club Victoria by Kawatra, D.C.P. ઑફિસની બાજુમાં, કેશવ મહાવિદ્યાલય પાસે, પીતમપુરા. Google Maps પર તેનું નામ The Sherioan by Kawatra દેખાય છે; હોમ પેજના ‘રસ્તો’ બટનથી જાઓ.',
         },
         {
           id: 'wedding-venue-transport',

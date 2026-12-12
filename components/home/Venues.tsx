@@ -34,9 +34,9 @@ export default function Venues({ audience }: { audience: Audience | null }) {
                 </p>
                 <h3 className="font-serif text-ink leading-tight mt-1" style={{ fontSize: '1.6rem' }}>{v.name}</h3>
                 <p className="font-sans text-stone leading-[1.5] mt-1.5" style={{ fontSize: '0.86rem' }}>{v.address}</p>
-                {id === 'victoria' && (
+                {v.listedAs && (
                   <p className="font-sans text-ink bg-gold/15 rounded-xl px-3 py-2 mt-3" style={{ fontSize: '0.82rem' }}>
-                    {t.vnNear}{audience === 'groom' && <><br />{t.vnShuttle}</>}
+                    {t.vnListed.replace('{name}', v.listedAs)}{audience === 'groom' && <><br />{t.vnShuttle}</>}
                   </p>
                 )}
                 {id === 'ramada' && audience === 'groom' && (

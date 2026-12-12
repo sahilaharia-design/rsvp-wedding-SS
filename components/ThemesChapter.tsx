@@ -5,6 +5,12 @@ import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { PALETTE_HEX } from '@/lib/palette'
 import { useLang, themesStrings } from '@/contexts/Language'
+import Party from '@/components/fx/Party'
+import { useEventText } from '@/components/home/useEventText'
+import { EVENTS, VENUES, type EventId } from '@/lib/events'
+import { LOOK } from '@/lib/looks'
+
+const CORNERS = ['left-2 top-4 -rotate-12', 'right-2 top-10 rotate-12', 'left-4 bottom-6 rotate-6', 'right-4 bottom-10 -rotate-6']
 
 const EASE = [0.25, 0.1, 0.25, 1] as const
 
@@ -40,35 +46,59 @@ export default function ThemesChapter({
   const [cardError, setCardError] = useState(false)
   const { lang, t } = useLang()
   const tt = themesStrings[lang]
+  const eventText = useEventText()
+  const event = EVENTS.find((e) => e.id === chapter.id)
+  const x = event && eventText(event)
+  const { background, stickers } = LOOK[chapter.id as EventId] ?? LOOK.bloom
 
   return (
-    <section id={chapter.id} ref={ref} className="scroll-mt-20 bg-cream odd:bg-paper">
-      <motion.div
-        initial={{ opacity: 0, y: 36, scale: 0.97 }}
-        animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-        transition={{ duration: 0.9, ease: EASE }}
-        className={`max-w-6xl mx-auto px-6 md:px-14 py-14 md:py-20 md:grid md:grid-cols-2 md:gap-14 items-center ${reverse ? 'md:[direction:rtl]' : ''}`}
-      >
-        {/* Art */}
-        <div className="relative aspect-[3/2] rounded-2xl overflow-hidden mb-8 md:mb-0"
-          style={{ direction: 'ltr', border: '2px solid var(--thread-border, #D8C6AD)', boxShadow: '0 16px 40px rgba(48,54,50,0.12)' }}>
-          {!imgError ? (
-            <div className="absolute inset-0 ken-burns">
-              <Image
-                src={`/artwork/${chapter.art}`}
-                alt={`${chapter.event} — illustrated, symbolic artwork for the ${chapter.event} celebration`}
-                fill sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-                onError={() => setImgError(true)}
-              />
-            </div>
-          ) : (
-            <div className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${PALETTE_HEX[chapter.palette[0]] ?? '#E8C5BE'}, ${PALETTE_HEX[chapter.palette[chapter.palette.length - 1]] ?? '#DDC8A5'})` }} />
-          )}
+    <section id={chapter.id} ref={ref} className="relative scroll-mt-28 overflow-hidden px-3 pb-5 md:px-8 md:pb-8" style={{ overflow: 'clip', background }}>
+      <div className="max-w-6xl mx-auto md:grid md:grid-cols-2 md:gap-8 md:items-start">
+        {/* The celebration's own party: colour, confetti, name, time and picture. */}
+        <div className={`relative -mx-3 md:mx-0 px-3 pt-10 pb-7 text-center text-white md:sticky md:top-24 ${reverse ? 'md:order-2' : ''}`}>
+          <div aria-hidden="true" className="sunburst" />
+          <Party theme={chapter.id as EventId} rain={9} cannons={inView} />
+          {stickers.map((sticker, i) => (
+            <span key={sticker} aria-hidden="true" className={`sticker-bob absolute ${CORNERS[i]}`} style={{ fontSize: '2.4rem', animationDelay: `${i * 0.6}s` }}>{sticker}</span>
+          ))}
+          <motion.div initial={{ opacity: 0, scale: 0.7 }} animate={inView ? { opacity: 1, scale: 1 } : {}} transition={{ type: 'spring', stiffness: 160, damping: 13 }} className="relative">
+            <p className="font-sans font-semibold uppercase" style={{ fontSize: '0.78rem', letterSpacing: '0.2em' }}>
+              {tt.dow[chapter.date] ?? chapter.date}
+            </p>
+            <h2 className="font-serif italic leading-[1.05] mt-1 px-10 text-balance" style={{ fontSize: 'clamp(2.6rem, 11vw, 4rem)', textShadow: '0 3px 0 rgba(0,0,0,0.25)' }}>
+              {x?.name ?? chapter.event}
+            </h2>
+            {x && (
+              <p className="mt-2">
+                <span className="inline-block -rotate-2 rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 shadow-lg" style={{ fontSize: '1.2rem' }}>{x.time}</span>
+              </p>
+            )}
+            {event && (
+              <a href={VENUES[event.venue].maps} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 font-sans underline underline-offset-4" style={{ fontSize: '0.92rem' }}>
+                {VENUES[event.venue].short} &#8599;
+              </a>
+            )}
+          </motion.div>
+          <div className="relative mx-auto mt-5 aspect-[4/5] w-[76%] max-w-[360px] overflow-hidden rounded-t-full rounded-b-3xl border-4 border-white shadow-2xl">
+            {!imgError ? (
+              <div className="absolute inset-0 ken-burns">
+                <Image
+                  src={`/artwork/${chapter.art}`}
+                  alt={`${chapter.event} — illustrated, symbolic artwork for the ${chapter.event} celebration`}
+                  fill sizes="(max-width: 768px) 76vw, 360px"
+                  className="object-cover"
+                  onError={() => setImgError(true)}
+                />
+              </div>
+            ) : (
+              <div className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${PALETTE_HEX[chapter.palette[0]] ?? '#E8C5BE'}, ${PALETTE_HEX[chapter.palette[chapter.palette.length - 1]] ?? '#DDC8A5'})` }} />
+            )}
+          </div>
         </div>
 
         {/* Text */}
-        <div style={{ direction: 'ltr' }}>
+        <motion.div initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease: EASE }}
+          className="relative rounded-3xl bg-paper px-5 py-7 md:px-8 shadow-2xl md:my-8">
           <p className="font-sans uppercase text-gold mb-2" style={{ fontSize: '0.8rem', letterSpacing: '0.28em' }}>
             {tt.chapterLabel} {chapter.number} &middot; {chapter.event}
           </p>
@@ -174,8 +204,8 @@ export default function ThemesChapter({
               />
             </div>
           )}
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   )
 }

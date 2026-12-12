@@ -1,15 +1,14 @@
 'use client'
 
-// The press-play invite: full-screen scenes that build up to the wedding.
-// Auto-advances; tap right/left to move, hold to pause, Esc to close. With
-// reduced motion it does not auto-advance. Opened only by a guest's click.
+// The press-play invite: full-screen scenes that build up to the wedding, cut to
+// the music (two bars a scene). Auto-advances; tap right/left to move, hold to
+// pause, Esc to close. With reduced motion it does not auto-advance.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
-import { useMusic } from '@/contexts/Music'
-import Confetti from '@/components/Confetti'
-import { dhol } from '@/components/story/dhol'
+import { BAR_SECONDS, useMusic } from '@/contexts/Music'
+import Party from '@/components/fx/Party'
 import { useEventText } from '@/components/home/useEventText'
 import { DAY_DATES, EVENTS, VENUES } from '@/lib/events'
 import { LOOK } from '@/lib/looks'
@@ -19,7 +18,10 @@ import type { Audience } from '@/lib/audience'
 
 const RANI = 'linear-gradient(165deg,#3d0626,#a20d55 60%,#ff5a36)'
 const SUN = 'linear-gradient(165deg,#ff2e7e,#ff6a2b 60%,#ffb21e)'
-const DURATIONS = [3600, 3800, 3200, 4200, 4200, 4200, 4600, 0] // 0 = stays
+const FINALE = 'linear-gradient(180deg,#c31250 50%,#ff5a36)'
+const SCENE = BAR_SECONDS * 2 * 1000
+const DURATIONS = [SCENE, SCENE, SCENE, SCENE, SCENE, SCENE, SCENE, 0] // 0 = stays
+const CORNERS = ['left-1 top-[14%] -rotate-12', 'right-1 top-[20%] rotate-12', 'left-3 top-[40%] rotate-6', 'right-3 top-[46%] -rotate-6']
 
 const slam = (delay: number, x = 0, y = 40) => ({
   initial: { opacity: 0, x, y, scale: 1.25 },
@@ -45,12 +47,23 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   const [held, setHeld] = useState(false)
   const [sound, setSound] = useState(true)
   const [days, setDays] = useState(0)
+  const [waited, setWaited] = useState(false)
   const pressedAt = useRef(0)
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  // Hold the first scene until the track is actually playing (or give up).
+  const running = !held && (music.playing || !sound || waited)
   const closeRef = useRef<HTMLButtonElement>(null)
   const last = DURATIONS.length - 1
 
-  const next = useCallback(() => setIndex((i) => Math.min(i + 1, last)), [last])
-  const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), [])
+  // Moving by hand also moves the track, so the beat stays with the scene.
+  const { seek, play, pause } = music
+  const go = useCallback((to: number) => {
+    const scene = Math.max(0, Math.min(to, last))
+    setIndex(scene)
+    seek(scene * BAR_SECONDS * 2)
+  }, [last, seek])
+  const next = useCallback(() => go(index + 1), [go, index])
+  const prev = useCallback(() => go(index - 1), [go, index])
 
   const close = useCallback((then?: () => void) => {
     onClose()
@@ -63,8 +76,10 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
-    return () => { document.body.style.overflow = overflow }
-  }, [])
+    seek(0)
+    const giveUp = setTimeout(() => setWaited(true), 1500)
+    return () => { document.body.style.overflow = overflow; clearTimeout(giveUp) }
+  }, [seek])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -76,12 +91,14 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
     return () => window.removeEventListener('keydown', onKey)
   }, [close, next, prev])
 
-  // A drum hit as each scene lands.
-  useEffect(() => { if (sound) dhol(index === 1 || index === last) }, [index]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const toggleSound = () => {
-    if (sound) music.pause(); else music.play()
+    if (sound) pause(); else { seek(index * BAR_SECONDS * 2); play() }
     setSound(!sound)
+  }
+
+  const release = () => {
+    clearTimeout(holdTimer.current)
+    if (held) { setHeld(false); if (sound) play() }
   }
 
   const eventIndex = index - 3
@@ -89,37 +106,52 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   const x = event ? text(event) : null
   const look = event ? LOOK[event.id] : null
   const ink = look && !look.dark ? 'text-ink' : 'text-white'
-  const background = look?.background ?? (index === 1 || index === last ? SUN : RANI)
+  const background = look?.background ?? (index === 1 ? SUN : index === last ? FINALE : RANI)
 
   return (
     <div role="dialog" aria-modal="true" aria-label={t.plPress} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f]">
-      <div className="relative w-full max-w-[440px] h-full overflow-hidden select-none" style={{ background }}>
+      <div className="relative w-full max-w-[440px] h-full overflow-hidden select-none" style={{ overflow: 'clip', background }}>
         <div aria-hidden="true" className="sunburst" />
+        {index === 0 && (
+          <motion.div initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ duration: 3.75, ease: 'easeOut' }} className="absolute inset-0">
+            <Image src="/photos/us-hall-gaze.jpg" alt="Sakshi and Dr. Sahil beneath a floral arch" fill priority sizes="900px" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(70,4,36,0.96) 0%, rgba(70,4,36,0.7) 24%, rgba(70,4,36,0) 46%)' }} />
+          </motion.div>
+        )}
 
         {/* Tap zones: left third goes back, the rest forward; holding pauses. */}
         <div className="absolute inset-0 z-10 cursor-pointer"
-          onPointerDown={() => { pressedAt.current = Date.now(); setHeld(true) }}
-          onPointerCancel={() => setHeld(false)}
-          onPointerLeave={() => setHeld(false)}
+          onPointerDown={() => {
+            pressedAt.current = Date.now()
+            holdTimer.current = setTimeout(() => { setHeld(true); pause() }, 280)
+          }}
+          onPointerCancel={release}
+          onPointerLeave={release}
           onPointerUp={(e) => {
-            setHeld(false)
-            if (Date.now() - pressedAt.current > 300 || index === last) return
+            release()
+            if (Date.now() - pressedAt.current >= 280 || index === last) return
             const box = e.currentTarget.getBoundingClientRect()
             if (e.clientX - box.left < box.width / 3) prev(); else next()
           }} />
 
+        {/* Confetti in the colours of the scene. It falls behind the words so they
+            stay readable; only the finale's photo needs it on top. */}
+        <Party key={`fx-${index}`} className={index === last ? 'absolute inset-0 z-[15]' : 'absolute inset-0'}
+          theme={event ? event.id : index === last ? 'legacy' : 'party'}
+          rain={event ? 16 : index === 0 ? 14 : 22} cannons={index > 0} />
+        {!reduce && <motion.div key={`flash-${index}`} aria-hidden="true" initial={{ opacity: 0.75 }} animate={{ opacity: 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 z-[16] bg-white pointer-events-none" />}
+
         <div key={index} className="absolute inset-0 flex flex-col items-center text-center px-5 pt-20 text-white">
           {index === 0 && (
-            <>
+            <div className="mt-auto pb-14" style={{ textShadow: '0 3px 14px rgba(40,0,20,0.8)' }}>
               <motion.p {...slam(0.05, -220, 0)} className="font-display leading-none" style={{ fontSize: 'clamp(4rem,21vw,5.6rem)' }}>Sakshi</motion.p>
-              <motion.p {...slam(0.4, 220, 0)} className="font-serif italic leading-tight text-[#FFE3A3]" style={{ fontSize: 'clamp(2rem,10vw,2.8rem)' }}>&amp; Dr. Sahil</motion.p>
-              <Couple photo="gaze" className="h-[62%]" />
-            </>
+              <motion.p {...slam(0.47, 220, 0)} className="font-serif italic leading-tight text-[#FFE3A3]" style={{ fontSize: 'clamp(2rem,10vw,2.8rem)' }}>&amp; Dr. Sahil</motion.p>
+              <motion.p {...slam(0.94)} className="font-display leading-none mt-2" style={{ fontSize: 'clamp(1.5rem,7vw,2rem)' }}>#SakshiKoMilaKinara</motion.p>
+            </div>
           )}
 
           {index === 1 && (
             <>
-              <Confetti />
               <motion.p {...slam(0.05)} className="font-serif italic leading-[1.02]" style={{ fontSize: 'clamp(2.6rem,13vw,3.6rem)', textShadow: '0 3px 0 rgba(90,0,40,0.35)' }}>{t.plMarried}</motion.p>
               <motion.p {...slam(0.55)} className="mt-3 rounded-full bg-white text-burgundy font-sans font-semibold px-4 py-1.5 -rotate-3" style={{ fontSize: '1rem' }}>
                 {t.exDaysToGo.replace('{n}', String(days))}
@@ -143,8 +175,15 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
             </div>
           )}
 
-          {event && x && (
+          {event && x && look && (
             <div className={`my-auto pb-10 w-full ${ink}`}>
+              {look.stickers.map((sticker, i) => (
+                <motion.span key={sticker} aria-hidden="true" initial={{ scale: 0, rotate: -60 }} animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 11, delay: 0.47 * (i + 1) }}
+                  className={`absolute ${CORNERS[i]}`} style={{ fontSize: 'clamp(2.2rem,11vw,3rem)' }}>
+                  <span className="beat block">{sticker}</span>
+                </motion.span>
+              ))}
               <motion.p {...slam(0)} className="font-sans font-semibold uppercase" style={{ fontSize: '0.78rem', letterSpacing: '0.2em' }}>
                 {[t.itDay1, t.itDay2][DAY_DATES.indexOf(event.date)]}
               </motion.p>
@@ -153,7 +192,9 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
                 <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="800px" loading="eager" className="object-cover ken-burns" />
               </motion.div>
               <motion.p {...slam(0.25, -160, 0)} className="font-serif leading-[1.02] mt-4" style={{ fontSize: 'clamp(2.4rem,12vw,3.3rem)' }}>{x.name}</motion.p>
-              <motion.p {...slam(0.55)} className="inline-block mt-2 rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 -rotate-2 shadow-lg" style={{ fontSize: 'clamp(1.2rem,6vw,1.6rem)' }}>{x.time}</motion.p>
+              <motion.div {...slam(0.55)} className="mt-2">
+                <span className="beat inline-block rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 -rotate-2 shadow-lg" style={{ fontSize: 'clamp(1.2rem,6vw,1.6rem)' }}>{x.time}</span>
+              </motion.div>
               <motion.p {...slam(0.8)} className="font-sans font-medium mt-3" style={{ fontSize: '1rem' }}>{VENUES[event.venue].short}</motion.p>
               <motion.div {...slam(1)} className="mt-3">
                 <div className="flex justify-center gap-2">
@@ -166,17 +207,21 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
 
           {index === last && (
             <>
-              <Confetti />
-              <motion.p {...slam(0.05)} className="font-serif italic leading-none" style={{ fontSize: 'clamp(2.8rem,14vw,4rem)', textShadow: '0 3px 0 rgba(90,0,40,0.35)' }}>{t.plSee}</motion.p>
-              <motion.p {...slam(0.35)} className="font-display leading-none mt-2" style={{ fontSize: 'clamp(1.7rem,8vw,2.3rem)' }}>#SakshiKoMilaKinara</motion.p>
-              <Couple photo="smile" className="h-[58%]" />
-              <motion.div {...slam(0.7)} className="absolute inset-x-5 bottom-5 z-20 space-y-2">
-                <button type="button" onClick={() => close(onDetails)} className="w-full min-h-[52px] rounded-full bg-white text-burgundy font-sans font-semibold shadow-2xl" style={{ fontSize: '1rem' }}>{t.plDetails} &darr;</button>
-                <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => downloadCalendar()} className="min-h-[46px] rounded-full bg-burgundy text-white font-sans px-2" style={{ fontSize: '0.84rem' }}>{t.scAddCal}</button>
-                  <button type="button" onClick={() => setIndex(0)} className="min-h-[46px] rounded-full bg-burgundy text-white font-sans px-2" style={{ fontSize: '0.84rem' }}>&#8635; {t.plReplay}</button>
-                </div>
-              </motion.div>
+              <div className="absolute inset-x-0 top-0 h-[66%]" style={{ maskImage: 'linear-gradient(to bottom, #000 68%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, #000 68%, transparent)' }}>
+                <Image src="/photos/us-hall-smile.jpg" alt="Sakshi and Dr. Sahil smiling beneath a floral arch" fill sizes="900px" className="object-cover object-[50%_20%]" />
+                <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0) 20%)' }} />
+              </div>
+              <div className="absolute inset-x-5 bottom-5 z-20 space-y-2">
+                <motion.p {...slam(0.05)} className="font-serif italic leading-none" style={{ fontSize: 'clamp(2.8rem,14vw,4rem)', textShadow: '0 3px 0 rgba(90,0,40,0.45)' }}>{t.plSee}</motion.p>
+                <motion.p {...slam(0.47)} className="font-display leading-none pb-2" style={{ fontSize: 'clamp(1.7rem,8vw,2.3rem)' }}>#SakshiKoMilaKinara</motion.p>
+                <motion.div {...slam(0.94)} className="space-y-2">
+                  <button type="button" onClick={() => close(onDetails)} className="beat w-full min-h-[52px] rounded-full bg-white text-burgundy font-sans font-semibold shadow-2xl" style={{ fontSize: '1rem' }}>{t.plDetails} &darr;</button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" onClick={() => downloadCalendar()} className="min-h-[46px] rounded-full bg-burgundy text-white font-sans px-2" style={{ fontSize: '0.84rem' }}>{t.scAddCal}</button>
+                    <button type="button" onClick={() => go(0)} className="min-h-[46px] rounded-full bg-burgundy text-white font-sans px-2" style={{ fontSize: '0.84rem' }}>&#8635; {t.plReplay}</button>
+                  </div>
+                </motion.div>
+              </div>
             </>
           )}
         </div>
@@ -188,7 +233,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
               <span key={i} className="h-1 flex-1 rounded-full bg-black/25 overflow-hidden">
                 {i < index && <span className="block h-full w-full bg-white" />}
                 {i === index && (ms && !reduce
-                  ? <span className="story-fill block h-full w-full bg-white" style={{ animationDuration: `${ms}ms`, animationPlayState: held ? 'paused' : 'running' }} onAnimationEnd={next} />
+                  ? <span className="story-fill block h-full w-full bg-white" style={{ animationDuration: `${ms}ms`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={() => setIndex((n) => Math.min(n + 1, last))} />
                   : <span className="block h-full w-full bg-white" />)}
               </span>
             ))}

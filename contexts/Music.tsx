@@ -10,14 +10,17 @@ interface MusicContextValue {
   /** Start or stop from a click elsewhere (the press-play story). */
   play: () => void
   pause: () => void
+  /** Jump to a point in the track, so story scenes stay on the beat. */
+  seek: (seconds: number) => void
 }
 
 const MusicContext = createContext<MusicContextValue | null>(null)
 
-// Source: "Indian Classical Music - Sitar" by Aar_Music, via Pixabay
-// (Pixabay Content License — free for commercial use, no attribution required)
-// Never autoplays — only ever starts from a direct click on MusicToggle,
-// which is itself a valid user gesture for the browser's autoplay policy.
+// An original 128 BPM dhol-pop track made for this site, arranged so each scene
+// of the press-play story is two bars. Never autoplays: it only starts from a
+// click on MusicToggle or Press play.
+export const BAR_SECONDS = 1.875
+
 export function MusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -26,7 +29,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const audio = audioRef.current
     if (!audio) return
     if (audio.paused) {
-      audio.volume = 0.5
+      audio.volume = 0.85
       audio.play().then(() => {
         setPlaying(true)
         localStorage.setItem(MUTE_KEY, '0')
@@ -41,7 +44,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const play = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
-    audio.volume = 0.5
+    audio.volume = 0.85
     audio.play().then(() => setPlaying(true)).catch(() => {})
   }, [])
 
@@ -50,13 +53,14 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     setPlaying(false)
   }, [])
 
+  const seek = useCallback((seconds: number) => {
+    if (audioRef.current) audioRef.current.currentTime = seconds
+  }, [])
+
   return (
-    <MusicContext.Provider value={{ playing, toggle, play, pause }}>
+    <MusicContext.Provider value={{ playing, toggle, play, pause, seek }}>
       {children}
-      <audio ref={audioRef} loop preload="none">
-        <source src="/audio/sitar-theme.m4a" type="audio/mp4" />
-        <source src="/audio/sitar-theme.mp3" type="audio/mpeg" />
-      </audio>
+      <audio ref={audioRef} loop preload="auto" src="/audio/party-theme.m4a" />
     </MusicContext.Provider>
   )
 }

@@ -2,13 +2,12 @@
 
 // The poster: the couple as a sticker on a spinning sunburst and one big
 // "press play". Guests in a hurry skip straight to the timings.
-import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import type { Audience } from '@/lib/audience'
 import Countdown from '@/components/Countdown'
-import Confetti from '@/components/Confetti'
+import Party from '@/components/fx/Party'
 
 const shadow = { textShadow: '0 3px 0 rgba(90,0,40,0.35)' }
 
@@ -31,17 +30,12 @@ function Sticker({ children, className, color, delay }: { children: React.ReactN
 
 export default function PartyHero({ audience, onPlay, onSkip }: { audience: Audience | null; onPlay: () => void; onSkip: () => void }) {
   const { t } = useLang()
-  const [pop, setPop] = useState(false)
-
-  useEffect(() => {
-    const id = setTimeout(() => setPop(true), 500) // one welcome burst
-    return () => clearTimeout(id)
-  }, [])
+  const names = [`🌿 ${t.exEvMehndi}`, `🥂 ${t.exEvEngage}`, `🌼 ${t.exEvHaldi}`, `🥁 ${t.exEvWedding}`]
 
   return (
-    <section id="hero" className="relative overflow-hidden text-center" style={{ background: 'linear-gradient(170deg,#b80d5b 0%,#ff3d6e 45%,#ff8a1f 100%)' }}>
+    <section id="hero" className="relative overflow-hidden text-center" style={{ overflow: 'clip', background: 'linear-gradient(170deg,#b80d5b 0%,#ff3d6e 45%,#ff8a1f 100%)' }}>
       <div aria-hidden="true" className="sunburst" />
-      {pop && <Confetti />}
+      <Party rain={11} cannons />
 
       <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-5 lg:pt-8 pb-7 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
@@ -62,6 +56,8 @@ export default function PartyHero({ audience, onPlay, onSkip }: { audience: Audi
           </motion.button>
           <Sticker delay={0.7} className="left-0 top-[8%] -rotate-12" color="bg-[#FFD84D] text-burgundy">20 JAN</Sticker>
           <Sticker delay={0.9} className="right-0 top-[18%] rotate-12" color="bg-[#1f8a6d] text-white">21 JAN</Sticker>
+          <Sticker delay={1.1} className="left-1 top-[52%] rotate-6" color="bg-white text-burgundy">&#129345; Baraat 7 pm</Sticker>
+          <Sticker delay={1.3} className="right-1 top-[60%] -rotate-6" color="bg-[#7a22c9] text-white">&#129346; Cocktail</Sticker>
           <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center pointer-events-none">
           <motion.button type="button" onClick={onPlay} tabIndex={-1} aria-hidden="true"
             {...rise(0.55)} whileTap={{ scale: 0.92 }}
@@ -83,6 +79,19 @@ export default function PartyHero({ audience, onPlay, onSkip }: { audience: Audi
           <button type="button" onClick={onSkip} className="mt-3 min-h-[44px] rounded-full border-2 border-white/80 text-white font-sans font-medium px-5 hover:bg-white hover:text-burgundy transition-colors" style={{ fontSize: '0.86rem' }}>
             {t.plSkip} &darr;
           </button>
+        </div>
+      </div>
+
+      {/* A tilted ribbon of what is coming. */}
+      <div aria-hidden="true" className="marquee relative -mx-4 mb-4 -rotate-2 overflow-hidden bg-[#FFD84D] py-2.5 shadow-lg">
+        <div className="marquee-track flex w-max items-center">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 items-center gap-6 pr-6">
+              {[0, 1].map((j) => names.map((n) => (
+                <span key={`${j}-${n}`} className="font-sans font-bold uppercase whitespace-nowrap text-burgundy" style={{ fontSize: '0.86rem', letterSpacing: '0.14em' }}>{n}</span>
+              )))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

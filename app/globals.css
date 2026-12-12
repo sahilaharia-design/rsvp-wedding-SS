@@ -291,3 +291,9 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .sunburst, .play-pulse, .sticker-bob { animation: none; }
 }
+
+/* One pulse per beat of the party track (128 BPM) */
+@keyframes beat { 0%, 100% { scale: 1; } 12% { scale: 1.09; } 45% { scale: 1; } }
+.beat { animation: beat 0.46875s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .beat { animation: none; } }

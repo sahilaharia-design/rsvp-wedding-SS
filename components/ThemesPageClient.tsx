@@ -3,12 +3,13 @@
 // Page content lives here (client component, for hooks/interactivity);
 // app/bride/themes/page.tsx and app/groom/themes/page.tsx are thin server
 // wrappers that supply route metadata and the `audience` prop.
-import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useLang, themesStrings } from '@/contexts/Language'
 import ThemesChapter from '@/components/ThemesChapter'
+import Party from '@/components/fx/Party'
+import { LOOK } from '@/lib/looks'
+import type { EventId } from '@/lib/events'
 import SiteHeader from '@/components/SiteHeader'
 import BottomTabBar from '@/components/BottomTabBar'
 import { useThemeChapters } from '@/lib/useThemeChapters'
@@ -17,7 +18,6 @@ import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 export default function ThemesPageClient({ audience }: { audience: Audience }) {
   const { t, lang } = useLang()
   const tt = themesStrings[lang]
-  const [heroImgError, setHeroImgError] = useState(false)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 })
   const chapters = useThemeChapters()
@@ -36,49 +36,31 @@ export default function ThemesPageClient({ audience }: { audience: Audience }) {
       {/* ── Nav ── */}
       <SiteHeader audience={audience} />
         <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
-        <nav aria-label={t.navDress} className="flex gap-2 overflow-x-auto px-4 py-2.5 bg-paper md:justify-center">
+        <nav aria-label={t.navDress} className="flex gap-2 overflow-x-auto px-4 py-2.5 bg-paper md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {chapters.map((c) => (
-            <a key={c.id} href={`#${c.id}`} className="flex-shrink-0 rounded-full border border-thread-border font-sans text-ink px-3.5 py-2 hover:border-burgundy" style={{ fontSize: '0.8rem' }}>
-              {c.event}
+            <a key={c.id} href={`#${c.id}`} className="flex-shrink-0 rounded-full font-sans font-semibold text-white px-3.5 py-2 shadow" style={{ fontSize: '0.8rem', background: LOOK[c.id as EventId].background }}>
+              {LOOK[c.id as EventId].stickers[0]} {c.event}
             </a>
           ))}
         </nav>
 
       {/* ── Hero ── */}
-      <section className="relative">
-        <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden">
-          {!heroImgError ? (
-            <div className="absolute inset-0 ken-burns">
-              <Image
-                src="/artwork/journey-hero.jpg"
-                alt="Illustrated artwork: a solo journey through the hills becoming a shared path"
-                fill priority
-                sizes="100vw"
-                className="object-cover"
-                onError={() => setHeroImgError(true)}
-              />
-            </div>
-          ) : (
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #E8BEA0, #E8C5BE, #919B80)' }} />
-          )}
-          <div className="absolute inset-0 pointer-events-none"
-            style={{ background: 'linear-gradient(to top, rgba(48,54,50,0.75) 0%, rgba(48,54,50,0.15) 45%, transparent 70%)' }} />
-          <div className="absolute bottom-0 left-0 right-0 px-6 md:px-14 pb-8 md:pb-12">
-            <h1 className="font-serif text-paper-light leading-[1.15] mb-3 max-w-3xl"
-              style={{ fontSize: 'clamp(1.7rem, 5vw, 3rem)' }}>
-              {tt.heading}
-            </h1>
-          </div>
-        </div>
-
-        <div className="max-w-3xl mx-auto px-6 md:px-14 py-10 md:py-12 text-center">
-          <p className="font-serif italic leading-[1.75] text-ink mb-6" style={{ fontSize: 'clamp(1.1rem, 2.6vw, 1.35rem)' }}>
+      <section className="relative overflow-hidden text-center text-white" style={{ overflow: 'clip', background: 'linear-gradient(170deg,#b80d5b 0%,#ff3d6e 55%,#ff8a1f 100%)' }}>
+        <div aria-hidden="true" className="sunburst" />
+        <Party rain={14} cannons />
+        <div className="relative max-w-3xl mx-auto px-6 py-10 md:py-14">
+          <h1 className="font-serif italic leading-[1.1] text-balance" style={{ fontSize: 'clamp(2.3rem, 9vw, 3.8rem)', textShadow: '0 3px 0 rgba(90,0,40,0.35)' }}>
+            {tt.heading}
+          </h1>
+          <p className="font-serif italic leading-[1.6] mt-4" style={{ fontSize: 'clamp(1.1rem, 2.6vw, 1.35rem)' }}>
             {tt.intro}
           </p>
-          <p className="font-sans uppercase text-stone mb-1" style={{ fontSize: '0.85rem', letterSpacing: '0.16em' }}>
-            {isBride ? tt.datesLineBride : tt.datesLine}
+          <p className="mt-4">
+            <span className="inline-block -rotate-2 rounded-full bg-[#FFD84D] text-burgundy font-sans font-bold uppercase px-4 py-2 shadow-lg" style={{ fontSize: '0.82rem', letterSpacing: '0.1em' }}>
+              {isBride ? tt.datesLineBride : tt.datesLine}
+            </span>
           </p>
-          <p className="font-sans text-stone/80" style={{ fontSize: '0.85rem' }}>
+          <p className="font-sans mt-3" style={{ fontSize: '0.85rem' }}>
             {tt.checkoutNote}
           </p>
         </div>
