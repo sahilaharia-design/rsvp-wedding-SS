@@ -56,7 +56,7 @@ export default function Schedule({ audience }: { audience: Audience | null }) {
                           <p className={`font-display leading-none ${dark ? 'text-[#F3D9A4]' : 'text-burgundy'}`} style={{ fontSize: '1.45rem' }}>{x.title}</p>
                           <h4 className={`font-serif leading-[1.1] ${onHead}`} style={{ fontSize: '1.7rem' }}>{x.name}</h4>
                           <p className={`font-sans font-medium mt-1 ${onHead}`} style={{ fontSize: '0.95rem' }}>{x.time}</p>
-                          {!x.timeKnown && e.readyByFive && <p className={`font-sans opacity-80 ${onHead}`} style={{ fontSize: '0.75rem' }}>{t.scStartSoon}</p>}
+                          {e.readyByFive && <p className={`font-sans opacity-80 ${onHead}`} style={{ fontSize: '0.75rem' }}>{t.scReady}</p>}
                         </div>
                         <div className={`relative flex-shrink-0 w-[4.75rem] h-24 rounded-t-full rounded-b-xl overflow-hidden border-2 ${dark ? 'border-[#F3D9A4]/70' : 'border-gold'}`}>
                           <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="80px" className="object-cover" />
@@ -71,6 +71,7 @@ export default function Schedule({ audience }: { audience: Audience | null }) {
                             {t.scDirections} &#8599;
                           </a>
                         </div>
+                        {x.flow && <p className="font-sans text-ink bg-gold/15 rounded-xl px-3 py-2 mt-2.5 leading-[1.5]" style={{ fontSize: '0.82rem' }}>{x.flow}</p>}
                         <p className="font-sans text-stone leading-[1.5] mt-2.5" style={{ fontSize: '0.82rem' }}>{x.dressLabel}: {x.dress}</p>
                         <div className="flex gap-1.5 mt-2" aria-hidden="true">
                           {x.chapter.palette.map((p) => (

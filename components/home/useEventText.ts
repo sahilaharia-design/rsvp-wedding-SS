@@ -18,8 +18,8 @@ export function useEventText() {
       chapter,
       title: weddingContent.chapters.find((c) => c.id === e.id)!.title,
       name: names[e.id],
-      time: e.time ? t[e.time] : e.readyByFive ? t.scReady : t.itSoon,
-      timeKnown: Boolean(e.time),
+      time: t[e.time],
+      flow: e.flow ? t[e.flow] : null,
       dressLabel: tt.dressCode,
       dress,
     }

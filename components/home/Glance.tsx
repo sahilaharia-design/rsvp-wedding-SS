@@ -22,7 +22,7 @@ export default function Glance() {
               return (
                 <li key={e.id} className="border-t border-thread-border/40 first:border-t-0">
                   <a href={`#ev-${e.id}`} className="flex items-center gap-3 px-4 py-2.5 min-h-[58px] hover:bg-paper transition-colors">
-                    <span className={`w-[6.1rem] flex-shrink-0 font-sans leading-tight ${x.timeKnown ? 'text-ink font-medium' : 'text-stone'}`} style={{ fontSize: '0.8rem' }}>{x.time}</span>
+                    <span className="w-[6.1rem] flex-shrink-0 font-sans font-medium text-ink leading-tight" style={{ fontSize: '0.8rem' }}>{x.time}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-serif text-ink leading-tight" style={{ fontSize: '1.12rem' }}>{x.name}</span>
                       <span className="block font-sans text-stone/80 truncate" style={{ fontSize: '0.76rem' }}>{VENUES[e.venue].short}</span>

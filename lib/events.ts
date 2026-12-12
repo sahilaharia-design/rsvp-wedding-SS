@@ -1,6 +1,5 @@
-// The four celebrations and where they happen. Venues come from the family
-// invitations; only times already confirmed for guests are listed. When the
-// run-of-show is final, fill `start`, `end` and `time` here.
+// The four celebrations: when and where. Times were confirmed by the couple on
+// 12 December 2026; change them here (and the `it*Time` strings) together.
 export type EventId = 'bloom' | 'promise' | 'romance' | 'legacy'
 export type VenueId = 'ramada' | 'victoria'
 
@@ -24,21 +23,25 @@ export interface WeddingEvent {
   date: '2027-01-20' | '2027-01-21'
   venue: VenueId
   /** IST, 24h "HH:MM"; used for calendar entries. */
-  start: string | null
-  end: string | null
+  start: string
+  /** Omitted where the celebration has no fixed finish. */
+  end?: string
   /** Translation key holding the time shown to guests. */
-  time: 'itMehndiTime' | null
+  time: 'itMehndiTime' | 'itPromiseTime' | 'itHaldiTime' | 'itBaraatTime'
   /** Published in the getting-ready guide for both evenings. */
   readyByFive?: boolean
-  /** English title used in calendar files. */
+  /** Translation key for how the celebration unfolds. */
+  flow?: 'scBaraat'
+  /** English title and note used in calendar files. */
   calendarTitle: string
+  calendarNote?: string
 }
 
 export const EVENTS: WeddingEvent[] = [
   { id: 'bloom', date: '2027-01-20', venue: 'ramada', start: '11:00', end: '14:00', time: 'itMehndiTime', calendarTitle: 'Mehndi' },
-  { id: 'promise', date: '2027-01-20', venue: 'ramada', start: null, end: null, time: null, readyByFive: true, calendarTitle: 'Engagement & Cocktail' },
-  { id: 'romance', date: '2027-01-21', venue: 'ramada', start: null, end: null, time: null, calendarTitle: 'Haldi' },
-  { id: 'legacy', date: '2027-01-21', venue: 'victoria', start: null, end: null, time: null, readyByFive: true, calendarTitle: 'The Wedding' },
+  { id: 'promise', date: '2027-01-20', venue: 'ramada', start: '17:30', end: '23:30', time: 'itPromiseTime', readyByFive: true, calendarTitle: 'Engagement & Cocktail', calendarNote: 'Be ready by 5 pm.' },
+  { id: 'romance', date: '2027-01-21', venue: 'ramada', start: '10:30', end: '14:30', time: 'itHaldiTime', calendarTitle: 'Haldi' },
+  { id: 'legacy', date: '2027-01-21', venue: 'victoria', start: '18:37', time: 'itBaraatTime', readyByFive: true, flow: 'scBaraat', calendarTitle: 'The Wedding', calendarNote: 'Baraat 6:37 pm. Be ready by 5 pm; gather at the assembly point.' },
 ]
 
 export const DAY_DATES = ['2027-01-20', '2027-01-21'] as const
