@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
-import { BAR_SECONDS, useMusic } from '@/contexts/Music'
+import { BAR_SECONDS, BEAT_SECONDS as BEAT, useMusic } from '@/contexts/Music'
 import Party from '@/components/fx/Party'
 import { useEventText } from '@/components/home/useEventText'
 import { DAY_DATES, EVENTS, VENUES } from '@/lib/events'
@@ -56,7 +56,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   const last = DURATIONS.length - 1
 
   // Moving by hand also moves the track, so the beat stays with the scene.
-  const { seek, play, pause } = music
+  const { seek, play, pause, position, playing } = music
   const go = useCallback((to: number) => {
     const scene = Math.max(0, Math.min(to, last))
     setIndex(scene)
@@ -64,6 +64,18 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   }, [last, seek])
   const next = useCallback(() => go(index + 1), [go, index])
   const prev = useCallback(() => go(index - 1), [go, index])
+
+  // With sound on, the song's clock changes the scene, so cuts land on the beat
+  // even on a slow phone. Muted, the progress bar's animation does it instead.
+  const followSong = sound && playing && !reduce
+  useEffect(() => {
+    if (!followSong || held) return
+    const id = setInterval(() => {
+      const scene = Math.min(Math.floor((position() + 0.05) / (BAR_SECONDS * 2)), last)
+      setIndex((n) => (scene > n ? n + 1 : n))
+    }, 80)
+    return () => clearInterval(id)
+  }, [followSong, held, position, last])
 
   const close = useCallback((then?: () => void) => {
     onClose()
@@ -113,7 +125,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
       <div className="relative w-full max-w-[440px] h-full overflow-hidden select-none" style={{ overflow: 'clip', background }}>
         <div aria-hidden="true" className="sunburst" />
         {index === 0 && (
-          <motion.div initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ duration: 3.75, ease: 'easeOut' }} className="absolute inset-0">
+          <motion.div initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ duration: BAR_SECONDS * 2, ease: 'easeOut' }} className="absolute inset-0">
             <Image src="/photos/us-hall-gaze.jpg" alt="Sakshi and Dr. Sahil beneath a floral arch" fill priority sizes="900px" className="object-cover" />
             <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(70,4,36,0.96) 0%, rgba(70,4,36,0.7) 24%, rgba(70,4,36,0) 46%)' }} />
           </motion.div>
@@ -145,8 +157,8 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
           {index === 0 && (
             <div className="mt-auto pb-14" style={{ textShadow: '0 3px 14px rgba(40,0,20,0.8)' }}>
               <motion.p {...slam(0.05, -220, 0)} className="font-display leading-none" style={{ fontSize: 'clamp(4rem,21vw,5.6rem)' }}>Sakshi</motion.p>
-              <motion.p {...slam(0.47, 220, 0)} className="font-serif italic leading-tight text-[#FFE3A3]" style={{ fontSize: 'clamp(2rem,10vw,2.8rem)' }}>&amp; Dr. Sahil</motion.p>
-              <motion.p {...slam(0.94)} className="font-display leading-none mt-2" style={{ fontSize: 'clamp(1.5rem,7vw,2rem)' }}>#SakshiKoMilaKinara</motion.p>
+              <motion.p {...slam(BEAT, 220, 0)} className="font-serif italic leading-tight text-[#FFE3A3]" style={{ fontSize: 'clamp(2rem,10vw,2.8rem)' }}>&amp; Dr. Sahil</motion.p>
+              <motion.p {...slam(BEAT * 2)} className="font-display leading-none mt-2" style={{ fontSize: 'clamp(1.5rem,7vw,2rem)' }}>#SakshiKoMilaKinara</motion.p>
             </div>
           )}
 
@@ -179,7 +191,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
             <div className={`my-auto pb-10 w-full ${ink}`}>
               {look.stickers.map((sticker, i) => (
                 <motion.span key={sticker} aria-hidden="true" initial={{ scale: 0, rotate: -60 }} animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 11, delay: 0.47 * (i + 1) }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 11, delay: BEAT * (i + 1) }}
                   className={`absolute ${CORNERS[i]}`} style={{ fontSize: 'clamp(2.2rem,11vw,3rem)' }}>
                   <span className="beat block">{sticker}</span>
                 </motion.span>
@@ -213,8 +225,8 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
               </div>
               <div className="absolute inset-x-5 bottom-5 z-20 space-y-2">
                 <motion.p {...slam(0.05)} className="font-serif italic leading-none" style={{ fontSize: 'clamp(2.8rem,14vw,4rem)', textShadow: '0 3px 0 rgba(90,0,40,0.45)' }}>{t.plSee}</motion.p>
-                <motion.p {...slam(0.47)} className="font-display leading-none pb-2" style={{ fontSize: 'clamp(1.7rem,8vw,2.3rem)' }}>#SakshiKoMilaKinara</motion.p>
-                <motion.div {...slam(0.94)} className="space-y-2">
+                <motion.p {...slam(BEAT)} className="font-display leading-none pb-2" style={{ fontSize: 'clamp(1.7rem,8vw,2.3rem)' }}>#SakshiKoMilaKinara</motion.p>
+                <motion.div {...slam(BEAT * 2)} className="space-y-2">
                   <button type="button" onClick={() => close(onDetails)} className="beat w-full min-h-[52px] rounded-full bg-white text-burgundy font-sans font-semibold shadow-2xl" style={{ fontSize: '1rem' }}>{t.plDetails} &darr;</button>
                   <div className="grid grid-cols-2 gap-2">
                     <button type="button" onClick={() => downloadCalendar()} className="min-h-[46px] rounded-full bg-burgundy text-white font-sans px-2" style={{ fontSize: '0.84rem' }}>{t.scAddCal}</button>
@@ -233,7 +245,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
               <span key={i} className="h-1 flex-1 rounded-full bg-black/25 overflow-hidden">
                 {i < index && <span className="block h-full w-full bg-white" />}
                 {i === index && (ms && !reduce
-                  ? <span className="story-fill block h-full w-full bg-white" style={{ animationDuration: `${ms}ms`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={() => setIndex((n) => Math.min(n + 1, last))} />
+                  ? <span className="story-fill block h-full w-full bg-white" style={{ animationDuration: `${ms}ms`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={followSong ? undefined : () => setIndex((n) => Math.min(n + 1, last))} />
                   : <span className="block h-full w-full bg-white" />)}
               </span>
             ))}

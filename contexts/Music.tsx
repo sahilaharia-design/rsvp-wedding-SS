@@ -12,14 +12,17 @@ interface MusicContextValue {
   pause: () => void
   /** Jump to a point in the track, so story scenes stay on the beat. */
   seek: (seconds: number) => void
+  /** Where the track is now, in seconds. */
+  position: () => number
 }
 
 const MusicContext = createContext<MusicContextValue | null>(null)
 
-// An original 128 BPM dhol, nagada and shehnai track made for this site, arranged so each scene
-// of the press-play story is two bars. Never autoplays: it only starts from a
-// click on MusicToggle or Press play.
-export const BAR_SECONDS = 1.875
+// The 16-bar brass-band break from the couple's own Suno song "Sakshi Ko Mila
+// Kinara" (135 BPM, no vocals), looped. Story scenes are two bars each. Never
+// autoplays: it only starts from a click on MusicToggle or Press play.
+export const BAR_SECONDS = (4 * 60) / 134.933
+export const BEAT_SECONDS = BAR_SECONDS / 4
 
 export function MusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -29,7 +32,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const audio = audioRef.current
     if (!audio) return
     if (audio.paused) {
-      audio.volume = 0.85
+      audio.volume = 0.8
       audio.play().then(() => {
         setPlaying(true)
         localStorage.setItem(MUTE_KEY, '0')
@@ -44,7 +47,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const play = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
-    audio.volume = 0.85
+    audio.volume = 0.8
     audio.play().then(() => setPlaying(true)).catch(() => {})
   }, [])
 
@@ -57,10 +60,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     if (audioRef.current) audioRef.current.currentTime = seconds
   }, [])
 
+  const position = useCallback(() => audioRef.current?.currentTime ?? 0, [])
+
   return (
-    <MusicContext.Provider value={{ playing, toggle, play, pause, seek }}>
+    <MusicContext.Provider value={{ playing, toggle, play, pause, seek, position }}>
       {children}
-      <audio ref={audioRef} loop preload="auto" src="/audio/wedding-dhol.m4a" />
+      <audio ref={audioRef} loop preload="auto" src="/audio/baraat.m4a" />
     </MusicContext.Provider>
   )
 }
