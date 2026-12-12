@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import RootPicker from '@/components/RootPicker'
+import WeddingHome from '@/components/WeddingHome'
 
 export const metadata: Metadata = {
   title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-  description: 'Welcome to our celebrations. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
+  description: 'Are you excited? Our day-wise itinerary is coming soon. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
 }
 
 export default function Home() {
-  return <RootPicker />
+  return <WeddingHome audience={null} />
 }

@@ -7,12 +7,9 @@
 // replaces) — this is navigation, not a contextual nudge, so it doesn't
 // hide/show based on scroll position.
 //
-// Travel and Mehndi live as anchors on the audience's home page, not
-// their own routes — clicking those tabs from the home page itself just
-// scrolls; clicking from Themes or Makeup does a real navigation to
-// `<home>#<anchor>`, and the home page's own mount-effect (see
-// TravelDetailsSection / MehndiRSVPSection) picks up the hash and scrolls
-// once it lands, since Next's client-side routing doesn't do that for you.
+// Itinerary and Mehndi are anchors on the home page: from there a tab scrolls
+// (or opens the form); from another page it navigates to `<home>#<anchor>`.
+// `audience` is null on "/".
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback } from 'react'
@@ -25,36 +22,32 @@ interface Tab {
   anchorId?: string
 }
 
-export default function BottomTabBar({ audience }: { audience: Audience }) {
+export default function BottomTabBar({ audience }: { audience: Audience | null }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const config = AUDIENCE_CONFIG[audience]
-  const isGroom = audience === 'groom'
+  const config = AUDIENCE_CONFIG[audience ?? 'bride']
+  const home = audience ? config.route : '/'
 
-  const tabs: Tab[] = isGroom
-    ? [
-        { label: t.navHome, href: config.route },
-        { label: t.navTabTravel, href: `${config.route}#travel-details`, anchorId: 'travel-details' },
-        { label: t.navMehndi, href: `${config.route}#mehndi-rsvp`, anchorId: 'mehndi-rsvp' },
-        { label: t.navMakeup, href: config.makeupRoute },
-        { label: t.navFaq, href: config.faqRoute },
-      ]
-    : [
-        { label: t.navHome, href: config.route },
-        { label: t.navTabThemes, href: config.themesRoute },
-        { label: t.navMehndi, href: `${config.route}#mehndi-rsvp`, anchorId: 'mehndi-rsvp' },
-        { label: t.navMakeup, href: config.makeupRoute },
-        { label: t.navFaq, href: config.faqRoute },
-      ]
+  const tabs: Tab[] = [
+    { label: t.navHome, href: home },
+    { label: t.navItinerary, href: `${home}#itinerary`, anchorId: 'itinerary' },
+    { label: t.navTabDress, href: config.themesRoute },
+    audience
+      ? { label: t.navMehndi, href: `${home}#mehndi-rsvp`, anchorId: 'mehndi-rsvp' }
+      : { label: t.navMakeup, href: config.makeupRoute },
+    audience
+      ? { label: t.navFaq, href: config.faqRoute }
+      : { label: t.navMore, href: '/#more', anchorId: 'more' },
+  ]
 
   const onTabClick = useCallback(
     (tab: Tab) => (e: React.MouseEvent) => {
-      if (tab.anchorId && pathname === config.route) {
-        e.preventDefault()
-        document.getElementById(tab.anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
+      if (!tab.anchorId || pathname !== home) return
+      e.preventDefault()
+      if (tab.anchorId === 'mehndi-rsvp') window.dispatchEvent(new CustomEvent('ss-open', { detail: '#mehndi-rsvp' }))
+      else document.getElementById(tab.anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     },
-    [pathname, config.route]
+    [pathname, home]
   )
 
   return (

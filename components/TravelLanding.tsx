@@ -107,11 +107,11 @@ export default function TravelLanding() {
         <section className="relative min-h-[92svh] overflow-hidden bg-ink">
           <div className="absolute inset-0 ken-burns">
             <Image
-              src="/photos/couple-celebration.webp"
-              alt="Sakshi and Dr. Sahil smiling together, foreheads touching, amid floral and candlelit decor"
+              src="/photos/us-gaze.jpg"
+              alt="Sakshi and Dr. Sahil smiling at each other on the dance floor"
               fill priority sizes="100vw"
               className="object-cover"
-              style={{ objectPosition: '38% 28%' }}
+              style={{ objectPosition: '62% 0%' }}
             />
           </div>
           <div className="absolute inset-0 pointer-events-none"
@@ -150,6 +150,9 @@ export default function TravelLanding() {
                 >
                   {t.tlCTA} &darr;
                 </button>
+                <Link href="/groom#itinerary" className="block mt-4 font-sans text-[#F3D9A4] underline underline-offset-4" style={{ fontSize: '0.92rem', ...textShadow }}>
+                  {t.hpSeeItinerary} &rarr;
+                </Link>
                 <p className="font-sans text-paper-light/75 mt-3" style={{ fontSize: '0.8rem', ...textShadow }}>{t.tlMicro}</p>
               </motion.div>
             </motion.div>

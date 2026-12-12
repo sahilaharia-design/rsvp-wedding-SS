@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import AudienceHome from '@/components/AudienceHome'
+import WeddingHome from '@/components/WeddingHome'
 
 export const metadata: Metadata = {
   title: 'Sakshi & Dr. Sahil — Sakshi’s Guests',
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 }
 
 export default function BridePage() {
-  return <AudienceHome audience="bride" />
+  return <WeddingHome audience="bride" />
 }
