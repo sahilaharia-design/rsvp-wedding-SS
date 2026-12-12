@@ -27,7 +27,7 @@ export default function TravelReminder({ onCTAClick }: TravelReminderProps) {
           {t.reminderHeading}
         </h2>
         <p className="font-sans leading-[1.8] text-stone mb-7" style={{ fontSize: '1.05rem' }}>
-          {t.reminderBody} <span className="text-burgundy font-semibold">{t.deadline}</span>.
+          {t.reminderBody}
         </p>
         <button
           onClick={onCTAClick}

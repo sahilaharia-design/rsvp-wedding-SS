@@ -134,18 +134,19 @@ export default function Hero({ onCTAClick, audience }: HeroProps) {
           </motion.h1>
 
           <motion.p variants={heroFade(0.25)}
-            className={`font-sans text-paper-light/90 ${isBride ? 'mb-9' : 'mb-3'}`}
+            className="font-sans text-paper-light/90 mb-4"
             style={{ fontSize: 'clamp(0.95rem, 2vw, 1.1rem)', letterSpacing: '0.02em', ...textShadow }}>
             {isBride ? <>{t.brideEventDates} &nbsp;·&nbsp; Pitampura, Delhi</> : t.groomHeroTagline}
           </motion.p>
 
-          {!isBride && (
-            <motion.p variants={heroFade(0.3)}
-              className="inline-block font-sans text-paper-light font-medium mb-9 px-4 py-2.5 rounded-md"
-              style={{ fontSize: 'clamp(0.9rem, 1.9vw, 1.02rem)', letterSpacing: '0.01em', background: 'rgba(10,8,7,0.55)', backdropFilter: 'blur(2px)' }}>
-              {t.groomDeadlineLine}
-            </motion.p>
-          )}
+          <motion.div variants={heroFade(0.3)} className="mb-7">
+            <a href="#itinerary"
+              className="inline-flex items-center gap-2.5 font-sans text-paper-light font-medium px-4 py-2.5 rounded-full border border-gold/60 hover:border-gold transition-colors"
+              style={{ fontSize: 'clamp(0.85rem, 1.9vw, 1rem)', background: 'rgba(10,8,7,0.55)', backdropFilter: 'blur(2px)' }}>
+              <span aria-hidden="true" className="text-[#F3D9A4]">&#10022;</span>
+              {t.itPill}
+            </a>
+          </motion.div>
 
           <motion.div variants={heroFade(0.35)} className="mb-9">
             <Countdown light />

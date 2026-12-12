@@ -2,7 +2,7 @@
 
 // Single-purpose landing page for the groom's guests: /groom/travel.
 // One job — get a guest to complete the Travel Details form, fast. Everything
-// here either (a) warms them up (Diwali greeting, deadline), (b) removes a
+// here either (a) warms them up (countdown, greeting), (b) removes a
 // reason to hesitate (3 quick steps, "good to know" answers), or (c) carries
 // them to the form (hero CTA, sticky bar). The form itself is the same
 // TravelDetailsSection used on /groom, so there is one copy to keep correct.
@@ -17,36 +17,22 @@ import HeroAtmosphere from '@/components/HeroAtmosphere'
 import TravelDetailsSection from '@/components/TravelDetailsSection'
 
 const EASE = [0.25, 0.1, 0.25, 1] as const
-const DEADLINE_ISO = '2026-11-15' // last day to confirm (IST) — keep in step with Language.tsx `deadline`
+const WEDDING_ISO = '2027-01-20'
 const textShadow = { textShadow: '0 2px 10px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.85)' }
 
-// Whole calendar days from today (IST) to the deadline: >0 days left, 0 last day, <0 passed.
-function useDaysLeft() {
+// Whole calendar days from today (IST) to the first celebration.
+function useDaysToGo() {
   const [days, setDays] = useState<number | null>(null)
   useEffect(() => {
     const todayIST = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) // YYYY-MM-DD
-    const diff = Math.round((Date.parse(DEADLINE_ISO) - Date.parse(todayIST)) / 86_400_000)
-    setDays(diff)
+    setDays(Math.round((Date.parse(WEDDING_ISO) - Date.parse(todayIST)) / 86_400_000))
   }, [])
   return days
 }
 
-function Diya({ delay = 0 }: { delay?: number }) {
-  return (
-    <svg viewBox="0 0 48 52" width="34" height="37" aria-hidden="true" style={{ overflow: 'visible' }}>
-      <ellipse className="diya-glow" cx="24" cy="18" rx="17" ry="17" fill="rgba(243,217,164,0.35)" style={{ animationDelay: `${delay}s` }} />
-      <path className="diya-flame" style={{ animationDelay: `${delay}s` }} d="M24 3C30 11 33 16 24 26C15 16 18 11 24 3Z" fill="#F3B64A" />
-      <path className="diya-flame" style={{ animationDelay: `${delay + 0.2}s` }} d="M24 12C27 16 28 19 24 24C20 19 21 16 24 12Z" fill="#FFF3C9" />
-      <path d="M4 30h40c-1 10-8 16-20 16S5 40 4 30Z" fill="#B97914" />
-      <path d="M4 30h40" stroke="#F3D9A4" strokeWidth="1.6" />
-      <path d="M12 36c4 3 20 3 24 0" stroke="#F3D9A4" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-    </svg>
-  )
-}
-
 export default function TravelLanding() {
   const { t } = useLang()
-  const days = useDaysLeft()
+  const days = useDaysToGo()
   const heroCtaRef = useRef<HTMLButtonElement>(null)
   const [heroCtaVisible, setHeroCtaVisible] = useState(true)
   const [formVisible, setFormVisible] = useState(false)
@@ -60,12 +46,9 @@ export default function TravelLanding() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const deadlineLabel = days === null
+  const daysLabel = days === null || days < 1
     ? ''
-    : days > 1 ? t.tlDaysLeft.replace('{n}', String(days))
-    : days === 1 ? t.tlDayLeft
-    : days === 0 ? t.tlLastDay
-    : t.tlStillOpen
+    : days === 1 ? t.exOneDay : t.exDaysToGo.replace('{n}', String(days))
 
   const goToForm = () => document.getElementById('travel-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
@@ -86,6 +69,7 @@ export default function TravelLanding() {
 
   const steps = useMemo(() => [t.tlStep1, t.tlStep2, t.tlStep3], [t])
   const reassurance = useMemo(() => [
+    { title: t.itEyebrow, body: t.itBody, icon: 'calendar' },
     { title: t.tlR0T, body: t.tlR0B, icon: 'train' },
     { title: t.tlR5T, body: t.tlR5B, icon: 'fog' },
     { title: t.tlR1T, body: t.tlR1B, icon: 'ticket' },
@@ -95,7 +79,7 @@ export default function TravelLanding() {
 
   return (
     <>
-      {/* Deadline bar — always on screen */}
+      {/* Countdown bar — always on screen */}
       <button
         onClick={goToForm}
         className="fixed top-0 left-0 right-0 z-[85] h-9 px-3 flex items-center justify-center gap-2 bg-burgundy text-paper-light font-sans hover:bg-[#5c0a1c] transition-colors duration-300"
@@ -105,8 +89,8 @@ export default function TravelLanding() {
           <span className="absolute inline-flex h-full w-full rounded-full bg-[#F3B64A] opacity-75 animate-ping motion-reduce:animate-none" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F3B64A]" />
         </span>
-        <span className="truncate">{t.tlBar.replace('{date}', t.deadline)}</span>
-        {deadlineLabel && <span className="flex-shrink-0 rounded-full bg-gold/30 px-2 py-0.5 text-[#F3D9A4] font-medium">{deadlineLabel}</span>}
+        <span className="truncate">{t.tlBar}</span>
+        {daysLabel && <span className="flex-shrink-0 rounded-full bg-gold/30 px-2 py-0.5 text-[#F3D9A4] font-medium">{daysLabel}</span>}
       </button>
 
       <header className={`fixed top-9 left-0 right-0 z-[80] transition-colors duration-500 ${scrolled ? 'bg-paper/95 backdrop-blur border-b border-thread-border/50' : 'bg-transparent'}`}>
@@ -119,7 +103,7 @@ export default function TravelLanding() {
       </header>
 
       <main className="pb-24">
-        {/* ── Diwali hero ── */}
+        {/* ── Hero ── */}
         <section className="relative min-h-[92svh] overflow-hidden bg-ink">
           <div className="absolute inset-0 ken-burns">
             <Image
@@ -136,14 +120,9 @@ export default function TravelLanding() {
 
           <div className="relative z-10 min-h-[92svh] flex flex-col justify-end max-w-3xl mx-auto px-6 md:px-14 pt-36 pb-12">
             <motion.div initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12 } } }}>
-              <motion.div variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
-                className="flex items-end gap-3 mb-4" aria-hidden="true">
-                {[0, 0.35, 0.7, 0.15, 0.5].map((d, i) => <Diya key={i} delay={d} />)}
-              </motion.div>
-
               <motion.p variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
                 className="font-sans uppercase text-[#F3D9A4] mb-3" style={{ fontSize: '0.82rem', letterSpacing: '0.3em', ...textShadow }}>
-                {t.tlDiwaliEyebrow}
+                {t.tlEyebrow}
               </motion.p>
 
               <motion.h1 variants={{ hidden: { opacity: 0, y: 18, filter: 'blur(4px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } } }}
@@ -207,6 +186,7 @@ export default function TravelLanding() {
                 <div key={r.icon} className="flex gap-4 rounded-2xl bg-paper-light border border-thread-border/60 px-4 py-4">
                   <span className="flex-shrink-0 w-10 h-10 rounded-full bg-gold/12 border border-gold/40 flex items-center justify-center text-gold">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {r.icon === 'calendar' && <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></>}
                       {r.icon === 'train' && <><rect x="5" y="3" width="14" height="14" rx="3" /><path d="M5 11h14M9 21l2-4M15 21l-2-4" /><circle cx="9" cy="14" r="0.8" fill="currentColor" /><circle cx="15" cy="14" r="0.8" fill="currentColor" /></>}
                       {r.icon === 'fog' && <><path d="M7 14a4 4 0 010-8 5 5 0 019.6 1.4A3.3 3.3 0 0116.5 14H7z" /><path d="M5 18h14M8 21h8" /></>}
                       {r.icon === 'ticket' && <path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V8zM14 6v12" />}

@@ -65,7 +65,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'What’s the schedule of events?',
-          answer: 'Four celebrations: Mehndi (20 January, morning), Engagement & Cocktail (20 January, evening), Haldi (21 January, morning), and the Wedding (21 January, evening). The Themes & What to Wear page has the full story behind each.',
+          answer: 'Four celebrations: Mehndi (20 January, morning), Engagement & Cocktail (20 January, evening), Haldi (21 January, morning), and the Wedding (21 January, evening). The Themes & What to Wear page has the full story behind each. A day-wise itinerary with exact timings is coming soon.',
           link: 'themes',
         },
         {
@@ -95,8 +95,8 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'travel-deadline',
           audience: 'groom',
-          question: 'By when should I submit my travel details?',
-          answer: 'Sunday, 15 November 2026. Train tickets for a 19 January departure only open on 20 November, so if you haven’t booked yet, submit your best estimate by then and update the form once you have.',
+          question: 'I haven’t shared my travel details yet — can I still do it?',
+          answer: 'Yes — please fill in the Travel Details form as soon as you can, even with a best estimate. You can update it any time with the same mobile number.',
         },
         {
           id: 'arrival-date-time',
@@ -133,20 +133,20 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'tickets-not-booked-yet',
           audience: 'groom',
           question: 'What if I haven’t booked my tickets yet?',
-          answer: 'That’s completely fine, especially for trains — bookings for your route may only open a couple of months before travel. Submit the form now with your best estimate, and once you’ve booked, fill it out again with the same mobile number to update your details rather than create a duplicate. Flights can usually be booked further ahead, so feel free to add your flight number as soon as you have it.',
+          answer: 'That’s completely fine, though train bookings are now open and fill quickly, so please book soon. Submit the form now with your best estimate, and once you’ve booked, fill it out again with the same mobile number to update your details rather than create a duplicate. Flights can usually be booked further ahead, so feel free to add your flight number as soon as you have it.',
         },
         {
           id: 'train-booking-window',
           audience: 'groom',
-          question: 'When do train tickets open for booking?',
-          answer: 'Indian Railways opens reservations 60 days before the date your train leaves — at 8 am on IRCTC (website or app). For a Mumbai train leaving on the evening of Tuesday 19 January 2027 — the one that gets you to Delhi on the morning of the 20th — bookings open on Friday 20 November 2026. If you’re leaving a day earlier, on 18 January, bookings open on 19 November. Tickets for popular trains like the Rajdhani go quickly, so set a reminder and have your IRCTC login ready. Our travel-details deadline (15 November) comes before the window opens, so submit your best estimate now and update the form once you’ve booked.',
+          question: 'Are train bookings open yet?',
+          answer: 'Yes. Indian Railways opens reservations 60 days before the train leaves, so bookings for Tuesday 19 January 2027 (arriving Delhi on the morning of the 20th) opened on Friday 20 November 2026. Rajdhanis fill quickly, so book on IRCTC as soon as you can. If your train is full or waitlisted, look at another train or a flight, and then update the Travel Details form.',
           link: 'travelDetails',
         },
         {
           id: 'mumbai-rajdhani',
           audience: 'groom',
           question: 'I’m coming from Mumbai by Rajdhani — which train and stations?',
-          answer: 'Both Mumbai–Delhi Rajdhanis work well for the 20th, and both reach Delhi inside our 6–11 am pickup window. Board at Mumbai Central (MMCT) on Tuesday 19 January 2027 — Borivali also works if it’s closer to you. The Mumbai Rajdhani (12951) leaves around 5:00 pm and reaches New Delhi (NDLS) around 8:30 am. The August Kranti Rajdhani (12953) leaves around 5:10 pm and reaches Hazrat Nizamuddin (NZM) around 9:45 am — a very comfortable arrival time. On the form, pick the nearest time slot. Timings and running days can change, so check IRCTC or NTES when you book (bookings open on 20 November). Delhi gets fog in January, so allow a little buffer.',
+          answer: 'Both Mumbai–Delhi Rajdhanis work well for the 20th, and both reach Delhi inside our 6–11 am pickup window. Board at Mumbai Central (MMCT) on Tuesday 19 January 2027 — Borivali also works if it’s closer to you. The Mumbai Rajdhani (12951) leaves around 5:00 pm and reaches New Delhi (NDLS) around 8:30 am. The August Kranti Rajdhani (12953) leaves around 5:10 pm and reaches Hazrat Nizamuddin (NZM) around 9:45 am — a very comfortable arrival time. On the form, pick the nearest time slot. Timings and running days can change, so check IRCTC or NTES when you book (bookings are already open). Delhi gets fog in January, so allow a little buffer.',
         },
         {
           id: 'which-airport-station',
@@ -420,7 +420,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'कार्यक्रम का क्रम क्या है?',
-          answer: 'चार उत्सव: मेहंदी (20 जनवरी, सुबह), सगाई और कॉकटेल (20 जनवरी, शाम), हल्दी (21 जनवरी, सुबह), और शादी (21 जनवरी, शाम)। हर उत्सव की पूरी कहानी थीम्स और पहनावा पेज पर है।',
+          answer: 'चार उत्सव: मेहंदी (20 जनवरी, सुबह), सगाई और कॉकटेल (20 जनवरी, शाम), हल्दी (21 जनवरी, सुबह), और शादी (21 जनवरी, शाम)। हर उत्सव की पूरी कहानी थीम्स और पहनावा पेज पर है। सही समय के साथ दिन-वार कार्यक्रम जल्द आ रहा है।',
           link: 'themes',
         },
         {
@@ -450,8 +450,8 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'travel-deadline',
           audience: 'groom',
-          question: 'मुझे अपनी यात्रा जानकारी कब तक देनी चाहिए?',
-          answer: 'रविवार, 15 नवंबर 2026। 19 जनवरी की रवानगी के लिए ट्रेन टिकट 20 नवंबर को ही खुलते हैं, इसलिए अगर आपने अभी बुक नहीं किया है, तो तब तक अपना सबसे अच्छा अंदाज़ा भर दें और बुकिंग के बाद फ़ॉर्म अपडेट करें।',
+          question: 'मैंने अभी तक यात्रा जानकारी नहीं दी है — क्या अब भी दे सकता/सकती हूँ?',
+          answer: 'हाँ — कृपया जितनी जल्दी हो सके Travel Details फ़ॉर्म भर दें, चाहे अभी अंदाज़ा ही हो। उसी मोबाइल नंबर से कभी भी अपडेट कर सकते हैं।',
         },
         {
           id: 'arrival-date-time',
@@ -488,20 +488,20 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'tickets-not-booked-yet',
           audience: 'groom',
           question: 'अगर मैंने अभी तक अपनी टिकट बुक नहीं की है तो?',
-          answer: 'यह बिल्कुल ठीक है, खासकर ट्रेन के लिए — आपके रूट की बुकिंग यात्रा से बस कुछ महीने पहले ही खुल सकती है। अभी अपने अंदाज़े के साथ फ़ॉर्म भर दें, और बुकिंग हो जाने के बाद उसी मोबाइल नंबर से दोबारा फ़ॉर्म भरें ताकि आपकी जानकारी अपडेट हो, नई एंट्री न बने। फ़्लाइट आमतौर पर पहले से बुक हो सकती है, तो बुकिंग होते ही अपना फ़्लाइट नंबर जोड़ दें।',
+          answer: 'यह बिल्कुल ठीक है, हालाँकि ट्रेन बुकिंग अब खुल चुकी है और जल्दी भरती है, इसलिए जल्द बुक करें। अभी अपने अंदाज़े के साथ फ़ॉर्म भर दें, और बुकिंग हो जाने के बाद उसी मोबाइल नंबर से दोबारा फ़ॉर्म भरें ताकि आपकी जानकारी अपडेट हो, नई एंट्री न बने। फ़्लाइट आमतौर पर पहले से बुक हो सकती है, तो बुकिंग होते ही अपना फ़्लाइट नंबर जोड़ दें।',
         },
         {
           id: 'train-booking-window',
           audience: 'groom',
-          question: 'ट्रेन की टिकट बुकिंग कब खुलती है?',
-          answer: 'भारतीय रेलवे आपकी ट्रेन के चलने की तारीख़ से 60 दिन पहले आरक्षण खोलता है — IRCTC (वेबसाइट या ऐप) पर सुबह 8 बजे। मुंबई से मंगलवार, 19 जनवरी 2027 की शाम चलने वाली ट्रेन के लिए — जो आपको 20 तारीख़ की सुबह दिल्ली पहुँचाती है — बुकिंग शुक्रवार, 20 नवंबर 2026 को खुलेगी। अगर आप एक दिन पहले, 18 जनवरी को निकल रहे हैं, तो बुकिंग 19 नवंबर को खुलेगी। राजधानी जैसी लोकप्रिय ट्रेनों की टिकटें जल्दी बिक जाती हैं, इसलिए रिमाइंडर लगा लें और अपना IRCTC लॉगिन तैयार रखें। यात्रा जानकारी की हमारी अंतिम तारीख़ (15 नवंबर) बुकिंग खुलने से पहले है, इसलिए अभी अपने अंदाज़े के साथ फ़ॉर्म भर दें और टिकट बुक होने पर उसे अपडेट कर दें।',
+          question: 'क्या ट्रेन की बुकिंग खुल गई है?',
+          answer: 'हाँ। भारतीय रेलवे ट्रेन चलने से 60 दिन पहले आरक्षण खोलता है, इसलिए मंगलवार 19 जनवरी 2027 (20 तारीख़ की सुबह दिल्ली पहुँचने) की बुकिंग शुक्रवार 20 नवंबर 2026 को खुल चुकी है। राजधानी जल्दी भर जाती है, इसलिए जितनी जल्दी हो सके IRCTC पर बुक करें। अगर ट्रेन भरी हो या वेटिंग में हो, तो दूसरी ट्रेन या फ़्लाइट देखें और फिर Travel Details फ़ॉर्म अपडेट करें।',
           link: 'travelDetails',
         },
         {
           id: 'mumbai-rajdhani',
           audience: 'groom',
           question: 'मैं मुंबई से राजधानी से आ रहा/रही हूँ — कौन-सी ट्रेन और स्टेशन?',
-          answer: 'मुंबई से दिल्ली की दोनों राजधानी ट्रेनें 20 तारीख़ के लिए अच्छी हैं, और दोनों हमारे सुबह 6 से 11 बजे के पिकअप समय के भीतर दिल्ली पहुँचती हैं। मंगलवार, 19 जनवरी 2027 को मुंबई सेंट्रल (MMCT) से चढ़ें — बोरीवली नज़दीक हो तो वहाँ से भी चढ़ सकते हैं। मुंबई राजधानी (12951) लगभग शाम 5:00 बजे चलती है और लगभग सुबह 8:30 बजे नई दिल्ली (NDLS) पहुँचती है। अगस्त क्रांति राजधानी (12953) लगभग शाम 5:10 बजे चलती है और लगभग सुबह 9:45 बजे हज़रत निज़ामुद्दीन (NZM) पहुँचती है — पहुँचने के लिए बहुत आरामदायक समय। फ़ॉर्म में सबसे नज़दीकी समय चुनें। समय और चलने के दिन बदल सकते हैं, इसलिए बुकिंग करते समय IRCTC या NTES पर देख लें (बुकिंग 20 नवंबर को खुलती है)। जनवरी में दिल्ली में कोहरा रहता है, इसलिए थोड़ा समय बचाकर रखें।',
+          answer: 'मुंबई से दिल्ली की दोनों राजधानी ट्रेनें 20 तारीख़ के लिए अच्छी हैं, और दोनों हमारे सुबह 6 से 11 बजे के पिकअप समय के भीतर दिल्ली पहुँचती हैं। मंगलवार, 19 जनवरी 2027 को मुंबई सेंट्रल (MMCT) से चढ़ें — बोरीवली नज़दीक हो तो वहाँ से भी चढ़ सकते हैं। मुंबई राजधानी (12951) लगभग शाम 5:00 बजे चलती है और लगभग सुबह 8:30 बजे नई दिल्ली (NDLS) पहुँचती है। अगस्त क्रांति राजधानी (12953) लगभग शाम 5:10 बजे चलती है और लगभग सुबह 9:45 बजे हज़रत निज़ामुद्दीन (NZM) पहुँचती है — पहुँचने के लिए बहुत आरामदायक समय। फ़ॉर्म में सबसे नज़दीकी समय चुनें। समय और चलने के दिन बदल सकते हैं, इसलिए बुकिंग करते समय IRCTC या NTES पर देख लें (बुकिंग खुल चुकी है)। जनवरी में दिल्ली में कोहरा रहता है, इसलिए थोड़ा समय बचाकर रखें।',
         },
         {
           id: 'which-airport-station',
@@ -775,7 +775,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'કાર્યક્રમોનું શેડ્યૂલ શું છે?',
-          answer: 'ચાર ઉત્સવો: મહેંદી (20 જાન્યુઆરી, સવારે), સગાઈ અને કૉકટેલ (20 જાન્યુઆરી, સાંજે), હળદી (21 જાન્યુઆરી, સવારે), અને લગ્ન (21 જાન્યુઆરી, સાંજે). દરેકની સંપૂર્ણ વાર્તા થીમ્સ અને પોશાક પાના પર છે.',
+          answer: 'ચાર ઉત્સવો: મહેંદી (20 જાન્યુઆરી, સવારે), સગાઈ અને કૉકટેલ (20 જાન્યુઆરી, સાંજે), હળદી (21 જાન્યુઆરી, સવારે), અને લગ્ન (21 જાન્યુઆરી, સાંજે). દરેકની સંપૂર્ણ વાર્તા થીમ્સ અને પોશાક પાના પર છે. ચોક્કસ સમય સાથે દિવસ પ્રમાણેનો કાર્યક્રમ જલદી આવશે.',
           link: 'themes',
         },
         {
@@ -805,8 +805,8 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'travel-deadline',
           audience: 'groom',
-          question: 'મારે મારી મુસાફરીની વિગતો ક્યાં સુધીમાં આપવી જોઈએ?',
-          answer: 'રવિવાર, 15 નવેમ્બર 2026. 19 જાન્યુઆરીની રવાનગી માટે ટ્રેન ટિકિટ 20 નવેમ્બરે જ ખુલે છે, તેથી જો તમે હજુ બુક ન કર્યું હોય, તો ત્યાં સુધીમાં તમારો શ્રેષ્ઠ અંદાજ ભરી દો અને બુકિંગ પછી ફોર્મ અપડેટ કરો.',
+          question: 'મેં હજુ મુસાફરીની વિગતો નથી આપી — શું હજુ આપી શકું?',
+          answer: 'હા — કૃપા કરી બને તેટલું જલદી Travel Details ફોર્મ ભરો, ભલે હમણાં અંદાજ જ હોય. એ જ મોબાઇલ નંબરથી ગમે ત્યારે અપડેટ કરી શકો.',
         },
         {
           id: 'arrival-date-time',
@@ -843,20 +843,20 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'tickets-not-booked-yet',
           audience: 'groom',
           question: 'જો મેં હજુ મારી ટિકિટ બુક ન કરી હોય તો?',
-          answer: 'એ બિલકુલ ઠીક છે, ખાસ કરીને ટ્રેન માટે — તમારા રૂટની બુકિંગ મુસાફરીના થોડા મહિના પહેલાં જ ખુલી શકે છે. હમણાં તમારા અંદાજ સાથે ફોર્મ ભરો, અને બુકિંગ થઈ ગયા પછી એ જ મોબાઇલ નંબરથી ફરી ફોર્મ ભરો જેથી તમારી વિગતો અપડેટ થાય, નવી એન્ટ્રી ન બને. ફ્લાઇટ સામાન્ય રીતે વહેલી બુક કરી શકાય છે, તો બુકિંગ થતાં જ તમારો ફ્લાઇટ નંબર ઉમેરો.',
+          answer: 'એ બિલકુલ ઠીક છે, જોકે ટ્રેન બુકિંગ હવે ખુલી ગયું છે અને ઝડપથી ભરાય છે, તેથી જલદી બુક કરો. હમણાં તમારા અંદાજ સાથે ફોર્મ ભરો, અને બુકિંગ થઈ ગયા પછી એ જ મોબાઇલ નંબરથી ફરી ફોર્મ ભરો જેથી તમારી વિગતો અપડેટ થાય, નવી એન્ટ્રી ન બને. ફ્લાઇટ સામાન્ય રીતે વહેલી બુક કરી શકાય છે, તો બુકિંગ થતાં જ તમારો ફ્લાઇટ નંબર ઉમેરો.',
         },
         {
           id: 'train-booking-window',
           audience: 'groom',
-          question: 'ટ્રેનની ટિકિટ બુકિંગ ક્યારે ખુલે છે?',
-          answer: 'ભારતીય રેલવે તમારી ટ્રેન ઉપડવાની તારીખના 60 દિવસ પહેલાં રિઝર્વેશન ખોલે છે — IRCTC (વેબસાઇટ અથવા એપ) પર સવારે 8 વાગ્યે. મુંબઈથી મંગળવાર, 19 જાન્યુઆરી 2027ની સાંજે ઉપડતી ટ્રેન માટે — જે તમને 20 તારીખની સવારે દિલ્હી પહોંચાડે છે — બુકિંગ શુક્રવાર, 20 નવેમ્બર 2026ના રોજ ખુલશે. જો તમે એક દિવસ વહેલા, 18 જાન્યુઆરીએ નીકળો છો, તો બુકિંગ 19 નવેમ્બરે ખુલશે. રાજધાની જેવી લોકપ્રિય ટ્રેનોની ટિકિટ ઝડપથી વેચાઈ જાય છે, તેથી રિમાઇન્ડર મૂકી દો અને તમારું IRCTC લૉગિન તૈયાર રાખો. મુસાફરી વિગતો માટેની અમારી છેલ્લી તારીખ (15 નવેમ્બર) બુકિંગ ખુલે તે પહેલાં છે, તેથી હમણાં તમારા અંદાજ સાથે ફોર્મ ભરો અને ટિકિટ બુક થયા પછી તેને અપડેટ કરો.',
+          question: 'શું ટ્રેનનું બુકિંગ ખુલી ગયું છે?',
+          answer: 'હા. ભારતીય રેલવે ટ્રેન ઉપડવાના 60 દિવસ પહેલાં રિઝર્વેશન ખોલે છે, તેથી મંગળવાર 19 જાન્યુઆરી 2027 (20 તારીખની સવારે દિલ્હી પહોંચવા) માટેનું બુકિંગ શુક્રવાર 20 નવેમ્બર 2026ના રોજ ખુલી ગયું છે. રાજધાની ઝડપથી ભરાઈ જાય છે, તેથી બને તેટલું જલદી IRCTC પર બુક કરો. જો ટ્રેન ભરાઈ ગઈ હોય કે વેઇટિંગમાં હોય, તો બીજી ટ્રેન કે ફ્લાઇટ જુઓ અને પછી Travel Details ફોર્મ અપડેટ કરો.',
           link: 'travelDetails',
         },
         {
           id: 'mumbai-rajdhani',
           audience: 'groom',
           question: 'હું મુંબઈથી રાજધાનીમાં આવું છું — કઈ ટ્રેન અને કયા સ્ટેશન?',
-          answer: 'મુંબઈથી દિલ્હીની બંને રાજધાની ટ્રેનો 20 તારીખ માટે સારી છે, અને બંને અમારા સવારે 6 થી 11 વાગ્યાના પિકઅપ સમયની અંદર દિલ્હી પહોંચે છે. મંગળવાર, 19 જાન્યુઆરી 2027ના રોજ મુંબઈ સેન્ટ્રલ (MMCT) થી ચડો — બોરીવલી નજીક હોય તો ત્યાંથી પણ ચડી શકો. મુંબઈ રાજધાની (12951) લગભગ સાંજે 5:00 વાગ્યે ઉપડે છે અને લગભગ સવારે 8:30 વાગ્યે નવી દિલ્હી (NDLS) પહોંચે છે. ઑગસ્ટ ક્રાંતિ રાજધાની (12953) લગભગ સાંજે 5:10 વાગ્યે ઉપડે છે અને લગભગ સવારે 9:45 વાગ્યે હઝરત નિઝામુદ્દીન (NZM) પહોંચે છે — પહોંચવા માટે ખૂબ આરામદાયક સમય. ફોર્મમાં સૌથી નજીકનો સમય પસંદ કરો. સમય અને ચાલવાના દિવસો બદલાઈ શકે છે, તેથી બુકિંગ કરતી વખતે IRCTC અથવા NTES પર જોઈ લો (બુકિંગ 20 નવેમ્બરે ખુલે છે). જાન્યુઆરીમાં દિલ્હીમાં ધુમ્મસ રહે છે, તેથી થોડો સમય બચાવીને રાખો.',
+          answer: 'મુંબઈથી દિલ્હીની બંને રાજધાની ટ્રેનો 20 તારીખ માટે સારી છે, અને બંને અમારા સવારે 6 થી 11 વાગ્યાના પિકઅપ સમયની અંદર દિલ્હી પહોંચે છે. મંગળવાર, 19 જાન્યુઆરી 2027ના રોજ મુંબઈ સેન્ટ્રલ (MMCT) થી ચડો — બોરીવલી નજીક હોય તો ત્યાંથી પણ ચડી શકો. મુંબઈ રાજધાની (12951) લગભગ સાંજે 5:00 વાગ્યે ઉપડે છે અને લગભગ સવારે 8:30 વાગ્યે નવી દિલ્હી (NDLS) પહોંચે છે. ઑગસ્ટ ક્રાંતિ રાજધાની (12953) લગભગ સાંજે 5:10 વાગ્યે ઉપડે છે અને લગભગ સવારે 9:45 વાગ્યે હઝરત નિઝામુદ્દીન (NZM) પહોંચે છે — પહોંચવા માટે ખૂબ આરામદાયક સમય. ફોર્મમાં સૌથી નજીકનો સમય પસંદ કરો. સમય અને ચાલવાના દિવસો બદલાઈ શકે છે, તેથી બુકિંગ કરતી વખતે IRCTC અથવા NTES પર જોઈ લો (બુકિંગ ખુલી ગયું છે). જાન્યુઆરીમાં દિલ્હીમાં ધુમ્મસ રહે છે, તેથી થોડો સમય બચાવીને રાખો.',
         },
         {
           id: 'which-airport-station',

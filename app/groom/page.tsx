@@ -3,10 +3,10 @@ import AudienceHome from '@/components/AudienceHome'
 
 export const metadata: Metadata = {
   title: 'Sakshi & Dr. Sahil — Dr. Sahil’s Guests',
-  description: 'Please share your travel details by 15 November 2026. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
+  description: 'Day-wise itinerary coming soon. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
   openGraph: {
     title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-    description: 'Confirm your travel details and explore our celebrations.',
+    description: 'Day-wise itinerary coming soon. Confirm your travel details and explore our celebrations.',
     type: 'website',
     url: 'https://sakshisahil.com/groom',
     images: ['/opengraph-image'],
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-    description: 'Confirm your travel details and explore our celebrations.',
+    description: 'Day-wise itinerary coming soon. Confirm your travel details and explore our celebrations.',
     images: ['/opengraph-image'],
   },
 }

@@ -23,6 +23,7 @@ import SiteHeader from '@/components/SiteHeader'
 import SectionThread from '@/components/SectionThread'
 import HashtagMarquee from '@/components/HashtagMarquee'
 import ExcitementHub from '@/components/ExcitementHub'
+import ItineraryTeaser from '@/components/ItineraryTeaser'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, OTHER_AUDIENCE, type Audience } from '@/lib/audience'
 
@@ -126,6 +127,7 @@ export default function AudienceHome({ audience }: { audience: Audience }) {
         {!isBride && <EnvelopeIntro />}
         <Hero onCTAClick={scrollToTravelDetails} audience={audience} />
         <HashtagMarquee audience={audience} />
+        <ItineraryTeaser audience={audience} />
         <LadiesPopupTeaser audience={audience} />
         {isBride && <ExcitementHub audience={audience} />}
 

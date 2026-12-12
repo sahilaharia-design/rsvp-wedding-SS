@@ -136,7 +136,7 @@ export default function ThemesPageClient({ audience }: { audience: Audience }) {
                 {t.travelBackHeading}
               </h2>
               <p className="font-sans text-stone mb-7" style={{ fontSize: '1.05rem' }}>
-                {t.groomDeadlineLine}
+                {t.travelNudge}
               </p>
               <Link href="/groom#travel-details"
                 className="shimmer-btn inline-block px-9 py-4 bg-burgundy text-paper-light font-sans uppercase hover:bg-[#5c0a1c] transition-colors duration-300 rounded-sm">
