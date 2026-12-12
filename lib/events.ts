@@ -41,7 +41,7 @@ export const EVENTS: WeddingEvent[] = [
   { id: 'bloom', date: '2027-01-20', venue: 'ramada', start: '11:00', end: '14:00', time: 'itMehndiTime', calendarTitle: 'Mehndi' },
   { id: 'promise', date: '2027-01-20', venue: 'ramada', start: '17:30', end: '23:30', time: 'itPromiseTime', readyByFive: true, calendarTitle: 'Engagement & Cocktail', calendarNote: 'Be ready by 5 pm.' },
   { id: 'romance', date: '2027-01-21', venue: 'ramada', start: '10:30', end: '14:30', time: 'itHaldiTime', calendarTitle: 'Haldi' },
-  { id: 'legacy', date: '2027-01-21', venue: 'victoria', start: '18:37', time: 'itBaraatTime', readyByFive: true, flow: 'scBaraat', calendarTitle: 'The Wedding', calendarNote: 'Baraat 6:37 pm. Be ready by 5 pm; gather at the assembly point.' },
+  { id: 'legacy', date: '2027-01-21', venue: 'victoria', start: '19:00', time: 'itBaraatTime', readyByFive: true, flow: 'scBaraat', calendarTitle: 'The Wedding', calendarNote: 'Baraat 7 pm. Be ready by 5 pm; gather at the assembly point.' },
 ]
 
 export const DAY_DATES = ['2027-01-20', '2027-01-21'] as const

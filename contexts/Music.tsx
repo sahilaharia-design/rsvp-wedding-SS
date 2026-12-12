@@ -7,6 +7,9 @@ const MUTE_KEY = 'std-music-muted'
 interface MusicContextValue {
   playing: boolean
   toggle: () => void
+  /** Start or stop from a click elsewhere (the press-play story). */
+  play: () => void
+  pause: () => void
 }
 
 const MusicContext = createContext<MusicContextValue | null>(null)
@@ -35,8 +38,20 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const play = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = 0.5
+    audio.play().then(() => setPlaying(true)).catch(() => {})
+  }, [])
+
+  const pause = useCallback(() => {
+    audioRef.current?.pause()
+    setPlaying(false)
+  }, [])
+
   return (
-    <MusicContext.Provider value={{ playing, toggle }}>
+    <MusicContext.Provider value={{ playing, toggle, play, pause }}>
       {children}
       <audio ref={audioRef} loop preload="none">
         <source src="/audio/sitar-theme.m4a" type="audio/mp4" />

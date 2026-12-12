@@ -3,10 +3,12 @@
 // The one home page, used by /, /bride and /groom, in the order a guest needs
 // it: when and where, what to wear, how to get there, what to do before coming.
 // `audience` is null on "/"; the header switch moves between the three.
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useLang } from '@/contexts/Language'
+import { useMusic } from '@/contexts/Music'
 import type { Audience } from '@/lib/audience'
+import { EVENTS, type EventId } from '@/lib/events'
 import SiteHeader from '@/components/SiteHeader'
 import BottomTabBar from '@/components/BottomTabBar'
 import HashtagMarquee from '@/components/HashtagMarquee'
@@ -16,9 +18,13 @@ import Venues from '@/components/home/Venues'
 import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
 
-// The two forms load only when a guest opens them.
+// The story and the two forms load only when a guest opens them.
+const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
 const MehndiRSVPSection = dynamic(() => import('@/components/MehndiRSVPSection'), { ssr: false })
 const TravelDetailsSection = dynamic(() => import('@/components/TravelDetailsSection'), { ssr: false })
+
+// Which celebrations this guest has already unwrapped (kept on their device).
+const OPENED_KEY = 'ss-unwrapped'
 
 type Panel = 'mehndi-rsvp' | 'travel-details'
 
@@ -32,6 +38,37 @@ function scrollWhenReady(id: string, tries = 40) {
 export default function WeddingHome({ audience }: { audience: Audience | null }) {
   const { t } = useLang()
   const [open, setOpen] = useState<Record<Panel, boolean>>({ 'mehndi-rsvp': false, 'travel-details': false })
+
+  const [story, setStory] = useState(false)
+  const [opened, setOpened] = useState<EventId[]>([])
+  const music = useMusic()
+
+  useEffect(() => {
+    let saved: EventId[] = []
+    try { saved = JSON.parse(localStorage.getItem(OPENED_KEY) ?? '[]') } catch { /* storage blocked */ }
+    const linked = EVENTS.find((e) => window.location.hash === `#ev-${e.id}`)?.id
+    setOpened(EVENTS.map((e) => e.id).filter((id) => saved.includes(id) || id === linked))
+    if (linked) scrollWhenReady(`ev-${linked}`)
+  }, [])
+
+  const unwrap = useCallback((ids: EventId[]) => {
+    setOpened((s) => {
+      const next = EVENTS.map((e) => e.id).filter((id) => s.includes(id) || ids.includes(id))
+      try { localStorage.setItem(OPENED_KEY, JSON.stringify(next)) } catch { /* storage blocked */ }
+      return next
+    })
+  }, [])
+
+  const showTimings = useCallback(() => {
+    unwrap(EVENTS.map((e) => e.id))
+    setTimeout(() => document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' }), 80)
+  }, [unwrap])
+
+  // Music has to start inside the click that opens the story. If it was off
+  // before, the story switches it off again on closing.
+  const startedMusic = useRef(false)
+  const playStory = () => { startedMusic.current = !music.playing; music.play(); setStory(true) }
+  const closeStory = () => { if (startedMusic.current) music.pause(); setStory(false) }
 
   const openPanel = useCallback((id: Panel) => {
     setOpen((s) => ({ ...s, [id]: true }))
@@ -59,8 +96,8 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
     <>
       <SiteHeader audience={audience} />
       <main className="pt-[97px] md:pt-[57px] pb-16">
-        <PartyHero audience={audience} />
-        <Schedule audience={audience} />
+        <PartyHero audience={audience} onPlay={playStory} onSkip={showTimings} />
+        <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />
         <Venues audience={audience} />
         <Checklist audience={audience} onOpen={openPanel} />
 
@@ -78,6 +115,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         </footer>
       </main>
       <BottomTabBar audience={audience} />
+      {story && <StoryPlayer audience={audience} onClose={closeStory} onDetails={showTimings} />}
     </>
   )
 }

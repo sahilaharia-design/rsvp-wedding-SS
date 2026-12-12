@@ -1,10 +1,13 @@
 'use client'
 
-// Details per celebration, day by day: time, place, dress code, actions.
+// The four celebrations, day by day. Each starts wrapped; a tap unwraps its
+// time, place and dress code. "Show all" opens everything at once.
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import Confetti from '@/components/Confetti'
+import { LOOK } from '@/lib/looks'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { PALETTE_HEX } from '@/lib/palette'
@@ -13,27 +16,34 @@ import { DAY_DATES, EVENTS, VENUES, type EventId } from '@/lib/events'
 import { useEventText } from '@/components/home/useEventText'
 import HeartBurst from '@/components/home/HeartBurst'
 
-const LOOK: Record<EventId, { background: string; dark: boolean }> = {
-  bloom: { background: 'linear-gradient(135deg,#17463f,#5c7a57)', dark: true },
-  promise: { background: 'linear-gradient(135deg,#1b2d46,#562447 55%,#8A1530)', dark: true },
-  romance: { background: 'linear-gradient(135deg,#b01055,#d92673 55%,#cf6a17)', dark: true },
-  legacy: { background: 'linear-gradient(135deg,#fff3da,#d8bc82)', dark: false },
-}
-
 const pill = 'min-h-[44px] flex items-center justify-center gap-1.5 rounded-full font-sans transition-colors active:scale-95'
 
-export default function Schedule({ audience }: { audience: Audience | null }) {
+interface Props {
+  audience: Audience | null
+  opened: EventId[]
+  onOpen: (id: EventId) => void
+  onOpenAll: () => void
+}
+
+export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props) {
   const { t } = useLang()
   const text = useEventText()
   const themesRoute = AUDIENCE_CONFIG[audience ?? 'bride'].themesRoute
   const [taps, setTaps] = useState<Partial<Record<EventId, number>>>({})
+  const [burst, setBurst] = useState(0)
   const dayLabels = [t.itDay1, t.itDay2]
 
   return (
     <section id="schedule" className="bg-cream px-4 md:px-8 py-10 scroll-mt-12">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-serif italic text-ink leading-tight" style={{ fontSize: 'clamp(2rem, 7vw, 2.8rem)' }}>{t.scHeading}</h2>
-        <p className="font-sans text-stone mb-6" style={{ fontSize: '0.92rem' }}>{t.scSub}</p>
+        {burst > 0 && <Confetti key={burst} />}
+        <h2 className="font-serif italic text-ink leading-tight" style={{ fontSize: 'clamp(2rem, 8vw, 2.8rem)' }}>{t.rvHeading}</h2>
+        <div className="flex items-center justify-between gap-3 mt-1 mb-5">
+          <p className="font-sans text-stone" style={{ fontSize: '0.9rem' }} aria-live="polite">{t.rvCount.replace('{n}', String(opened.length))}</p>
+          {opened.length < EVENTS.length && (
+            <button type="button" onClick={() => { onOpenAll(); setBurst((n) => n + 1) }} className="min-h-[40px] rounded-full bg-burgundy text-paper-light font-sans px-4" style={{ fontSize: '0.82rem' }}>{t.rvAll}</button>
+          )}
+        </div>
 
         <div className="grid gap-8 md:grid-cols-2 md:gap-5">
           {DAY_DATES.map((date, di) => (
@@ -47,10 +57,27 @@ export default function Schedule({ audience }: { audience: Audience | null }) {
                   const venue = VENUES[e.venue]
                   const { background, dark } = LOOK[e.id]
                   const onHead = dark ? 'text-paper-light' : 'text-ink'
+                  const isOpen = opened.includes(e.id)
                   return (
-                    <motion.li key={e.id} id={`ev-${e.id}`} className="scroll-mt-16 rounded-3xl overflow-hidden bg-paper-light border border-thread-border/60 shadow-[0_10px_30px_rgba(58,15,34,0.12)]"
-                      initial={{ opacity: 0, y: 28, rotate: i % 2 ? 1.5 : -1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                      viewport={{ once: true, margin: '-40px' }} transition={{ type: 'spring', stiffness: 170, damping: 18 }}>
+                    <motion.li key={e.id} id={`ev-${e.id}`} className="scroll-mt-16"
+                      initial={{ opacity: 0, y: 40, rotate: i % 2 ? 3 : -3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                      viewport={{ once: true, margin: '-40px' }} transition={{ type: 'spring', stiffness: 170, damping: 16 }}>
+                      {!isOpen ? (
+                        <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={() => { onOpen(e.id); setBurst((n) => n + 1) }}
+                          aria-label={`${x.name}. ${t.rvTap}`}
+                          className="relative block w-full h-56 rounded-3xl overflow-hidden text-white shadow-[0_14px_34px_rgba(58,15,34,0.28)]">
+                          <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="(min-width: 768px) 500px, 100vw" className="object-cover ken-burns" />
+                          <span aria-hidden="true" className="absolute inset-0 opacity-75" style={{ background }} />
+                          <span aria-hidden="true" className="absolute inset-0 bg-black/20" />
+                          <span className="relative h-full flex flex-col items-center justify-center px-4">
+                            <span className="font-display leading-none text-[#FFE3A3]" style={{ fontSize: '1.9rem' }}>{x.title}</span>
+                            <span className="font-serif leading-[1.08] mt-1" style={{ fontSize: '2.1rem', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>{x.name}</span>
+                            <span className="play-pulse mt-4 rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2.5" style={{ fontSize: '0.9rem' }}>&#127873; {t.rvTap}</span>
+                          </span>
+                        </motion.button>
+                      ) : (
+                    <motion.div initial={{ rotateY: 90, scale: 0.94 }} animate={{ rotateY: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 17 }}
+                      className="rounded-3xl overflow-hidden bg-paper-light border border-thread-border/60 shadow-[0_10px_30px_rgba(58,15,34,0.12)]">
                       <div className="flex items-center gap-3 px-4 py-3.5" style={{ background }}>
                         <div className="min-w-0 flex-1">
                           <p className={`font-display leading-none ${dark ? 'text-[#F3D9A4]' : 'text-burgundy'}`} style={{ fontSize: '1.45rem' }}>{x.title}</p>
@@ -97,6 +124,8 @@ export default function Schedule({ audience }: { audience: Audience | null }) {
                           </button>
                         </div>
                       </div>
+                    </motion.div>
+                      )}
                     </motion.li>
                   )
                 })}

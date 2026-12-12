@@ -105,17 +105,13 @@ export default function TravelLanding() {
       <main className="pb-24">
         {/* ── Hero ── */}
         <section className="relative min-h-[92svh] overflow-hidden bg-ink">
-          <div className="absolute inset-0 ken-burns">
-            <Image
-              src="/photos/us-gaze.jpg"
-              alt="Sakshi and Dr. Sahil smiling at each other on the dance floor"
-              fill priority sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: '62% 0%' }}
-            />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(170deg,#b80d5b,#ff3d6e 45%,#ff8a1f)' }} />
+          <div aria-hidden="true" className="sunburst" />
+          <div className="absolute inset-x-0 top-12 h-[52%]">
+            <Image src="/photos/us-gaze-sticker.webp" alt="Sakshi and Dr. Sahil smiling at each other" fill unoptimized priority className="object-contain object-bottom" />
           </div>
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background: 'linear-gradient(to top, rgba(10,8,7,0.97) 0%, rgba(10,8,7,0.92) 30%, rgba(10,8,7,0.72) 52%, rgba(10,8,7,0.42) 72%, rgba(10,8,7,0.6) 100%)' }} />
+            style={{ background: 'linear-gradient(to top, rgba(40,6,22,0.97) 0%, rgba(40,6,22,0.9) 36%, rgba(40,6,22,0) 62%)' }} />
           <HeroAtmosphere />
 
           <div className="relative z-10 min-h-[92svh] flex flex-col justify-end max-w-3xl mx-auto px-6 md:px-14 pt-36 pb-12">

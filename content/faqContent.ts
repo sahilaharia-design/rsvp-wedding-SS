@@ -65,7 +65,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'What’s the schedule of events?',
-          answer: 'Four celebrations. Wednesday 20 January: Mehndi, 11 am – 2 pm, and Engagement & Cocktail, 5:30 – 11:30 pm. Thursday 21 January: Haldi, 10:30 am – 2:30 pm, and the Wedding, with the baraat at 6:37 pm. The Themes & What to Wear page has the full story behind each.',
+          answer: 'Four celebrations. Wednesday 20 January: Mehndi, 11 am – 2 pm, and Engagement & Cocktail, 5:30 – 11:30 pm. Thursday 21 January: Haldi, 10:30 am – 2:30 pm, and the Wedding, with the baraat at 7 pm. The Themes & What to Wear page has the full story behind each.',
           link: 'themes',
         },
         {
@@ -420,7 +420,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'कार्यक्रम का क्रम क्या है?',
-          answer: 'चार उत्सव। बुधवार 20 जनवरी: मेहंदी, सुबह 11 – दोपहर 2, और सगाई और कॉकटेल, शाम 5:30 – रात 11:30। गुरुवार 21 जनवरी: हल्दी, सुबह 10:30 – दोपहर 2:30, और शादी, बारात शाम 6:37 बजे। हर उत्सव की पूरी कहानी ‘थीम और क्या पहनें’ पेज पर है।',
+          answer: 'चार उत्सव। बुधवार 20 जनवरी: मेहंदी, सुबह 11 – दोपहर 2, और सगाई और कॉकटेल, शाम 5:30 – रात 11:30। गुरुवार 21 जनवरी: हल्दी, सुबह 10:30 – दोपहर 2:30, और शादी, बारात शाम 7 बजे। हर उत्सव की पूरी कहानी ‘थीम और क्या पहनें’ पेज पर है।',
           link: 'themes',
         },
         {
@@ -775,7 +775,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'કાર્યક્રમોનું શેડ્યૂલ શું છે?',
-          answer: 'ચાર ઉત્સવ. બુધવાર 20 જાન્યુઆરી: મહેંદી, સવારે 11 – બપોરે 2, અને સગાઈ અને કોકટેલ, સાંજે 5:30 – રાત્રે 11:30. ગુરુવાર 21 જાન્યુઆરી: હલ્દી, સવારે 10:30 – બપોરે 2:30, અને લગ્ન, બારાત સાંજે 6:37 વાગ્યે. દરેક ઉત્સવની પૂરી વાત ‘થીમ અને શું પહેરવું’ પેજ પર છે.',
+          answer: 'ચાર ઉત્સવ. બુધવાર 20 જાન્યુઆરી: મહેંદી, સવારે 11 – બપોરે 2, અને સગાઈ અને કોકટેલ, સાંજે 5:30 – રાત્રે 11:30. ગુરુવાર 21 જાન્યુઆરી: હલ્દી, સવારે 10:30 – બપોરે 2:30, અને લગ્ન, બારાત સાંજે 7 વાગ્યે. દરેક ઉત્સવની પૂરી વાત ‘થીમ અને શું પહેરવું’ પેજ પર છે.',
           link: 'themes',
         },
         {

@@ -1,82 +1,90 @@
 'use client'
 
-// First screen: the couple, one question, and the programme straight away.
-// Phones: photo on top, programme card overlapping its lower edge.
-// Large screens: photo arch beside the copy and the programme.
+// The poster: the couple as a sticker on a spinning sunburst and one big
+// "press play". Guests in a hurry skip straight to the timings.
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import type { Audience } from '@/lib/audience'
+import Countdown from '@/components/Countdown'
 import Confetti from '@/components/Confetti'
-import HeroAtmosphere from '@/components/HeroAtmosphere'
-import Glance from '@/components/home/Glance'
+
+const shadow = { textShadow: '0 3px 0 rgba(90,0,40,0.35)' }
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
+  initial: { opacity: 0, y: 24, scale: 0.92 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  transition: { type: 'spring' as const, stiffness: 160, damping: 15, delay },
 })
 
-const shadow = { textShadow: '0 2px 14px rgba(20,6,12,0.85)' }
+function Sticker({ children, className, color, delay }: { children: React.ReactNode; className: string; color: string; delay: number }) {
+  return (
+    <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 13, delay }}
+      className={`absolute z-10 ${className}`}>
+      <span className={`sticker-bob block rounded-full px-3 py-1.5 font-sans font-bold shadow-lg border-2 border-white whitespace-nowrap ${color}`} style={{ fontSize: '0.8rem', animationDelay: `${delay}s` }}>
+        {children}
+      </span>
+    </motion.span>
+  )
+}
 
-export default function PartyHero({ audience }: { audience: Audience | null }) {
+export default function PartyHero({ audience, onPlay, onSkip }: { audience: Audience | null; onPlay: () => void; onSkip: () => void }) {
   const { t } = useLang()
   const [pop, setPop] = useState(false)
-  const [days, setDays] = useState<number | null>(null)
 
   useEffect(() => {
-    const todayIST = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
-    setDays(Math.round((Date.parse('2027-01-20') - Date.parse(todayIST)) / 86_400_000))
     const id = setTimeout(() => setPop(true), 500) // one welcome burst
     return () => clearTimeout(id)
   }, [])
 
   return (
-    <section id="hero" className="relative overflow-hidden" style={{ background: 'linear-gradient(170deg,#3a0f22 0%,#220a18 60%,#14070f 100%)' }}>
+    <section id="hero" className="relative overflow-hidden text-center" style={{ background: 'linear-gradient(170deg,#b80d5b 0%,#ff3d6e 45%,#ff8a1f 100%)' }}>
+      <div aria-hidden="true" className="sunburst" />
       {pop && <Confetti />}
 
-      <div className="lg:max-w-6xl lg:mx-auto lg:px-8 lg:py-8 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:items-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="relative h-[54svh] min-h-[380px] max-h-[560px] lg:h-[min(76svh,640px)] lg:max-h-none lg:rounded-t-full lg:rounded-b-3xl lg:overflow-hidden lg:border-2 lg:border-gold/60 lg:shadow-2xl"
-        >
-          <Image
-            src="/photos/us-gaze.jpg"
-            alt="Sakshi and Dr. Sahil smiling at each other on the dance floor"
-            fill priority sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-            style={{ objectPosition: '62% 8%' }}
-          />
-          <div aria-hidden="true" className="absolute inset-0 lg:hidden"
-            style={{ background: 'linear-gradient(to top, #2c0c1c 0%, rgba(44,12,28,0.8) 22%, rgba(44,12,28,0) 48%)' }} />
-        </motion.div>
-
-        <div className="relative z-10 -mt-24 lg:mt-0 px-4 lg:px-0 pb-8 lg:pb-0 max-w-xl mx-auto lg:max-w-none lg:mx-0 text-center lg:text-left">
-          <motion.p {...rise(0.15)} className="font-display gold-glint text-paper-light leading-none"
-            style={{ fontSize: 'clamp(1.6rem, 6.5vw, 2.4rem)', ...shadow }}>
+      <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-5 lg:pt-8 pb-7 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:items-center">
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+          <motion.p {...rise(0.05)} className="font-display text-white leading-none" style={{ fontSize: 'clamp(1.7rem, 7.5vw, 2.8rem)', ...shadow }}>
             #SakshiKoMilaKinara
           </motion.p>
-          <motion.h1 {...rise(0.22)} className="font-serif italic text-paper-light leading-[1.02] mt-1"
-            style={{ fontSize: 'clamp(2.6rem, 11vw, 4.2rem)', ...shadow }}>
+          <motion.h1 {...rise(0.15)} className="font-serif italic text-white leading-[1.02] mt-1 text-balance" style={{ fontSize: 'clamp(2.7rem, 12.5vw, 5rem)', ...shadow }}>
             {t.hpExcited}
           </motion.h1>
-          <motion.div {...rise(0.3)} className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 mt-2 mb-5">
-            <p className="font-sans text-paper-light/90" style={{ fontSize: '0.9rem' }}>
-              {audience === 'bride' ? t.brideEventDates : t.eventDates} · Delhi
-            </p>
-            {days !== null && days > 0 && (
-              <p className="rounded-full bg-gradient-to-r from-[#C2185B] to-[#E2971F] px-3 py-1 font-sans font-medium text-white" style={{ fontSize: '0.8rem' }}>
-                {t.exDaysToGo.replace('{n}', String(days))}
-              </p>
-            )}
-          </motion.div>
-          <motion.div {...rise(0.38)} id="itinerary" className="scroll-mt-16">
-            <Glance />
-          </motion.div>
+        </div>
+
+        {/* The couple, with the play button on top of them. */}
+        <div className="relative mx-auto mt-2 w-full max-w-[420px] h-[min(50svh,480px)] min-h-[330px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:h-[min(76svh,620px)] lg:max-w-none">
+          <motion.button type="button" onClick={onPlay} aria-label={`${t.plPress}. ${t.plSub}`}
+            initial={{ y: '30%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 80, damping: 15, delay: 0.2 }}
+            className="absolute inset-0 w-full">
+            <Image src="/photos/us-gaze-sticker.webp" alt="Sakshi and Dr. Sahil smiling at each other" fill unoptimized priority className="object-contain object-bottom" />
+          </motion.button>
+          <Sticker delay={0.7} className="left-0 top-[8%] -rotate-12" color="bg-[#FFD84D] text-burgundy">20 JAN</Sticker>
+          <Sticker delay={0.9} className="right-0 top-[18%] rotate-12" color="bg-[#1f8a6d] text-white">21 JAN</Sticker>
+          <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center pointer-events-none">
+          <motion.button type="button" onClick={onPlay} tabIndex={-1} aria-hidden="true"
+            {...rise(0.55)} whileTap={{ scale: 0.92 }}
+            className="pointer-events-auto flex items-center gap-3 rounded-full bg-white text-burgundy pl-2 pr-6 py-2 shadow-2xl whitespace-nowrap">
+            <span className="play-pulse w-12 h-12 rounded-full bg-[#d1105a] flex items-center justify-center">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5l12 7-12 7z" /></svg>
+            </span>
+            <span className="font-sans font-bold" style={{ fontSize: '1.15rem' }}>{t.plPress}</span>
+          </motion.button>
+          </div>
+        </div>
+
+        <div className="mt-3 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="font-sans font-medium text-white" style={{ fontSize: '0.84rem' }}>&#9835; {t.plSub}</p>
+          <div className="mt-3 min-h-[76px]"><Countdown light /></div>
+          <p className="font-sans text-white mt-2" style={{ fontSize: '0.9rem' }}>
+            {audience === 'bride' ? t.brideEventDates : t.eventDates} · Delhi
+          </p>
+          <button type="button" onClick={onSkip} className="mt-3 min-h-[44px] rounded-full border-2 border-white/80 text-white font-sans font-medium px-5 hover:bg-white hover:text-burgundy transition-colors" style={{ fontSize: '0.86rem' }}>
+            {t.plSkip} &darr;
+          </button>
         </div>
       </div>
-      <HeroAtmosphere />
     </section>
   )
 }
