@@ -150,7 +150,7 @@ export default function TravelLanding() {
                 >
                   {t.tlCTA} &darr;
                 </button>
-                <Link href="/groom#itinerary" className="block mt-4 font-sans text-[#F3D9A4] underline underline-offset-4" style={{ fontSize: '0.92rem', ...textShadow }}>
+                <Link href="/groom#schedule" className="block mt-4 font-sans text-[#F3D9A4] underline underline-offset-4" style={{ fontSize: '0.92rem', ...textShadow }}>
                   {t.hpSeeItinerary} &rarr;
                 </Link>
                 <p className="font-sans text-paper-light/75 mt-3" style={{ fontSize: '0.8rem', ...textShadow }}>{t.tlMicro}</p>

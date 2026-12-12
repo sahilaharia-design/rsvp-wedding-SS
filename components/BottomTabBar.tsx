@@ -7,7 +7,7 @@
 // replaces) — this is navigation, not a contextual nudge, so it doesn't
 // hide/show based on scroll position.
 //
-// Itinerary and Mehndi are anchors on the home page: from there a tab scrolls
+// Schedule, Venues and Mehndi are anchors on the home page: from there a tab scrolls
 // (or opens the form); from another page it navigates to `<home>#<anchor>`.
 // `audience` is null on "/".
 import Link from 'next/link'
@@ -30,13 +30,11 @@ export default function BottomTabBar({ audience }: { audience: Audience | null }
 
   const tabs: Tab[] = [
     { label: t.navHome, href: home },
-    { label: t.navItinerary, href: `${home}#itinerary`, anchorId: 'itinerary' },
+    { label: t.navSchedule, href: `${home}#schedule`, anchorId: 'schedule' },
+    { label: t.navVenues, href: `${home}#venues`, anchorId: 'venues' },
     { label: t.navTabDress, href: config.themesRoute },
     audience
       ? { label: t.navMehndi, href: `${home}#mehndi-rsvp`, anchorId: 'mehndi-rsvp' }
-      : { label: t.navMakeup, href: config.makeupRoute },
-    audience
-      ? { label: t.navFaq, href: config.faqRoute }
       : { label: t.navMore, href: '/#more', anchorId: 'more' },
   ]
 

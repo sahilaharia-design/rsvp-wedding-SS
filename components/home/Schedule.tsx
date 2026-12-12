@@ -1,0 +1,109 @@
+'use client'
+
+// Details per celebration, day by day: time, place, dress code, actions.
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { useLang } from '@/contexts/Language'
+import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
+import { PALETTE_HEX } from '@/lib/palette'
+import { downloadCalendar } from '@/lib/calendar'
+import { DAY_DATES, EVENTS, VENUES, type EventId } from '@/lib/events'
+import { useEventText } from '@/components/home/useEventText'
+import HeartBurst from '@/components/home/HeartBurst'
+
+const LOOK: Record<EventId, { background: string; dark: boolean }> = {
+  bloom: { background: 'linear-gradient(135deg,#17463f,#5c7a57)', dark: true },
+  promise: { background: 'linear-gradient(135deg,#1b2d46,#562447 55%,#8A1530)', dark: true },
+  romance: { background: 'linear-gradient(135deg,#b01055,#d92673 55%,#cf6a17)', dark: true },
+  legacy: { background: 'linear-gradient(135deg,#fff3da,#d8bc82)', dark: false },
+}
+
+const pill = 'min-h-[44px] flex items-center justify-center gap-1.5 rounded-full font-sans transition-colors active:scale-95'
+
+export default function Schedule({ audience }: { audience: Audience | null }) {
+  const { t } = useLang()
+  const text = useEventText()
+  const themesRoute = AUDIENCE_CONFIG[audience ?? 'bride'].themesRoute
+  const [taps, setTaps] = useState<Partial<Record<EventId, number>>>({})
+  const dayLabels = [t.itDay1, t.itDay2]
+
+  return (
+    <section id="schedule" className="bg-cream px-4 md:px-8 py-10 scroll-mt-12">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="font-serif italic text-ink leading-tight" style={{ fontSize: 'clamp(2rem, 7vw, 2.8rem)' }}>{t.scHeading}</h2>
+        <p className="font-sans text-stone mb-6" style={{ fontSize: '0.92rem' }}>{t.scSub}</p>
+
+        <div className="grid gap-8 md:grid-cols-2 md:gap-5">
+          {DAY_DATES.map((date, di) => (
+            <div key={date}>
+              <h3 className="flex items-center gap-3 font-sans font-medium uppercase text-burgundy mb-3" style={{ fontSize: '0.76rem', letterSpacing: '0.16em' }}>
+                {dayLabels[di]}<span aria-hidden="true" className="flex-1 h-px bg-thread-border" />
+              </h3>
+              <ol className="space-y-4">
+                {EVENTS.filter((e) => e.date === date).map((e, i) => {
+                  const x = text(e)
+                  const venue = VENUES[e.venue]
+                  const { background, dark } = LOOK[e.id]
+                  const onHead = dark ? 'text-paper-light' : 'text-ink'
+                  return (
+                    <motion.li key={e.id} id={`ev-${e.id}`} className="scroll-mt-16 rounded-3xl overflow-hidden bg-paper-light border border-thread-border/60 shadow-[0_10px_30px_rgba(58,15,34,0.12)]"
+                      initial={{ opacity: 0, y: 28, rotate: i % 2 ? 1.5 : -1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                      viewport={{ once: true, margin: '-40px' }} transition={{ type: 'spring', stiffness: 170, damping: 18 }}>
+                      <div className="flex items-center gap-3 px-4 py-3.5" style={{ background }}>
+                        <div className="min-w-0 flex-1">
+                          <p className={`font-display leading-none ${dark ? 'text-[#F3D9A4]' : 'text-burgundy'}`} style={{ fontSize: '1.45rem' }}>{x.title}</p>
+                          <h4 className={`font-serif leading-[1.1] ${onHead}`} style={{ fontSize: '1.7rem' }}>{x.name}</h4>
+                          <p className={`font-sans font-medium mt-1 ${onHead}`} style={{ fontSize: '0.95rem' }}>{x.time}</p>
+                          {!x.timeKnown && e.readyByFive && <p className={`font-sans opacity-80 ${onHead}`} style={{ fontSize: '0.75rem' }}>{t.scStartSoon}</p>}
+                        </div>
+                        <div className={`relative flex-shrink-0 w-[4.75rem] h-24 rounded-t-full rounded-b-xl overflow-hidden border-2 ${dark ? 'border-[#F3D9A4]/70' : 'border-gold'}`}>
+                          <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="80px" className="object-cover" />
+                        </div>
+                      </div>
+
+                      <div className="px-4 py-3.5">
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="font-sans text-ink leading-snug" style={{ fontSize: '0.9rem' }}>{venue.short}</p>
+                          <a href={venue.maps} target="_blank" rel="noopener noreferrer"
+                            className="flex-shrink-0 rounded-full border border-burgundy text-burgundy font-sans px-3 py-1.5 hover:bg-burgundy hover:text-paper-light transition-colors" style={{ fontSize: '0.76rem' }}>
+                            {t.scDirections} &#8599;
+                          </a>
+                        </div>
+                        <p className="font-sans text-stone leading-[1.5] mt-2.5" style={{ fontSize: '0.82rem' }}>{x.dressLabel}: {x.dress}</p>
+                        <div className="flex gap-1.5 mt-2" aria-hidden="true">
+                          {x.chapter.palette.map((p) => (
+                            <span key={p} className="w-4 h-4 rounded-full border border-ink/15" style={{ background: PALETTE_HEX[p] }} />
+                          ))}
+                        </div>
+                        <div className="flex items-stretch gap-2 mt-3">
+                          <Link href={`${themesRoute}#${e.id}`} className={`${pill} flex-1 bg-burgundy text-paper-light`} style={{ fontSize: '0.8rem' }}>
+                            {t.dkWear}
+                          </Link>
+                          <button type="button" onClick={() => downloadCalendar(e.id)} aria-label={`${t.scAddCal}: ${x.name}`} title={t.scAddCal}
+                            className={`${pill} w-11 border border-thread-border text-burgundy hover:border-burgundy`}>
+                            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+                            </svg>
+                          </button>
+                          <button type="button" onClick={() => setTaps((s) => ({ ...s, [e.id]: (s[e.id] ?? 0) + 1 }))}
+                            aria-label={`${t.dkCantWait}: ${x.name}`} title={t.dkCantWait}
+                            className={`${pill} relative min-w-11 px-3 border border-thread-border text-burgundy hover:border-burgundy`}>
+                            <span aria-hidden="true" style={{ color: taps[e.id] ? '#ED237A' : undefined }}>&#9829;</span>
+                            {taps[e.id] ? <span style={{ fontSize: '0.8rem' }}>{taps[e.id]}</span> : null}
+                            <HeartBurst tick={taps[e.id] ?? 0} />
+                          </button>
+                        </div>
+                      </div>
+                    </motion.li>
+                  )
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

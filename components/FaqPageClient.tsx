@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+import SiteHeader from '@/components/SiteHeader'
 import BottomTabBar from '@/components/BottomTabBar'
 import { useLang, type Strings } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, OTHER_AUDIENCE, type Audience } from '@/lib/audience'
@@ -296,20 +296,8 @@ export default function FaqPageClient({ audience }: { audience: Audience }) {
   return (
     <>
       <main className="min-h-screen bg-paper pb-16">
-        <nav className="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-thread-border/60">
-          <div className="max-w-3xl mx-auto px-6 md:px-14 py-4 flex flex-wrap items-center justify-between gap-3">
-            <Link href={config.route} className="font-display text-burgundy" style={{ fontSize: '1.4rem' }}>
-              S&nbsp;&amp;&nbsp;S
-            </Link>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-sans uppercase text-ink/70"
-              style={{ fontSize: '0.75rem', letterSpacing: '0.14em' }}>
-              <Link href={config.route} className="hover:text-burgundy transition-colors">{t.navHome}</Link>
-              <Link href={`${config.route}#mehndi-rsvp`} className="hover:text-burgundy transition-colors">{t.navMehndi}</Link>
-              <Link href={config.makeupRoute} className="hover:text-burgundy transition-colors">{t.navMakeup}</Link>
-            </div>
-            <LanguageSwitcher variant="light" />
-          </div>
-        </nav>
+        <SiteHeader audience={audience} />
+        <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

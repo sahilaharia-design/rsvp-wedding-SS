@@ -65,7 +65,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'What’s the schedule of events?',
-          answer: 'Four celebrations: Mehndi (20 January, morning), Engagement & Cocktail (20 January, evening), Haldi (21 January, morning), and the Wedding (21 January, evening). The Themes & What to Wear page has the full story behind each. A day-wise itinerary with exact timings is coming soon.',
+          answer: 'Four celebrations: Mehndi (20 January, morning), Engagement & Cocktail (20 January, evening), Haldi (21 January, morning), and the Wedding (21 January, evening). The Themes & What to Wear page has the full story behind each. Venues and directions are on the home page; start times still to come will be added there.',
           link: 'themes',
         },
         {
@@ -195,13 +195,13 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'same-venue',
           audience: 'groom',
           question: 'Are all the events at the same venue?',
-          answer: 'Almost all the celebrations are at the main venue/hotel, so you won’t need to travel between different places for most of the stay.',
+          answer: 'Mehndi, Engagement & Cocktail and Haldi are at Ramada by Wyndham, Pitampura. The Wedding is at Club Victoria by Kawatra, close by.',
         },
         {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'Where is the Wedding venue?',
-          answer: 'The Wedding on 21 January is at a separate venue, about 400 metres from the main venue/hotel.',
+          answer: 'Club Victoria by Kawatra, adjacent to the D.C.P. Office near Keshav Mahavidyalaya, Pitampura. It is about 400 metres from the Ramada.',
         },
         {
           id: 'wedding-venue-transport',
@@ -420,7 +420,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'कार्यक्रम का क्रम क्या है?',
-          answer: 'चार उत्सव: मेहंदी (20 जनवरी, सुबह), सगाई और कॉकटेल (20 जनवरी, शाम), हल्दी (21 जनवरी, सुबह), और शादी (21 जनवरी, शाम)। हर उत्सव की पूरी कहानी थीम्स और पहनावा पेज पर है। सही समय के साथ दिन-वार कार्यक्रम जल्द आ रहा है।',
+          answer: 'चार उत्सव: मेहंदी (20 जनवरी, सुबह), सगाई और कॉकटेल (20 जनवरी, शाम), हल्दी (21 जनवरी, सुबह), और शादी (21 जनवरी, शाम)। हर उत्सव की पूरी कहानी थीम्स और पहनावा पेज पर है। स्थान और रास्ता होम पेज पर है; बाकी शुरू होने के समय भी वहीं जोड़े जाएँगे।',
           link: 'themes',
         },
         {
@@ -550,13 +550,13 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'same-venue',
           audience: 'groom',
           question: 'क्या सभी उत्सव एक ही वेन्यू पर हैं?',
-          answer: 'लगभग सभी उत्सव मुख्य वेन्यू/होटल में ही हैं, तो ठहरने के दौरान ज़्यादातर समय आपको अलग-अलग जगहों पर आने-जाने की ज़रूरत नहीं पड़ेगी।',
+          answer: 'मेहंदी, सगाई और कॉकटेल और हल्दी Ramada by Wyndham, पीतमपुरा में हैं। शादी पास ही Club Victoria by Kawatra में है।',
         },
         {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'शादी का वेन्यू कहाँ है?',
-          answer: '21 जनवरी की शादी एक अलग वेन्यू पर है, मुख्य वेन्यू/होटल से लगभग 400 मीटर दूर।',
+          answer: 'Club Victoria by Kawatra, D.C.P. ऑफ़िस के पास, केशव महाविद्यालय के नज़दीक, पीतमपुरा। यह Ramada से लगभग 400 मीटर दूर है।',
         },
         {
           id: 'wedding-venue-transport',
@@ -775,7 +775,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'schedule',
           question: 'કાર્યક્રમોનું શેડ્યૂલ શું છે?',
-          answer: 'ચાર ઉત્સવો: મહેંદી (20 જાન્યુઆરી, સવારે), સગાઈ અને કૉકટેલ (20 જાન્યુઆરી, સાંજે), હળદી (21 જાન્યુઆરી, સવારે), અને લગ્ન (21 જાન્યુઆરી, સાંજે). દરેકની સંપૂર્ણ વાર્તા થીમ્સ અને પોશાક પાના પર છે. ચોક્કસ સમય સાથે દિવસ પ્રમાણેનો કાર્યક્રમ જલદી આવશે.',
+          answer: 'ચાર ઉત્સવો: મહેંદી (20 જાન્યુઆરી, સવારે), સગાઈ અને કૉકટેલ (20 જાન્યુઆરી, સાંજે), હળદી (21 જાન્યુઆરી, સવારે), અને લગ્ન (21 જાન્યુઆરી, સાંજે). દરેકની સંપૂર્ણ વાર્તા થીમ્સ અને પોશાક પાના પર છે. સ્થળ અને રસ્તો હોમ પેજ પર છે; બાકી શરૂ થવાના સમય પણ ત્યાં ઉમેરાશે.',
           link: 'themes',
         },
         {
@@ -905,13 +905,13 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'same-venue',
           audience: 'groom',
           question: 'શું બધા ઉત્સવો એક જ વેન્યુ પર છે?',
-          answer: 'લગભગ બધા ઉત્સવો મુખ્ય વેન્યુ/હોટેલમાં જ છે, તો રોકાણ દરમિયાન મોટાભાગે તમારે અલગ-અલગ જગ્યાએ જવાની જરૂર નહીં પડે.',
+          answer: 'મહેંદી, સગાઈ અને કોકટેલ અને હલ્દી Ramada by Wyndham, પીતમપુરામાં છે. લગ્ન નજીક જ Club Victoria by Kawatra માં છે.',
         },
         {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'લગ્નનું વેન્યુ ક્યાં છે?',
-          answer: '21 જાન્યુઆરીનાં લગ્ન એક અલગ વેન્યુ પર છે, મુખ્ય વેન્યુ/હોટેલથી લગભગ 400 મીટર દૂર.',
+          answer: 'Club Victoria by Kawatra, D.C.P. ઑફિસની બાજુમાં, કેશવ મહાવિદ્યાલય પાસે, પીતમપુરા. તે Ramada થી લગભગ 400 મીટર દૂર છે.',
         },
         {
           id: 'wedding-venue-transport',

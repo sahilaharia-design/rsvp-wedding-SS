@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useLang, themesStrings } from '@/contexts/Language'
 import ThemesChapter from '@/components/ThemesChapter'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+import SiteHeader from '@/components/SiteHeader'
 import BottomTabBar from '@/components/BottomTabBar'
 import { useThemeChapters } from '@/lib/useThemeChapters'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
@@ -29,40 +29,20 @@ export default function ThemesPageClient({ audience }: { audience: Audience }) {
     <main className="bg-paper pb-16">
       {/* ── Reading-progress thread ── */}
       <motion.div
-        className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left"
+        className="fixed top-0 left-0 right-0 z-[90] h-[3px] origin-left"
         style={{ scaleX: progress, background: 'linear-gradient(90deg, #A17B3D, #760D25)' }}
       />
 
       {/* ── Nav ── */}
-      <nav className="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-thread-border/60">
-        <div className="max-w-6xl mx-auto px-6 md:px-14 py-4 flex flex-wrap items-center justify-between gap-3">
-          <Link href={homeRoute} className="font-display text-burgundy" style={{ fontSize: '1.4rem' }}>
-            S&nbsp;&amp;&nbsp;S
-          </Link>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-sans uppercase text-ink/70"
-            style={{ fontSize: '0.75rem', letterSpacing: '0.14em' }}>
-            <Link href={homeRoute} className="hover:text-burgundy transition-colors">{t.navHome}</Link>
-            {chapters.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="hover:text-burgundy transition-colors hidden sm:inline">
-                {c.event}
-              </a>
-            ))}
-            <a href="#what-to-wear" className="hover:text-burgundy transition-colors">{t.whatToWearShort}</a>
-            <Link href={`${homeRoute}#mehndi-rsvp`} className="hover:text-burgundy transition-colors">
-              {t.navMehndiRSVP}
-            </Link>
-            <Link href={AUDIENCE_CONFIG[audience].makeupRoute} className="hover:text-burgundy transition-colors">
-              {t.navMakeup}
-            </Link>
-            {!isBride && (
-              <Link href="/groom#travel-details" className="text-burgundy font-semibold hover:text-ink transition-colors">
-                {t.navTravel}
-              </Link>
-            )}
-          </div>
-          <LanguageSwitcher variant="light" />
-        </div>
-      </nav>
+      <SiteHeader audience={audience} />
+        <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
+        <nav aria-label={t.navDress} className="flex gap-2 overflow-x-auto px-4 py-2.5 bg-paper md:justify-center">
+          {chapters.map((c) => (
+            <a key={c.id} href={`#${c.id}`} className="flex-shrink-0 rounded-full border border-thread-border font-sans text-ink px-3.5 py-2 hover:border-burgundy" style={{ fontSize: '0.8rem' }}>
+              {c.event}
+            </a>
+          ))}
+        </nav>
 
       {/* ── Hero ── */}
       <section className="relative">
