@@ -16,7 +16,7 @@ interface MusicContextValue {
 
 const MusicContext = createContext<MusicContextValue | null>(null)
 
-// An original 128 BPM dhol-pop track made for this site, arranged so each scene
+// An original 128 BPM dhol, nagada and shehnai track made for this site, arranged so each scene
 // of the press-play story is two bars. Never autoplays: it only starts from a
 // click on MusicToggle or Press play.
 export const BAR_SECONDS = 1.875
@@ -60,7 +60,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   return (
     <MusicContext.Provider value={{ playing, toggle, play, pause, seek }}>
       {children}
-      <audio ref={audioRef} loop preload="auto" src="/audio/party-theme.m4a" />
+      <audio ref={audioRef} loop preload="auto" src="/audio/wedding-dhol.m4a" />
     </MusicContext.Provider>
   )
 }
