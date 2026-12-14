@@ -311,3 +311,8 @@ select {
 @keyframes soft-pulse { 0% { box-shadow: 0 0 0 0 rgba(231,197,131,0.65); } 70%, 100% { box-shadow: 0 0 0 11px rgba(231,197,131,0); } }
 .soft-pulse { animation: soft-pulse 2.6s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .soft-pulse { animation: none; } }
+
+/* Emojis drifting around the first screen's photo. */
+@keyframes floaty { 0%, 100% { translate: 0 0; rotate: -9deg; } 50% { translate: 0 -11px; rotate: 9deg; } }
+.floaty { animation: floaty 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty { animation: none; } }

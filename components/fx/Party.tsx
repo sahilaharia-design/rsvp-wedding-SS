@@ -11,7 +11,7 @@ export type PartyTheme = EventId | 'party' | 'petals'
 type Shape = 'paper' | 'petal' | 'leaf' | 'flower' | 'star' | 'ring' | 'dot' | 'puff'
 
 const THEMES: Record<PartyTheme, { colors: string[]; shapes: Shape[]; fireworks?: boolean }> = {
-  petals: { colors: ['#f3b7c4', '#e7c583', '#fbe9e0'], shapes: ['petal'] },
+  petals: { colors: ['#ffb3cf', '#ffd84d', '#fff3e0', '#ff9a3d'], shapes: ['petal', 'petal', 'petal', 'flower', 'dot'] },
   party: { colors: ['#FFD84D', '#ffffff', '#ff2e7e', '#2ed3a1', '#7c4dff', '#ff8a1f'], shapes: ['paper', 'paper', 'petal', 'star', 'dot'] },
   bloom: { colors: ['#b6e36a', '#ffc7d9', '#ffe9c2', '#4fbf8b', '#ffffff'], shapes: ['leaf', 'leaf', 'flower', 'paper', 'petal'] },
   promise: { colors: ['#ffd76a', '#ffffff', '#c48bff', '#ff6fb5', '#8ec5ff'], shapes: ['star', 'star', 'ring', 'paper', 'dot'] },

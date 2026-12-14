@@ -1,8 +1,9 @@
 'use client'
 
 // The first screen: who is getting married, what happens on which day, one
-// "press play" and four games. Kept quiet on purpose: one photograph, gold
-// hairlines and a few petals. Guests in a hurry skip to the timings.
+// "press play" and four games. Festive but ordered: one photograph, with the
+// emojis kept in the margins around it so nothing is covered. Guests in a
+// hurry skip to the timings.
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useLang, themesStrings } from '@/contexts/Language'
@@ -12,8 +13,18 @@ import Party from '@/components/fx/Party'
 import GameBubbles from '@/components/peek/GameBubbles'
 import type { EventId } from '@/lib/events'
 
-const GOLD = '#E7C583'
-const CREAM = '#FBEBD5'
+const GOLD = '#FFD97A'
+const CREAM = '#FFF3E0'
+
+// One emoji per celebration, the 20th on the left and the 21st on the right.
+const FLOATERS = [
+  { icon: '\u{1F33F}', place: 'right-full mr-3 top-[10%]' },
+  { icon: '\u{1F942}', place: 'right-full mr-6 top-[41%]' },
+  { icon: '\u{1F483}', place: 'right-full mr-2 top-[72%]' },
+  { icon: '\u{1F33C}', place: 'left-full ml-5 top-[6%]' },
+  { icon: '\u{1F941}', place: 'left-full ml-2 top-[38%]' },
+  { icon: '\u{1F48D}', place: 'left-full ml-6 top-[69%]' },
+]
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 14 },
@@ -33,14 +44,15 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
   const { t, lang } = useLang()
   const tt = themesStrings[lang]
   const days = [
-    { date: '2027-01-20', lines: [t.exEvMehndi, `${t.pkCocktail} & ${t.pkSangeet}`] },
-    { date: '2027-01-21', lines: [t.exEvHaldi, `${t.pkBaraat} · ${t.pkWedding}`] },
+    { date: '2027-01-20', tag: 'bg-[#FFD84D] text-burgundy', lines: [t.exEvMehndi, `${t.pkCocktail} & ${t.pkSangeet}`] },
+    { date: '2027-01-21', tag: 'bg-[#127a5e] text-white', lines: [t.exEvHaldi, `${t.pkBaraat} · ${t.pkWedding}`] },
   ] as const
   const names = [t.exEvMehndi, t.exEvEngage, t.exEvHaldi, t.exEvWedding]
 
   return (
-    <section id="hero" className="relative overflow-hidden text-center" style={{ overflow: 'clip', color: CREAM, background: 'radial-gradient(120% 70% at 50% 32%, #7c1c47 0%, #561031 48%, #350a22 100%)' }}>
-      <Party theme="petals" rain={1.6} />
+    <section id="hero" className="relative overflow-hidden text-center" style={{ overflow: 'clip', color: CREAM, background: 'radial-gradient(120% 62% at 50% 30%, #dc2a70 0%, #b0105a 46%, #700a48 100%)' }}>
+      <div aria-hidden="true" className="sunburst opacity-60" />
+      <Party theme="petals" rain={4} />
 
       <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-4 lg:pt-10 pb-9 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
@@ -54,15 +66,21 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
         </div>
 
         {/* The couple under the floral arch, with the play button on its sill. */}
-        <motion.div {...rise(0.3)} className="relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-528px),420px)] w-[min(80vw,max(232px,calc((100svh-528px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
-          <span aria-hidden="true" className="absolute -inset-1.5 rounded-t-full rounded-b-[22px] border opacity-60" style={{ borderColor: GOLD }} />
+        <motion.div {...rise(0.3)} className="relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-550px),420px)] w-[min(80vw,max(232px,calc((100svh-550px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
+          {FLOATERS.map((f, i) => (
+            <motion.span key={f.icon} aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 12, delay: 0.5 + i * 0.12 }}
+              className={`absolute pointer-events-none select-none ${f.place}`}>
+              <span className="floaty block leading-none drop-shadow-[0_4px_8px_rgba(60,0,30,0.45)]" style={{ fontSize: '1.9rem', animationDelay: `${i * -0.7}s` }}>{f.icon}</span>
+            </motion.span>
+          ))}
+          <span aria-hidden="true" className="absolute -inset-1.5 rounded-t-full rounded-b-[22px] border-2" style={{ borderColor: GOLD }} />
           <button type="button" onClick={onPlay} aria-label={`${t.plPress}. ${t.pkPlaySub}`} className="absolute inset-0 rounded-t-full rounded-b-2xl overflow-hidden">
             <Image src="/photos/us-hall-gaze.jpg" alt="Sakshi and Dr. Sahil beneath a floral arch" fill priority sizes="(min-width: 1024px) 480px, 80vw" className="object-cover ken-burns" style={{ objectPosition: '50% 30%' }} />
           </button>
           <div className="absolute inset-x-0 -bottom-6 flex justify-center pointer-events-none">
             <motion.button type="button" onClick={onPlay} tabIndex={-1} aria-hidden="true" whileTap={{ scale: 0.95 }}
               className="soft-pulse pointer-events-auto flex items-center gap-2.5 rounded-full pl-1.5 pr-5 py-1.5 shadow-xl whitespace-nowrap text-burgundy" style={{ background: CREAM }}>
-              <span className="w-10 h-10 rounded-full bg-burgundy flex items-center justify-center">
+              <span className="w-10 h-10 rounded-full bg-[#d6115f] flex items-center justify-center">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill={CREAM}><path d="M8 5l12 7-12 7z" /></svg>
               </span>
               <span className="text-left leading-tight">
@@ -77,8 +95,8 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
           {/* The two days at a glance. */}
           <motion.dl {...rise(0.45)} className="grid grid-cols-2 max-w-[420px] mx-auto">
             {days.map((d, i) => (
-              <div key={d.date} className={`px-1 ${i ? 'border-l' : ''}`} style={{ borderColor: 'rgba(231,197,131,0.35)' }}>
-                <dt className="font-sans uppercase" style={{ fontSize: '0.64rem', letterSpacing: '0.16em', color: GOLD }}>{tt.dow[d.date]}</dt>
+              <div key={d.date} className={`px-1 ${i ? 'border-l' : ''}`} style={{ borderColor: 'rgba(255,217,122,0.45)' }}>
+                <dt className="mb-1"><span className={`inline-block rounded-full px-2.5 py-0.5 font-sans font-bold uppercase ${d.tag}`} style={{ fontSize: '0.64rem', letterSpacing: '0.1em' }}>{tt.dow[d.date]}</span></dt>
                 {d.lines.map((line) => (
                   <dd key={line} className="font-serif leading-snug" style={{ fontSize: '1rem' }}>{line}</dd>
                 ))}
@@ -98,13 +116,13 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
         </div>
       </div>
 
-      {/* A thin ribbon of what is coming. */}
-      <div aria-hidden="true" className="marquee relative overflow-hidden border-t py-3" style={{ borderColor: 'rgba(231,197,131,0.3)' }}>
+      {/* A marigold ribbon of what is coming. */}
+      <div aria-hidden="true" className="marquee relative -mx-4 mb-4 -rotate-1 overflow-hidden bg-[#FFD84D] py-2.5 shadow-lg">
         <div className="marquee-track flex w-max items-center">
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 items-center">
               {[0, 1].map((j) => names.map((n) => (
-                <span key={`${j}-${n}`} className="flex items-center gap-5 pr-5 font-sans uppercase whitespace-nowrap" style={{ fontSize: '0.7rem', letterSpacing: '0.22em', color: GOLD }}>
+                <span key={`${j}-${n}`} className="flex items-center gap-4 pr-4 font-sans font-bold uppercase whitespace-nowrap text-burgundy" style={{ fontSize: '0.76rem', letterSpacing: '0.18em' }}>
                   {n}<span>&#10022;</span>
                 </span>
               )))}
