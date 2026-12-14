@@ -21,38 +21,41 @@ export default function GameBubbles({ played, onOpen }: Props) {
   const copy = useGameCopy()
   const next = EVENTS.find((e) => !played.includes(e.id))?.id
 
+  const hairline = <span aria-hidden="true" className="h-px flex-1 bg-[#E7C583]/35" />
+
   return (
-    <div className="max-w-[420px] mx-auto">
-      {next ? (
-        <p className="flex items-center justify-center gap-2 font-sans font-bold text-white mb-2" style={{ fontSize: '0.95rem' }}>
-          <span aria-hidden="true" className="sticker-bob inline-block">&#128071;</span>
-          {t.pkPlayTitle}
-          <span className="rounded-full bg-white text-burgundy px-2 py-0.5" style={{ fontSize: '0.72rem' }}>{played.length}/{EVENTS.length}</span>
-        </p>
-      ) : (
-        <button type="button" onClick={() => onOpen(EVENTS.length)} className="play-pulse mb-2 rounded-full bg-[#FFD84D] text-burgundy font-sans font-bold px-4 py-1.5" style={{ fontSize: '0.9rem' }}>
-          &#127903; {t.pkPassReady} &rarr;
-        </button>
-      )}
+    <div className="max-w-[380px] mx-auto">
+      <div className="flex items-center gap-3 mb-2.5">
+        {hairline}
+        {next ? (
+          <p className="font-sans uppercase whitespace-nowrap text-[#E7C583]" style={{ fontSize: '0.64rem', letterSpacing: '0.16em' }}>
+            {t.pkPlayTitle} &middot; {played.length}/{EVENTS.length}
+          </p>
+        ) : (
+          <button type="button" onClick={() => onOpen(EVENTS.length)} className="soft-pulse rounded-full border border-[#E7C583] text-[#E7C583] font-sans px-4 py-1 whitespace-nowrap" style={{ fontSize: '0.78rem' }}>
+            {t.pkPassReady} &rarr;
+          </button>
+        )}
+        {hairline}
+      </div>
       <ul className="grid grid-cols-4 gap-1">
         {EVENTS.map((e, i) => {
           const x = text(e)
           const done = played.includes(e.id)
           return (
-            <motion.li key={e.id} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.6 + i * 0.12 }}>
-              <motion.button type="button" whileTap={{ scale: 0.9 }} onClick={() => onOpen(i)} aria-label={`${t.pkPlay}: ${x.title}, ${copy[e.id].event}`}
+            <motion.li key={e.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 + i * 0.1 }}>
+              <motion.button type="button" whileTap={{ scale: 0.93 }} onClick={() => onOpen(i)} aria-label={`${t.pkPlay}: ${x.title}, ${copy[e.id].event}`}
                 className="w-full flex flex-col items-center touch-manipulation">
-                <span className={`relative block w-[68px] h-[68px] rounded-full p-[3px] shadow-lg ${e.id === next ? 'play-pulse' : ''}`} style={{ background: done ? '#ffd84d' : '#fff' }}>
+                <span className={`relative block w-14 h-14 rounded-full p-[3px] border border-[#E7C583] ${e.id === next ? 'soft-pulse' : ''}`}>
                   <span className="relative block w-full h-full rounded-full overflow-hidden">
-                    <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="68px" className="object-cover" />
-                    <span aria-hidden="true" className="absolute inset-0 bg-black/35" />
-                    <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-white" style={{ fontSize: done ? '1.6rem' : '1.2rem' }}>
-                      {done ? '✓' : <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M8 5l12 7-12 7z" /></svg>}
-                    </span>
+                    <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="56px" className="object-cover" />
+                  </span>
+                  <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#FBEBD5] text-burgundy flex items-center justify-center" style={{ fontSize: '0.72rem' }}>
+                    {done ? '✓' : <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M8 5l12 7-12 7z" /></svg>}
                   </span>
                 </span>
-                <span className="font-serif italic font-bold text-white leading-none mt-1.5" style={{ fontSize: '1.1rem', textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>{x.title}</span>
-                <span className="font-sans font-semibold text-white leading-tight mt-0.5 whitespace-nowrap" style={{ fontSize: '0.68rem' }}>{copy[e.id].event}</span>
+                <span className="font-serif italic leading-none mt-1.5 text-[#FBEBD5]" style={{ fontSize: '1rem' }}>{x.title}</span>
+                <span className="font-sans leading-tight mt-0.5 whitespace-nowrap text-[#FBEBD5]/75" style={{ fontSize: '0.66rem' }}>{copy[e.id].event}</span>
               </motion.button>
             </motion.li>
           )
