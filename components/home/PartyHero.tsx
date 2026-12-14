@@ -62,7 +62,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
           <motion.h1 {...rise(0.15)} className="font-serif italic leading-[1.05] mt-1.5 text-balance" style={{ fontSize: 'clamp(2.1rem, 9.5vw, 4.4rem)' }}>
             {t.hpExcited}
           </motion.h1>
-          <motion.p {...rise(0.25)} className="font-sans mt-1 opacity-85" style={{ fontSize: '0.82rem' }}>{t.pkMarried}</motion.p>
+          <motion.p {...rise(0.25)} className="font-sans mt-1 opacity-85" style={{ fontSize: '0.82rem' }}>{audience === 'bride' ? t.pkMarriedBride : audience === 'groom' ? t.pkMarriedGroom : t.pkMarried}</motion.p>
         </div>
 
         {/* The couple under the floral arch, with the play button on its sill. */}

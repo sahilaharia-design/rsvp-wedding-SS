@@ -17,6 +17,7 @@ import Schedule from '@/components/home/Schedule'
 import Venues from '@/components/home/Venues'
 import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
+import SaveDates from '@/components/home/SaveDates'
 
 // The story and the two forms load only when a guest opens them.
 const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
@@ -115,6 +116,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
       <SiteHeader audience={audience} />
       <main className="pt-[97px] md:pt-[57px] pb-16">
         <PartyHero audience={audience} played={peeked} onPlay={playStory} onSkip={showTimings} onGame={setGame} />
+        <SaveDates audience={audience} onOpen={openPanel} />
         <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />
         <Venues audience={audience} />
         <Checklist audience={audience} onOpen={openPanel} />

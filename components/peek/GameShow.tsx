@@ -11,6 +11,8 @@ import { downloadCalendar } from '@/lib/calendar'
 import { useEventText } from '@/components/home/useEventText'
 import Party from '@/components/fx/Party'
 import { useGameCopy } from '@/components/peek/copy'
+import { useSide } from '@/lib/side'
+import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { DanceFloor, HaldiCards, HennaHunt, NightLamps } from '@/components/peek/games'
 
 const GAMES = { bloom: HennaHunt, promise: DanceFloor, romance: HaldiCards, legacy: NightLamps }
@@ -33,6 +35,10 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
   const [index, setIndex] = useState(start)
   const [copied, setCopied] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const side = useSide()
+  const [picked, setPicked] = useState<Audience | null>(null)
+  const passSide = side ?? picked
+  const passName = passSide === 'bride' ? t.pkPassBride : passSide === 'groom' ? t.pkPassTitle : t.pkPassAll
 
   useEffect(() => {
     const overflow = document.body.style.overflow
@@ -55,7 +61,8 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
   const nextIndex = ahead ?? PASS
 
   const share = async () => {
-    const data = { title: '#SakshiKoMilaKinara', text: t.pkShareText, url: window.location.origin + window.location.pathname }
+    const message = passSide === 'bride' ? t.pkShareBride : passSide === 'groom' ? t.pkShareGroom : t.pkShareText
+    const data = { title: '#SakshiKoMilaKinara', text: message, url: window.location.origin + (passSide ? AUDIENCE_CONFIG[passSide].route : '/') }
     try {
       if (navigator.share) await navigator.share(data)
       else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); setCopied(true) }
@@ -63,7 +70,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={x ? `${x.title}, ${copy[event.id].event}` : t.pkPassTitle} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
+    <div role="dialog" aria-modal="true" aria-label={x ? `${x.title}, ${copy[event.id].event}` : passName} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
       <div className="relative w-full max-w-[440px] h-full flex flex-col" style={{ overflow: 'clip', background: event ? LOOK[event.id].background : PASS_BG }}>
         <div aria-hidden="true" className="sunburst" />
         <Party key={index} theme={event?.id ?? 'party'} rain={event ? 4 : 9} cannons={!event} />
@@ -96,7 +103,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
               {done ? (
                 <motion.button key="go" initial={{ scale: 0.7 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} type="button" onClick={() => setIndex(nextIndex)}
                   className="play-pulse w-full min-h-[52px] rounded-full bg-white text-burgundy font-sans font-bold px-4" style={{ fontSize: '1rem' }}>
-                  {nextIndex === PASS ? `🎟 ${t.pkGetPass}` : `${t.pkNext}: ${text(EVENTS[nextIndex]).title} · ${copy[EVENTS[nextIndex].id].event} →`}
+                  {nextIndex === PASS ? `🎟 ${t.pkGetPass.replace('{pass}', passName)}` : `${t.pkNext}: ${text(EVENTS[nextIndex]).title} · ${copy[EVENTS[nextIndex].id].event} →`}
                 </motion.button>
               ) : (
                 <button type="button" onClick={() => setIndex(index === PASS - 1 ? PASS : index + 1)} className="w-full min-h-[52px] font-sans font-medium text-white underline underline-offset-4" style={{ fontSize: '0.9rem' }}>
@@ -109,14 +116,27 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
           <div className="relative flex-1 min-h-0 overflow-y-auto flex flex-col px-5">
             <motion.div initial={{ scale: 0.7, rotate: -5 }} animate={{ scale: 1, rotate: -1.5 }} transition={{ type: 'spring', stiffness: 180, damping: 12 }}
               className="my-auto rounded-3xl px-5 py-6 text-burgundy shadow-2xl" style={{ background: 'linear-gradient(135deg,#fff1b8,#ffd84d 55%,#ffb000)' }}>
-              <p className="font-sans font-bold uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.24em' }}>&#127903; {t.pkPassTitle}</p>
+              <p className="font-sans font-bold uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.24em' }}>&#127903; {passName}</p>
               <p className="font-display leading-none mt-2" style={{ fontSize: '2.1rem' }}>#SakshiKoMilaKinara</p>
               <p className="font-sans mt-2" style={{ fontSize: '0.92rem' }}>{played.length === PASS ? t.pkPassBody : t.pkPassSoon}</p>
               <p className="font-sans font-semibold border-y border-dashed border-burgundy/50 py-2 mt-3" style={{ fontSize: '0.84rem' }}>20 &ndash; 21 January 2027 &middot; Pitampura, Delhi</p>
+              {!side && (
+                <div className="mt-3">
+                  <p className="font-sans font-bold" style={{ fontSize: '0.82rem' }}>{t.svSideTitle}</p>
+                  <div className="grid grid-cols-2 gap-2 mt-1.5">
+                    {(['bride', 'groom'] as const).map((s) => (
+                      <button key={s} type="button" aria-pressed={picked === s} onClick={() => setPicked(s)}
+                        className={`min-h-[44px] rounded-full border-2 border-burgundy font-sans font-bold px-2 ${picked === s ? 'bg-burgundy text-white' : ''}`} style={{ fontSize: '0.8rem' }}>
+                        {s === 'bride' ? t.swSakshi : t.swSahil}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <button type="button" onClick={onWatch} className="w-full min-h-[50px] rounded-full bg-burgundy text-white font-sans font-bold mt-4" style={{ fontSize: '0.95rem' }}>&#9654; {t.pkWatch}</button>
               <div className="grid grid-cols-2 gap-2 mt-2">
                 <button type="button" onClick={share} className="min-h-[46px] rounded-full bg-white font-sans font-bold px-2" style={{ fontSize: '0.8rem' }}>{copied ? t.pkCopied : t.pkShare}</button>
-                <button type="button" onClick={() => downloadCalendar()} className="min-h-[46px] rounded-full bg-white font-sans font-bold px-2" style={{ fontSize: '0.8rem' }}>{t.scAddCal}</button>
+                <button type="button" onClick={() => downloadCalendar(undefined, passSide)} className="min-h-[46px] rounded-full bg-white font-sans font-bold px-2" style={{ fontSize: '0.8rem' }}>{t.scAddCal}</button>
               </div>
             </motion.div>
           </div>

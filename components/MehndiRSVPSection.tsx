@@ -1,5 +1,6 @@
 'use client'
 
+import { markDone } from '@/lib/done'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
@@ -141,6 +142,7 @@ export default function MehndiRSVPSection({ audience }: { audience: Audience }) 
         return
       }
       setFormState('success')
+      markDone('mehndi')
     } catch {
       setErrorMsg(t.mehndiErrorGeneric)
       setFormState('error')

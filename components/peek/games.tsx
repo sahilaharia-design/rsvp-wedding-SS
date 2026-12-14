@@ -7,6 +7,7 @@ import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { BEAT_SECONDS, useMusic } from '@/contexts/Music'
 import Party from '@/components/fx/Party'
+import { useSide } from '@/lib/side'
 
 interface GameProps { onDone: () => void }
 
@@ -180,6 +181,8 @@ export function HaldiCards({ onDone }: GameProps) {
 export function NightLamps({ onDone }: GameProps) {
   const { t } = useLang()
   const [lit, setLit] = useState<number[]>([])
+  const side = useSide()
+  const cheer = side === 'bride' ? t.pkLitBride : side === 'groom' ? t.pkLit : t.pkLitAll
   const full = lit.length === 7
   const light = (i: number) => {
     if (lit.includes(i)) return
@@ -210,7 +213,7 @@ export function NightLamps({ onDone }: GameProps) {
           })}
         </div>
       </div>
-      <p className={status} aria-live="polite" style={{ fontSize: '0.9rem' }}>{full ? t.pkLit : t.pkLamps.replace('{n}', String(lit.length))}</p>
+      <p className={status} aria-live="polite" style={{ fontSize: '0.9rem' }}>{full ? cheer : t.pkLamps.replace('{n}', String(lit.length))}</p>
     </div>
   )
 }

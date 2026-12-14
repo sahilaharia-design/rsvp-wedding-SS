@@ -1,5 +1,6 @@
 'use client'
 
+import { markDone } from '@/lib/done'
 import Image from 'next/image'
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
@@ -412,6 +413,7 @@ export default function TravelDetailsSection() {
         return
       }
       setFormState('success')
+      markDone('travel')
     } catch {
       setErrorMsg(t.travelDetailsError)
       setFormState('error')
