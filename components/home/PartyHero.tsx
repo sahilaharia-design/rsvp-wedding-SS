@@ -1,16 +1,15 @@
 'use client'
 
-// The poster: the couple as a sticker on a spinning sunburst and one big
-// "press play". Guests in a hurry skip straight to the timings.
-import { useEffect, useState } from 'react'
+// The first screen: who is getting married, what happens on which day, one
+// big "press play" and four games. Guests in a hurry skip to the timings.
 import Image from 'next/image'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import type { Audience } from '@/lib/audience'
 import Countdown from '@/components/Countdown'
 import Party from '@/components/fx/Party'
-import { PeekBubbles, usePeekCopy } from '@/components/peek/SneakPeek'
-import { EVENTS, type EventId } from '@/lib/events'
+import GameBubbles from '@/components/peek/GameBubbles'
+import type { EventId } from '@/lib/events'
 
 const shadow = { textShadow: '0 3px 0 rgba(90,0,40,0.35)' }
 
@@ -24,7 +23,7 @@ function Sticker({ children, className, color, delay }: { children: React.ReactN
   return (
     <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 13, delay }}
       className={`absolute z-10 ${className}`}>
-      <span className={`sticker-bob block rounded-full px-3 py-1.5 font-sans font-bold shadow-lg border-2 border-white whitespace-nowrap ${color}`} style={{ fontSize: '0.8rem', animationDelay: `${delay}s` }}>
+      <span className={`sticker-bob block rounded-full px-2.5 py-1 font-sans font-bold shadow-lg border-2 border-white whitespace-nowrap ${color}`} style={{ fontSize: '0.76rem', animationDelay: `${delay}s` }}>
         {children}
       </span>
     </motion.span>
@@ -33,21 +32,14 @@ function Sticker({ children, className, color, delay }: { children: React.ReactN
 
 interface Props {
   audience: Audience | null
-  peeked: EventId[]
+  played: EventId[]
   onPlay: () => void
   onSkip: () => void
-  onPeek: (id: EventId) => void
+  onGame: (index: number) => void
 }
 
-export default function PartyHero({ audience, peeked, onPlay, onSkip, onPeek }: Props) {
+export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: Props) {
   const { t } = useLang()
-  const copy = usePeekCopy()
-  const [tease, setTease] = useState(0)
-  useEffect(() => {
-    const id = setInterval(() => setTease((n) => (n + 1) % EVENTS.length), 2600)
-    return () => clearInterval(id)
-  }, [])
-  const teased = EVENTS[tease].id
   const names = [`🌿 ${t.exEvMehndi}`, `🥂 ${t.exEvEngage}`, `🌼 ${t.exEvHaldi}`, `🥁 ${t.exEvWedding}`]
 
   return (
@@ -63,27 +55,25 @@ export default function PartyHero({ audience, peeked, onPlay, onSkip, onPeek }: 
           <motion.h1 {...rise(0.15)} className="font-serif italic text-white leading-[1.02] mt-1 text-balance" style={{ fontSize: 'clamp(2.5rem, 11.5vw, 5rem)', ...shadow }}>
             {t.hpExcited}
           </motion.h1>
-          {/* What is in it for you: one teaser at a time, each a shortcut to its game. */}
-          <div className="h-10 flex items-center justify-center mt-1">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.button key={teased} type="button" onClick={() => onPeek(teased)}
-                initial={{ opacity: 0, y: 14, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.25 }}
-                className="rounded-full bg-white text-burgundy font-sans font-bold px-4 py-2 shadow-lg whitespace-nowrap" style={{ fontSize: '0.84rem' }}>
-                {copy[teased].teaser} &rarr;
-              </motion.button>
-            </AnimatePresence>
-          </div>
+          <motion.p {...rise(0.25)} className="font-sans font-semibold text-white mt-1" style={{ fontSize: '0.92rem' }}>{t.pkMarried}</motion.p>
         </div>
 
         {/* The couple, with the play button on top of them. */}
-        <div className="relative mx-auto mt-2 w-full max-w-[420px] h-[clamp(218px,calc(100svh-510px),440px)] lg:h-[clamp(330px,58svh,500px)] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:h-[min(76svh,620px)] lg:max-w-none">
-          <motion.button type="button" onClick={onPlay} aria-label={`${t.plPress}. ${t.pkInvite}`}
+        <div className="relative mx-auto mt-2 w-full max-w-[420px] h-[clamp(222px,calc(100svh-437px),440px)] lg:h-[clamp(330px,58svh,500px)] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:h-[min(76svh,620px)] lg:max-w-none">
+          <motion.button type="button" onClick={onPlay} aria-label={`${t.plPress}. ${t.pkPlaySub}`}
             initial={{ y: '30%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 80, damping: 15, delay: 0.2 }}
             className="absolute inset-0 w-full">
             <Image src="/photos/us-gaze-sticker.webp" alt="Sakshi and Dr. Sahil smiling at each other" fill unoptimized priority className="object-contain object-bottom" />
           </motion.button>
-          <Sticker delay={0.7} className="left-0 top-[8%] -rotate-12" color="bg-[#FFD84D] text-burgundy">20 JAN</Sticker>
-          <Sticker delay={0.9} className="right-0 top-[18%] rotate-12" color="bg-[#1f8a6d] text-white">21 JAN</Sticker>
+          {/* The two days at a glance: the 20th down the left, the 21st down the right. */}
+          <Sticker delay={0.6} className="left-0 top-0 -rotate-6" color="bg-[#FFD84D] text-burgundy">20 JAN</Sticker>
+          <Sticker delay={0.75} className="left-0 top-[17%] rotate-3" color="bg-white text-burgundy">&#127807; {t.exEvMehndi}</Sticker>
+          <Sticker delay={0.9} className="left-0 top-[34%] -rotate-3" color="bg-[#7a22c9] text-white">&#129346; {t.pkCocktail}</Sticker>
+          <Sticker delay={1.05} className="left-0 top-[51%] rotate-3" color="bg-[#d1105a] text-white">&#128131; {t.pkSangeet}</Sticker>
+          <Sticker delay={1.2} className="right-0 top-0 rotate-6" color="bg-[#1f8a6d] text-white">21 JAN</Sticker>
+          <Sticker delay={1.35} className="right-0 top-[17%] -rotate-3" color="bg-[#ffb000] text-burgundy">&#127804; {t.exEvHaldi}</Sticker>
+          <Sticker delay={1.5} className="right-0 top-[34%] rotate-3" color="bg-white text-burgundy">&#129345; {t.pkBaraat}</Sticker>
+          <Sticker delay={1.65} className="right-0 top-[51%] -rotate-3" color="bg-[#3b1f8f] text-white">&#128141; {t.exEvWedding}</Sticker>
           <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center pointer-events-none">
           <motion.button type="button" onClick={onPlay} tabIndex={-1} aria-hidden="true"
             {...rise(0.55)} whileTap={{ scale: 0.92 }}
@@ -91,14 +81,16 @@ export default function PartyHero({ audience, peeked, onPlay, onSkip, onPeek }: 
             <span className="play-pulse w-12 h-12 rounded-full bg-[#d1105a] flex items-center justify-center">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M8 5l12 7-12 7z" /></svg>
             </span>
-            <span className="font-sans font-bold" style={{ fontSize: '1.15rem' }}>{t.plPress}</span>
+            <span className="text-left leading-tight">
+              <span className="block font-sans font-bold" style={{ fontSize: '1.15rem' }}>{t.plPress}</span>
+              <span className="block font-sans font-medium text-stone" style={{ fontSize: '0.7rem' }}>&#9835; {t.pkPlaySub}</span>
+            </span>
           </motion.button>
           </div>
         </div>
 
         <div className="mt-2 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <p className="font-sans font-medium text-white mb-3" style={{ fontSize: '0.84rem' }}>&#9835; {t.pkInvite}</p>
-          <PeekBubbles peeked={peeked} onPeek={onPeek} />
+          <GameBubbles played={played} onOpen={onGame} />
           <div className="mt-5 min-h-[76px]"><Countdown light /></div>
           <p className="font-sans text-white mt-2" style={{ fontSize: '0.9rem' }}>
             {audience === 'bride' ? t.brideEventDates : t.eventDates} · Delhi

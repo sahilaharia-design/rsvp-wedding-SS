@@ -9,7 +9,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { BAR_SECONDS, BEAT_SECONDS as BEAT, useMusic } from '@/contexts/Music'
 import Party from '@/components/fx/Party'
-import { usePeekCopy } from '@/components/peek/SneakPeek'
+import { useGameCopy } from '@/components/peek/copy'
 import { useEventText } from '@/components/home/useEventText'
 import { DAY_DATES, EVENTS, VENUES } from '@/lib/events'
 import { LOOK } from '@/lib/looks'
@@ -42,7 +42,7 @@ function Couple({ photo, className }: { photo: 'gaze' | 'smile'; className: stri
 export default function StoryPlayer({ audience, onClose, onDetails }: { audience: Audience | null; onClose: () => void; onDetails: () => void }) {
   const { t } = useLang()
   const text = useEventText()
-  const teaser = usePeekCopy()
+  const games = useGameCopy()
   const music = useMusic()
   const reduce = useReducedMotion()
   const [index, setIndex] = useState(0)
@@ -206,7 +206,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
                 <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="800px" loading="eager" className="object-cover ken-burns" />
               </motion.div>
               <motion.p {...slam(0.25, -160, 0)} className="font-serif leading-[1.02] mt-4" style={{ fontSize: 'clamp(2.4rem,12vw,3.3rem)' }}>{x.name}</motion.p>
-              <motion.p {...slam(BEAT)} className="font-sans font-bold text-[#FFE3A3] mb-1" style={{ fontSize: '0.98rem' }}>{teaser[event.id].teaser}</motion.p>
+              <motion.p {...slam(BEAT)} className="font-sans font-bold text-[#FFE3A3] mb-1" style={{ fontSize: '0.98rem' }}>{games[event.id].hype}</motion.p>
               <motion.div {...slam(0.55)} className="mt-2">
                 <span className="beat inline-block rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 -rotate-2 shadow-lg" style={{ fontSize: 'clamp(1.2rem,6vw,1.6rem)' }}>{x.time}</span>
               </motion.div>

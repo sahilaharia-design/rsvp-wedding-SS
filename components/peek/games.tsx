@@ -1,8 +1,8 @@
 'use client'
 
-// One small game per celebration. Each is tap-only, so it works inside a
-// swiped card, and calls onDone() when the guest has had their turn.
-import { useEffect, useState, type MouseEvent } from 'react'
+// One small tap-only game per celebration. Each calls onDone() when the guest
+// has had their turn; GameShow says what to do and moves them on.
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { BEAT_SECONDS, useMusic } from '@/contexts/Music'
@@ -42,7 +42,7 @@ export function HennaHunt({ onDone }: GameProps) {
   return (
     <div className="flex flex-col items-center">
       <button type="button" onClick={tap} aria-label={t.pkTapPattern}
-        className="relative w-[min(100%,270px,34svh)] aspect-square rounded-full bg-[#fbe9d5] shadow-2xl ring-4 ring-white/70 touch-manipulation">
+        className="relative w-[min(100%,300px,40svh)] aspect-square rounded-full bg-[#fbe9d5] shadow-2xl ring-4 ring-white/70 touch-manipulation">
         <svg viewBox="-100 -100 200 200" className="w-full h-full" aria-hidden="true">
           <g fill="none" stroke={HENNA} strokeWidth="1.4" strokeLinecap="round">
             <circle r="4" fill={HENNA} />
@@ -99,7 +99,11 @@ export function DanceFloor({ onDone }: GameProps) {
   const [lit, setLit] = useState<boolean[]>(() => Array(16).fill(false))
   const [dancing, setDancing] = useState(false)
   const live = dancing && playing
-  const warm = lit.filter(Boolean).length >= 8
+  const count = lit.filter(Boolean).length
+  const warm = count >= 8
+  // Leaving the game stops the music it started.
+  const stop = useRef<() => void>(() => {})
+  useEffect(() => () => stop.current(), [])
 
   const toggle = (i: number) => {
     const next = lit.map((v, j) => (j === i ? !v : v))
@@ -107,13 +111,14 @@ export function DanceFloor({ onDone }: GameProps) {
     if (next.filter(Boolean).length >= 8) onDone()
   }
   const drop = () => {
-    if (live) { pause(); setDancing(false); return }
+    if (live) { pause(); setDancing(false); stop.current = () => {}; return }
+    if (!playing) stop.current = pause
     seek(0); play(); setDancing(true); onDone()
   }
 
   return (
     <div className="flex flex-col items-center w-full">
-      <div className="grid grid-cols-4 gap-1.5 w-[min(100%,250px,26svh)] rounded-2xl bg-black/35 p-2">
+      <div className="grid grid-cols-4 gap-1.5 w-[min(100%,270px,30svh)] rounded-2xl bg-black/35 p-2">
         {lit.map((on, i) => {
           const colour = TILES[(i * 5 + (i >> 2)) % TILES.length]
           const glow = on || live
@@ -127,7 +132,7 @@ export function DanceFloor({ onDone }: GameProps) {
       <button type="button" onClick={drop} className={`${pill} mt-3 ${live ? '' : 'play-pulse'}`}>
         {live ? <>&#10074;&#10074; {t.pkStop}</> : <>&#9654; {t.pkDrop}</>}
       </button>
-      <p className={status} aria-live="polite" style={{ fontSize: '0.88rem' }}>{warm || live ? t.pkFloorDone : t.pkFloor}</p>
+      <p className={status} aria-live="polite" style={{ fontSize: '0.88rem' }}>{warm || live ? t.pkFloorDone : t.pkTiles.replace('{n}', String(count))}</p>
     </div>
   )
 }
@@ -148,7 +153,7 @@ export function HaldiCards({ onDone }: GameProps) {
 
   return (
     <div className="flex flex-col items-center w-full">
-      <div className="relative w-[min(78%,220px)] h-[clamp(196px,31svh,264px)]" style={{ perspective: 900 }}>
+      <div className="relative w-[min(78%,240px)] h-[clamp(210px,36svh,300px)]" style={{ perspective: 900 }}>
         <span aria-hidden="true" className="absolute inset-0 rounded-2xl bg-white/45 rotate-6" />
         <span aria-hidden="true" className="absolute inset-0 rounded-2xl bg-white/70 -rotate-3" />
         <motion.button key={drawn?.n ?? 0} type="button" onClick={draw}
@@ -185,7 +190,7 @@ export function NightLamps({ onDone }: GameProps) {
 
   return (
     <div className="flex flex-col items-center w-full">
-      <div className="relative w-full max-w-[280px] h-[clamp(196px,31svh,250px)] rounded-t-[140px] rounded-b-2xl overflow-hidden border-2 border-[#ffd76a]/60 shadow-2xl"
+      <div className="relative w-full max-w-[290px] h-[clamp(210px,36svh,280px)] rounded-t-[140px] rounded-b-2xl overflow-hidden border-2 border-[#ffd76a]/60 shadow-2xl"
         style={{ background: `linear-gradient(to bottom, #07081f, #241044 ${full ? '45%' : '70%'}, ${full ? '#a8325a' : '#3b0f33'})`, transition: 'background 1s' }}>
         {Array.from({ length: 34 }, (_, i) => (
           <span key={i} aria-hidden="true" className="twinkle absolute rounded-full bg-white"

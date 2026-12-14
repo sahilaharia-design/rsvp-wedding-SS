@@ -17,12 +17,12 @@ import Schedule from '@/components/home/Schedule'
 import Venues from '@/components/home/Venues'
 import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
-import SneakPeek from '@/components/peek/SneakPeek'
 
 // The story and the two forms load only when a guest opens them.
 const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
 const MehndiRSVPSection = dynamic(() => import('@/components/MehndiRSVPSection'), { ssr: false })
 const TravelDetailsSection = dynamic(() => import('@/components/TravelDetailsSection'), { ssr: false })
+const GameShow = dynamic(() => import('@/components/peek/GameShow'), { ssr: false })
 
 // Which celebrations this guest has already unwrapped (kept on their device).
 const OPENED_KEY = 'ss-unwrapped'
@@ -45,7 +45,9 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   const [opened, setOpened] = useState<EventId[]>([])
   const music = useMusic()
   const [peeked, setPeeked] = useState<EventId[]>([])
-  const [focus, setFocus] = useState<{ id: EventId; n: number } | null>(null)
+  // Which game is open: an index into EVENTS, EVENTS.length for the pass.
+  const [game, setGame] = useState<number | null>(null)
+  const closeGame = useCallback(() => setGame(null), [])
 
   useEffect(() => {
     try { setPeeked(JSON.parse(localStorage.getItem(PEEKED_KEY) ?? '[]')) } catch { /* storage blocked */ }
@@ -58,7 +60,6 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
       return next
     })
   }, [])
-  const peek = useCallback((id: EventId) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 })), [])
 
   useEffect(() => {
     let saved: EventId[] = []
@@ -113,8 +114,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
     <>
       <SiteHeader audience={audience} />
       <main className="pt-[97px] md:pt-[57px] pb-16">
-        <PartyHero audience={audience} peeked={peeked} onPlay={playStory} onSkip={showTimings} onPeek={peek} />
-        <SneakPeek peeked={peeked} onDone={played} focus={focus} />
+        <PartyHero audience={audience} played={peeked} onPlay={playStory} onSkip={showTimings} onGame={setGame} />
         <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />
         <Venues audience={audience} />
         <Checklist audience={audience} onOpen={openPanel} />
@@ -133,6 +133,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         </footer>
       </main>
       <BottomTabBar audience={audience} />
+      {game !== null && <GameShow start={game} played={peeked} onDone={played} onClose={closeGame} onWatch={() => { closeGame(); playStory() }} />}
       {story && <StoryPlayer audience={audience} onClose={closeStory} onDetails={showTimings} />}
     </>
   )
