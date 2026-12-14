@@ -165,7 +165,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'id-upload',
           audience: 'groom',
           question: 'Why do I need to upload a photo of my ID?',
-          answer: 'It’s used only to arrange your pickup and stay. Aadhar, Passport or Driving Licence all work, for yourself and anyone travelling with you. Please also carry the original ID — the hotel will ask for it at check-in.',
+          answer: 'It’s used only to arrange your pickup and stay. Aadhaar, Passport or Driving Licence all work, for yourself and anyone travelling with you. Please also carry the original ID — the hotel will ask for it at check-in.',
         },
         {
           id: 'checkout',
@@ -201,7 +201,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'Where is the Wedding venue?',
-          answer: 'Club Victoria by Kawatra, adjacent to the D.C.P. Office near Keshav Mahavidyalaya, Pitampura. On Google Maps it appears as The Sherioan by Kawatra; use the Directions button on the home page.',
+          answer: 'Club Victoria by Kawatra, adjacent to the D.C.P. Office near Keshav Mahavidyalaya, Pitampura. It is also listed as The Sheridan by Kawatra; use the Directions button on the home page.',
         },
         {
           id: 'wedding-venue-transport',
@@ -556,7 +556,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'शादी का वेन्यू कहाँ है?',
-          answer: 'Club Victoria by Kawatra, D.C.P. ऑफ़िस के पास, केशव महाविद्यालय के नज़दीक, पीतमपुरा। Google Maps पर इसका नाम The Sherioan by Kawatra दिखता है; होम पेज के ‘रास्ता’ बटन से जाएँ।',
+          answer: 'Club Victoria by Kawatra, D.C.P. ऑफ़िस के पास, केशव महाविद्यालय के नज़दीक, पीतमपुरा। इसे The Sheridan by Kawatra भी कहते हैं; होम पेज के ‘रास्ता’ बटन से जाएँ।',
         },
         {
           id: 'wedding-venue-transport',
@@ -911,7 +911,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           id: 'wedding-venue-location',
           audience: 'groom',
           question: 'લગ્નનું વેન્યુ ક્યાં છે?',
-          answer: 'Club Victoria by Kawatra, D.C.P. ઑફિસની બાજુમાં, કેશવ મહાવિદ્યાલય પાસે, પીતમપુરા. Google Maps પર તેનું નામ The Sherioan by Kawatra દેખાય છે; હોમ પેજના ‘રસ્તો’ બટનથી જાઓ.',
+          answer: 'Club Victoria by Kawatra, D.C.P. ઑફિસની બાજુમાં, કેશવ મહાવિદ્યાલય પાસે, પીતમપુરા. તે The Sheridan by Kawatra તરીકે પણ ઓળખાય છે; હોમ પેજના ‘રસ્તો’ બટનથી જાઓ.',
         },
         {
           id: 'wedding-venue-transport',

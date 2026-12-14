@@ -13,7 +13,7 @@ export const VENUES: Record<VenueId, { name: string; short: string; address: str
   victoria: {
     name: 'Club Victoria by Kawatra',
     short: 'Club Victoria, Pitampura',
-    listedAs: 'The Sherioan by Kawatra',
+    listedAs: 'The Sheridan by Kawatra',
     address: 'Adjacent to D.C.P. Office, near Keshav Mahavidyalaya, Pitampura, New Delhi 110034',
     maps: 'https://maps.app.goo.gl/Mb8VHZ3NHj6famhPA',
   },

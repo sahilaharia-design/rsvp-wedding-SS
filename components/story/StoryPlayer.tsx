@@ -9,6 +9,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { BAR_SECONDS, BEAT_SECONDS as BEAT, useMusic } from '@/contexts/Music'
 import Party from '@/components/fx/Party'
+import { usePeekCopy } from '@/components/peek/SneakPeek'
 import { useEventText } from '@/components/home/useEventText'
 import { DAY_DATES, EVENTS, VENUES } from '@/lib/events'
 import { LOOK } from '@/lib/looks'
@@ -41,6 +42,7 @@ function Couple({ photo, className }: { photo: 'gaze' | 'smile'; className: stri
 export default function StoryPlayer({ audience, onClose, onDetails }: { audience: Audience | null; onClose: () => void; onDetails: () => void }) {
   const { t } = useLang()
   const text = useEventText()
+  const teaser = usePeekCopy()
   const music = useMusic()
   const reduce = useReducedMotion()
   const [index, setIndex] = useState(0)
@@ -200,10 +202,11 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
                 {[t.itDay1, t.itDay2][DAY_DATES.indexOf(event.date)]}
               </motion.p>
               <motion.div initial={{ y: -60, opacity: 0, scale: 0.8 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 130, damping: 15 }}
-                className="relative mx-auto mt-3 w-[68%] max-h-[36vh] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl">
+                className="relative mx-auto mt-3 w-[68%] max-h-[31vh] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl">
                 <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="800px" loading="eager" className="object-cover ken-burns" />
               </motion.div>
               <motion.p {...slam(0.25, -160, 0)} className="font-serif leading-[1.02] mt-4" style={{ fontSize: 'clamp(2.4rem,12vw,3.3rem)' }}>{x.name}</motion.p>
+              <motion.p {...slam(BEAT)} className="font-sans font-bold text-[#FFE3A3] mb-1" style={{ fontSize: '0.98rem' }}>{teaser[event.id].teaser}</motion.p>
               <motion.div {...slam(0.55)} className="mt-2">
                 <span className="beat inline-block rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 -rotate-2 shadow-lg" style={{ fontSize: 'clamp(1.2rem,6vw,1.6rem)' }}>{x.time}</span>
               </motion.div>

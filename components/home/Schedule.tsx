@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Party, { type PartyTheme } from '@/components/fx/Party'
+import { usePeekCopy } from '@/components/peek/SneakPeek'
 import { LOOK } from '@/lib/looks'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
@@ -28,6 +29,7 @@ interface Props {
 export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props) {
   const { t } = useLang()
   const text = useEventText()
+  const teaser = usePeekCopy()
   const themesRoute = AUDIENCE_CONFIG[audience ?? 'bride'].themesRoute
   const [taps, setTaps] = useState<Partial<Record<EventId, number>>>({})
   const [burst, setBurst] = useState<{ theme: PartyTheme; n: number } | null>(null)
@@ -82,6 +84,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props)
                           <span className="relative h-full flex flex-col items-center justify-center px-4">
                             <span className="font-display leading-none text-[#FFE3A3]" style={{ fontSize: '1.9rem' }}>{x.title}</span>
                             <span className="font-serif leading-[1.08] mt-1" style={{ fontSize: '2.1rem', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>{x.name}</span>
+                            <span className="font-sans font-semibold mt-1.5" style={{ fontSize: '0.86rem', textShadow: '0 2px 8px rgba(0,0,0,0.6)' }}>{teaser[e.id].teaser}</span>
                             <span className="play-pulse mt-4 rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2.5" style={{ fontSize: '0.9rem' }}>&#127873; {t.rvTap}</span>
                           </span>
                         </motion.button>

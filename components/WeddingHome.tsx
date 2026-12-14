@@ -17,6 +17,7 @@ import Schedule from '@/components/home/Schedule'
 import Venues from '@/components/home/Venues'
 import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
+import SneakPeek from '@/components/peek/SneakPeek'
 
 // The story and the two forms load only when a guest opens them.
 const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
@@ -25,6 +26,7 @@ const TravelDetailsSection = dynamic(() => import('@/components/TravelDetailsSec
 
 // Which celebrations this guest has already unwrapped (kept on their device).
 const OPENED_KEY = 'ss-unwrapped'
+const PEEKED_KEY = 'ss-peeks'
 
 type Panel = 'mehndi-rsvp' | 'travel-details'
 
@@ -42,6 +44,21 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   const [story, setStory] = useState(false)
   const [opened, setOpened] = useState<EventId[]>([])
   const music = useMusic()
+  const [peeked, setPeeked] = useState<EventId[]>([])
+  const [focus, setFocus] = useState<{ id: EventId; n: number } | null>(null)
+
+  useEffect(() => {
+    try { setPeeked(JSON.parse(localStorage.getItem(PEEKED_KEY) ?? '[]')) } catch { /* storage blocked */ }
+  }, [])
+  const played = useCallback((id: EventId) => {
+    setPeeked((s) => {
+      if (s.includes(id)) return s
+      const next = [...s, id]
+      try { localStorage.setItem(PEEKED_KEY, JSON.stringify(next)) } catch { /* storage blocked */ }
+      return next
+    })
+  }, [])
+  const peek = useCallback((id: EventId) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 })), [])
 
   useEffect(() => {
     let saved: EventId[] = []
@@ -96,7 +113,8 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
     <>
       <SiteHeader audience={audience} />
       <main className="pt-[97px] md:pt-[57px] pb-16">
-        <PartyHero audience={audience} onPlay={playStory} onSkip={showTimings} />
+        <PartyHero audience={audience} peeked={peeked} onPlay={playStory} onSkip={showTimings} onPeek={peek} />
+        <SneakPeek peeked={peeked} onDone={played} focus={focus} />
         <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />
         <Venues audience={audience} />
         <Checklist audience={audience} onOpen={openPanel} />
