@@ -24,6 +24,7 @@ const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ss
 const MehndiRSVPSection = dynamic(() => import('@/components/MehndiRSVPSection'), { ssr: false })
 const TravelDetailsSection = dynamic(() => import('@/components/TravelDetailsSection'), { ssr: false })
 const GameShow = dynamic(() => import('@/components/peek/GameShow'), { ssr: false })
+const PlayNudge = dynamic(() => import('@/components/peek/PlayNudge'), { ssr: false })
 
 // Which celebrations this guest has already unwrapped (kept on their device).
 const OPENED_KEY = 'ss-unwrapped'
@@ -135,6 +136,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         </footer>
       </main>
       <BottomTabBar audience={audience} />
+      <PlayNudge played={peeked} busy={game !== null || story} onPlay={setGame} />
       {game !== null && <GameShow start={game} played={peeked} onDone={played} onClose={closeGame} onWatch={() => { closeGame(); playStory() }} />}
       {story && <StoryPlayer audience={audience} onClose={closeStory} onDetails={showTimings} />}
     </>

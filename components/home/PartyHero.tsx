@@ -66,7 +66,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
         </div>
 
         {/* The couple under the floral arch, with the play button on its sill. */}
-        <motion.div {...rise(0.3)} className="relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-550px),420px)] w-[min(80vw,max(232px,calc((100svh-550px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
+        <motion.div {...rise(0.3)} className="relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-590px),420px)] w-[min(80vw,max(232px,calc((100svh-590px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
           {FLOATERS.map((f, i) => (
             <motion.span key={f.icon} aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 12, delay: 0.5 + i * 0.12 }}
               className={`absolute pointer-events-none select-none ${f.place}`}>
@@ -92,8 +92,10 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
         </motion.div>
 
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div className="mt-1"><GameBubbles played={played} onOpen={onGame} /></div>
+
           {/* The two days at a glance. */}
-          <motion.dl {...rise(0.45)} className="grid grid-cols-2 max-w-[420px] mx-auto">
+          <motion.dl {...rise(0.45)} className="grid grid-cols-2 max-w-[420px] mx-auto mt-5">
             {days.map((d, i) => (
               <div key={d.date} className={`px-1 ${i ? 'border-l' : ''}`} style={{ borderColor: 'rgba(255,217,122,0.45)' }}>
                 <dt className="mb-1"><span className={`inline-block rounded-full px-2.5 py-0.5 font-sans font-bold uppercase ${d.tag}`} style={{ fontSize: '0.64rem', letterSpacing: '0.1em' }}>{tt.dow[d.date]}</span></dt>
@@ -103,8 +105,6 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
               </div>
             ))}
           </motion.dl>
-
-          <div className="mt-3.5"><GameBubbles played={played} onOpen={onGame} /></div>
 
           <div className="mt-8 min-h-[76px]"><Countdown light /></div>
           <p className="font-sans mt-2 opacity-85" style={{ fontSize: '0.84rem' }}>

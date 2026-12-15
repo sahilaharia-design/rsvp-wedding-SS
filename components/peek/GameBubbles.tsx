@@ -24,23 +24,24 @@ export default function GameBubbles({ played, onOpen }: Props) {
   const copy = useGameCopy()
   const next = EVENTS.find((e) => !played.includes(e.id))?.id
 
-  const hairline = <span aria-hidden="true" className="h-px flex-1 bg-[#FFD97A]/35" />
+  const nextIndex = EVENTS.findIndex((e) => !played.includes(e.id))
+  const left = EVENTS.length - played.length
 
   return (
-    <div className="max-w-[380px] mx-auto">
-      <div className="flex items-center gap-3 mb-2.5">
-        {hairline}
-        {next ? (
-          <p className="font-sans font-bold uppercase whitespace-nowrap text-[#FFD97A]" style={{ fontSize: '0.64rem', letterSpacing: '0.16em' }}>
-            {t.pkPlayTitle} &middot; {played.length}/{EVENTS.length}
-          </p>
-        ) : (
-          <button type="button" onClick={() => onOpen(EVENTS.length)} className="soft-pulse rounded-full border border-[#FFD97A] text-[#FFD97A] font-sans px-4 py-1 whitespace-nowrap" style={{ fontSize: '0.78rem' }}>
-            {t.pkPassReady} &rarr;
-          </button>
-        )}
-        {hairline}
-      </div>
+    <div className="max-w-[380px] mx-auto rounded-3xl border-2 border-[#FFD97A] px-2.5 pt-3 pb-3" style={{ background: 'rgba(255,243,224,0.1)' }}>
+      {next ? (
+        <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={() => onOpen(nextIndex)}
+          className="soft-pulse w-full flex items-center justify-center gap-2.5 rounded-full bg-[#FFD97A] text-burgundy font-sans font-bold px-4 min-h-[48px] mb-3 touch-manipulation" style={{ fontSize: '0.92rem' }}>
+          <span aria-hidden="true" className="w-7 h-7 shrink-0 rounded-full bg-burgundy flex items-center justify-center">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="#FFD97A"><path d="M8 5l12 7-12 7z" /></svg>
+          </span>
+          <span className="leading-tight text-left">{played.length ? t.pkPlayMore.replace('{n}', String(left)) : t.pkPlayCta}</span>
+        </motion.button>
+      ) : (
+        <button type="button" onClick={() => onOpen(EVENTS.length)} className="soft-pulse w-full rounded-full bg-[#FFD97A] text-burgundy font-sans font-bold min-h-[48px] mb-3 touch-manipulation" style={{ fontSize: '0.92rem' }}>
+          {t.pkPassReady} &rarr;
+        </button>
+      )}
       <ul className="grid grid-cols-4 gap-1">
         {EVENTS.map((e, i) => {
           const x = text(e)
