@@ -12,20 +12,19 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG } from '@/lib/audience'
+import { daysToGo } from '@/lib/countdown'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import HeroAtmosphere from '@/components/HeroAtmosphere'
 import TravelDetailsSection from '@/components/TravelDetailsSection'
 
 const EASE = [0.25, 0.1, 0.25, 1] as const
-const WEDDING_ISO = '2027-01-20'
 const textShadow = { textShadow: '0 2px 10px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.85)' }
 
-// Whole calendar days from today (IST) to the first celebration.
+// Whole days to the first celebration, the same number as the countdown.
 function useDaysToGo() {
   const [days, setDays] = useState<number | null>(null)
   useEffect(() => {
-    const todayIST = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) // YYYY-MM-DD
-    setDays(Math.round((Date.parse(WEDDING_ISO) - Date.parse(todayIST)) / 86_400_000))
+    setDays(daysToGo())
   }, [])
   return days
 }

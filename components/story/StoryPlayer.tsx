@@ -12,6 +12,7 @@ import Party from '@/components/fx/Party'
 import { useGameCopy } from '@/components/peek/copy'
 import { useEventText } from '@/components/home/useEventText'
 import { DAY_DATES, EVENTS, VENUES } from '@/lib/events'
+import { daysToGo } from '@/lib/countdown'
 import { LOOK } from '@/lib/looks'
 import { PALETTE_HEX } from '@/lib/palette'
 import { downloadCalendar } from '@/lib/calendar'
@@ -85,8 +86,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   }, [onClose])
 
   useEffect(() => {
-    const todayIST = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
-    setDays(Math.max(0, Math.round((Date.parse('2027-01-20') - Date.parse(todayIST)) / 86_400_000)))
+    setDays(daysToGo())
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
@@ -168,7 +168,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
             <>
               <motion.p {...slam(0.05)} className="font-serif italic leading-[1.02]" style={{ fontSize: 'clamp(2.6rem,13vw,3.6rem)', textShadow: '0 3px 0 rgba(90,0,40,0.35)' }}>{t.plMarried}</motion.p>
               <motion.p {...slam(0.55)} className="mt-3 rounded-full bg-white text-burgundy font-sans font-semibold px-4 py-1.5 -rotate-3" style={{ fontSize: '1rem' }}>
-                {t.exDaysToGo.replace('{n}', String(days))}
+                {days === 1 ? t.exOneDay : t.exDaysToGo.replace('{n}', String(days))}
               </motion.p>
               <Couple photo="smile" className="h-[60%]" />
             </>

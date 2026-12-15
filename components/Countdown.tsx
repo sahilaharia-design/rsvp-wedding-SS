@@ -3,29 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
-
-// Matches content/wedding-content.json's weddingStart ("2027-01-20") and
-// timezone ("Asia/Kolkata") — kept as a literal here rather than importing
-// the JSON, consistent with how Language.tsx already hardcodes the same
-// date as display strings (eventDates, deadline) per locale.
-const WEDDING_START = new Date('2027-01-20T00:00:00+05:30').getTime()
-
-interface TimeLeft {
-  days: number
-  hours: number
-  minutes: number
-  seconds: number
-}
-
-function getTimeLeft(): TimeLeft {
-  const diff = Math.max(0, WEDDING_START - Date.now())
-  return {
-    days: Math.floor(diff / 86400000),
-    hours: Math.floor((diff / 3600000) % 24),
-    minutes: Math.floor((diff / 60000) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  }
-}
+import { getTimeLeft, type TimeLeft } from '@/lib/countdown'
 
 const DIGIT_EASE = [0.34, 1.56, 0.64, 1] as const // slight overshoot — a little mechanical "click"
 
