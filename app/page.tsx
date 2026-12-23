@@ -3,7 +3,7 @@ import WeddingHome from '@/components/WeddingHome'
 
 export const metadata: Metadata = {
   title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-  description: 'Are you excited? Our day-wise itinerary is coming soon. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
+  description: 'Are you excited? Press play, win your pass and save the dates. January 2027 · Delhi.',
 }
 
 export default function Home() {

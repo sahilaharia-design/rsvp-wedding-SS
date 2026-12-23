@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 
-export const alt = 'Sakshi & Dr. Sahil — Are you excited? · 20–22 January 2027 · Delhi'
+export const alt = 'Sakshi & Dr. Sahil — Are you excited? · 20–21 January 2027 · Delhi'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/jpeg'
 

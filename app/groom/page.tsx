@@ -3,10 +3,10 @@ import WeddingHome from '@/components/WeddingHome'
 
 export const metadata: Metadata = {
   title: 'Sakshi & Dr. Sahil — Dr. Sahil’s Guests',
-  description: 'Day-wise itinerary coming soon. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
+  description: 'Timings, venues, RSVP and travel details. Wed 20 – Fri 22 January 2027 · Pitampura, Delhi.',
   openGraph: {
     title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-    description: 'Day-wise itinerary coming soon. Confirm your travel details and explore our celebrations.',
+    description: 'Press play, save the dates, RSVP and share your travel details.',
     type: 'website',
     url: 'https://sakshisahil.com/groom',
     images: ['/opengraph-image'],
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Sakshi & Dr. Sahil — #SakshiKoMilaKinara',
-    description: 'Day-wise itinerary coming soon. Confirm your travel details and explore our celebrations.',
+    description: 'Press play, save the dates, RSVP and share your travel details.',
     images: ['/opengraph-image'],
   },
 }
