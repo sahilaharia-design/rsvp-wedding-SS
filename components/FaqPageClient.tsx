@@ -297,7 +297,7 @@ export default function FaqPageClient({ audience }: { audience: Audience }) {
     <>
       <main className="min-h-screen bg-paper pb-16">
         <SiteHeader audience={audience} />
-        <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
+        <div aria-hidden="true" className="h-[108px] md:h-[62px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -430,7 +430,7 @@ export default function FaqPageClient({ audience }: { audience: Audience }) {
           </div>
 
           <div className="text-center mt-12">
-            <Link href={config.route} className="font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors" style={{ fontSize: '0.92rem' }}>
+            <Link href={config.route} className="inline-flex items-center min-h-[44px] font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors" style={{ fontSize: '0.92rem' }}>
               &larr; {t.navHome}
             </Link>
           </div>

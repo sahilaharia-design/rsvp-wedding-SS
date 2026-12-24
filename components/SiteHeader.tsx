@@ -27,7 +27,7 @@ export default function SiteHeader({ audience }: { audience: Audience | null }) 
   )
   const tools = (
     <div className="flex items-center gap-2">
-      <span className="scale-[0.82] origin-right"><MusicToggle /></span>
+      <MusicToggle />
       <LanguageSwitcher variant="light" />
     </div>
   )

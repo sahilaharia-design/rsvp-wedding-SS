@@ -66,7 +66,7 @@ export default function PlayNudge({ played, busy, quiet, onPlay }: Props) {
         <motion.div role="region" aria-label={t.pkNudgeTitle}
           initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="fixed inset-x-3 z-[65] mx-auto max-w-md" style={{ bottom: 'calc(68px + env(safe-area-inset-bottom))' }}>
+          className="fixed inset-x-3 z-[65] mx-auto max-w-md" style={{ bottom: 'calc(70px + env(safe-area-inset-bottom))' }}>
           <div className="flex items-center gap-3 rounded-2xl border-2 border-[#FFD97A] pl-4 pr-2 py-2.5 shadow-2xl text-[#FFF3E0]" style={{ background: 'linear-gradient(135deg, #d6115f, #8e0c4e)' }}>
             <span aria-hidden="true" className="text-2xl leading-none">🎮</span>
             <div className="min-w-0 flex-1">

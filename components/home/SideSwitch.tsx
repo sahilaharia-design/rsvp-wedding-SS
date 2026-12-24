@@ -21,12 +21,12 @@ export default function SideSwitch({ audience }: { audience: Audience | null }) 
   return (
     <div className="flex items-center gap-2.5 min-w-0">
       <span className="font-sans text-stone whitespace-nowrap hidden sm:inline" style={{ fontSize: '0.78rem' }}>{t.swLabel}</span>
-      <nav aria-label={t.swLabel} className="flex-1 grid grid-cols-3 rounded-full bg-ink/8 p-1 sm:w-[21rem]">
+      <nav aria-label={t.swLabel} className="flex-1 grid grid-cols-3 rounded-full bg-ink/8 p-0.5 sm:w-[21rem]">
         {options.map((o) => {
           const on = audience === o.key
           return (
             <Link key={o.href} href={o.href} aria-current={on ? 'page' : undefined}
-              className={`relative text-center rounded-full font-sans py-1.5 px-1 whitespace-nowrap transition-colors ${on ? 'text-paper-light' : 'text-ink/70 hover:text-ink'}`}
+              className={`relative flex items-center justify-center min-h-[40px] md:min-h-[34px] rounded-full font-sans px-1 touch-manipulation whitespace-nowrap transition-colors ${on ? 'text-paper-light' : 'text-ink/70 hover:text-ink'}`}
               style={{ fontSize: '0.8rem' }}>
               {on && <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className="absolute inset-0 rounded-full bg-burgundy" />}
               <span className="relative">{o.label}</span>

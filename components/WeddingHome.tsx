@@ -130,7 +130,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
     <>
       <Curtain audience={audience} />
       <SiteHeader audience={audience} />
-      <main className="pt-[97px] md:pt-[57px] pb-16">
+      <main className="pt-[108px] md:pt-[62px] pb-16">
         <PartyHero audience={audience} played={peeked} onPlay={playStory} onSkip={showTimings} onGame={setGame} />
         <SaveDates audience={audience} onOpen={openPanel} />
         <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />

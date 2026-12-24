@@ -94,7 +94,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
               </span>
               <span className="text-left leading-tight">
                 <span className="block font-serif font-bold" style={{ fontSize: '1.15rem' }}>{t.plPress}</span>
-                <span className="block font-sans text-stone" style={{ fontSize: '0.66rem' }}>{t.pkPlaySub}</span>
+                <span className="block font-sans text-stone" style={{ fontSize: '0.72rem' }}>{t.pkPlaySub}</span>
               </span>
             </motion.button>
           </div>
@@ -107,7 +107,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
           <dl style={rise(0.3)} className="ss-rise grid grid-cols-2 max-w-[420px] mx-auto mt-5">
             {days.map((d, i) => (
               <div key={d.date} className={`px-1 ${i ? 'border-l' : ''}`} style={{ borderColor: 'rgba(255,217,122,0.45)' }}>
-                <dt className="mb-1"><span className={`inline-block rounded-full px-2.5 py-0.5 font-sans font-bold uppercase ${d.tag}`} style={{ fontSize: '0.64rem', letterSpacing: '0.1em' }}>{tt.dow[d.date]}</span></dt>
+                <dt className="mb-1"><span className={`inline-block rounded-full px-2.5 py-0.5 font-sans font-bold uppercase ${d.tag}`} style={{ fontSize: '0.72rem', letterSpacing: '0.08em' }}>{tt.dow[d.date]}</span></dt>
                 {d.lines.map((line) => (
                   <dd key={line} className="font-serif leading-snug" style={{ fontSize: '1rem' }}>{line}</dd>
                 ))}

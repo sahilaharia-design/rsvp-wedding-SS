@@ -51,7 +51,7 @@ export default function Checklist({ audience, onOpen }: { audience: Audience | n
                 <p className="font-sans text-stone/80 mb-2" style={{ fontSize: '0.78rem' }}>{t.ckPickSide}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {(['bride', 'groom'] as const).map((a) => (
-                    <Link key={a} href={`${AUDIENCE_CONFIG[a].route}#mehndi-rsvp`} className="text-center rounded-full border border-burgundy text-burgundy font-sans py-2 hover:bg-burgundy hover:text-paper-light transition-colors" style={{ fontSize: '0.82rem' }}>
+                    <Link key={a} href={`${AUDIENCE_CONFIG[a].route}#mehndi-rsvp`} className="min-h-[44px] flex items-center justify-center rounded-full border border-burgundy text-burgundy font-sans hover:bg-burgundy hover:text-paper-light transition-colors" style={{ fontSize: '0.82rem' }}>
                       {a === 'bride' ? t.swSakshi : t.swSahil}
                     </Link>
                   ))}

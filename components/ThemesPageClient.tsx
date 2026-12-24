@@ -35,7 +35,7 @@ export default function ThemesPageClient({ audience }: { audience: Audience }) {
 
       {/* ── Nav ── */}
       <SiteHeader audience={audience} />
-        <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
+        <div aria-hidden="true" className="h-[108px] md:h-[62px]" />
         <nav aria-label={t.navDress} className="flex gap-2 overflow-x-auto px-4 py-2.5 bg-paper md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {chapters.map((c) => (
             <a key={c.id} href={`#${c.id}`} className="flex-shrink-0 rounded-full font-sans font-semibold text-white px-3.5 py-2 shadow" style={{ fontSize: '0.8rem', background: LOOK[c.id as EventId].background }}>
@@ -114,7 +114,7 @@ export default function ThemesPageClient({ audience }: { audience: Audience }) {
             </>
           )}
           <div className="mt-6">
-            <Link href={homeRoute} className="font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors"
+            <Link href={homeRoute} className="inline-flex items-center min-h-[44px] font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors"
               style={{ fontSize: '0.92rem' }}>
               &larr; {t.navHome}
             </Link>

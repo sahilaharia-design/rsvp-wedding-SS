@@ -62,6 +62,24 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const position = useCallback(() => audioRef.current?.currentTime ?? 0, [])
 
+  // The song is over 1 MB, so it is fetched only once the page itself has
+  // arrived, ready for the first tap. Guests saving data get it on that tap.
+  useEffect(() => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
+    let timer: ReturnType<typeof setTimeout>
+    const warm = () => {
+      timer = setTimeout(() => {
+        const audio = audioRef.current
+        if (!audio || !audio.paused || audio.readyState > 0) return
+        audio.preload = 'auto'
+        audio.load()
+      }, 2500)
+    }
+    if (document.readyState === 'complete') warm()
+    else window.addEventListener('load', warm, { once: true })
+    return () => { clearTimeout(timer); window.removeEventListener('load', warm) }
+  }, [])
+
   // A guest who switches apps should not keep hearing the band; it picks up
   // again when they come back.
   useEffect(() => {
@@ -84,7 +102,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   return (
     <MusicContext.Provider value={{ playing, toggle, play, pause, seek, position }}>
       {children}
-      <audio ref={audioRef} loop preload="auto" src="/audio/baraat.m4a" />
+      <audio ref={audioRef} loop preload="none" src="/audio/baraat.m4a" />
     </MusicContext.Provider>
   )
 }

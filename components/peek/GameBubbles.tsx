@@ -59,7 +59,7 @@ export default function GameBubbles({ played, onOpen }: Props) {
                   </span>
                 </span>
                 <span className="font-serif italic leading-none mt-1.5 text-[#FFF3E0]" style={{ fontSize: '1rem' }}>{x.title}</span>
-                <span className="font-sans leading-tight mt-0.5 whitespace-nowrap text-[#FFF3E0]/90" style={{ fontSize: '0.66rem' }}>{copy[e.id].event}</span>
+                <span className="font-sans leading-tight mt-0.5 whitespace-nowrap text-[#FFF3E0]" style={{ fontSize: '0.72rem' }}>{copy[e.id].event}</span>
               </motion.button>
             </li>
           )

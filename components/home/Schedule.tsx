@@ -108,7 +108,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props)
                         <div className="flex items-center justify-between gap-3">
                           <p className="font-sans text-ink leading-snug" style={{ fontSize: '0.9rem' }}>{venue.short}</p>
                           <a href={venue.maps} target="_blank" rel="noopener noreferrer"
-                            className="flex-shrink-0 rounded-full border border-burgundy text-burgundy font-sans px-3 py-1.5 hover:bg-burgundy hover:text-paper-light transition-colors" style={{ fontSize: '0.76rem' }}>
+                            className="flex-shrink-0 min-h-[44px] flex items-center rounded-full border border-burgundy text-burgundy font-sans px-3.5 hover:bg-burgundy hover:text-paper-light transition-colors" style={{ fontSize: '0.76rem' }}>
                             {t.scDirections} &#8599;
                           </a>
                         </div>

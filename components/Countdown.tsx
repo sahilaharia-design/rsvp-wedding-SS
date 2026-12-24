@@ -73,7 +73,7 @@ export default function Countdown({ light = false }: { light?: boolean }) {
             </div>
             <motion.div
               className={`font-sans uppercase mt-1.5 ${labelCls} ${isSeconds ? 'text-gold' : ''}`}
-              style={{ fontSize: '0.6rem', letterSpacing: '0.16em' }}
+              style={{ fontSize: '0.7rem', letterSpacing: '0.12em' }}
               animate={isSeconds ? { opacity: [1, 0.55, 1] } : undefined}
               transition={isSeconds ? { duration: 1, repeat: Infinity, ease: 'easeInOut' } : undefined}
             >

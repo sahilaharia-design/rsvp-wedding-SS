@@ -74,7 +74,7 @@ export default function ThemesChapter({
               </p>
             )}
             {event && (
-              <a href={VENUES[event.venue].maps} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 font-sans underline underline-offset-4" style={{ fontSize: '0.92rem' }}>
+              <a href={VENUES[event.venue].maps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] mt-1 px-3 font-sans underline underline-offset-4" style={{ fontSize: '0.92rem' }}>
                 {VENUES[event.venue].short} &#8599;
               </a>
             )}

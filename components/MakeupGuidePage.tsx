@@ -23,7 +23,7 @@ export default function MakeupGuidePage({ audience }: { audience: Audience }) {
     <>
     <main className="min-h-screen bg-paper pb-16">
       <SiteHeader audience={audience} />
-        <div aria-hidden="true" className="h-[97px] md:h-[57px]" />
+        <div aria-hidden="true" className="h-[108px] md:h-[62px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -76,7 +76,7 @@ export default function MakeupGuidePage({ audience }: { audience: Audience }) {
           {t.makeupDisclaimer}
         </p>
 
-        <Link href={homeRoute} className="font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors" style={{ fontSize: '0.92rem' }}>
+        <Link href={homeRoute} className="inline-flex items-center min-h-[44px] font-sans text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors" style={{ fontSize: '0.92rem' }}>
           &larr; {t.navHome}
         </Link>
       </motion.div>

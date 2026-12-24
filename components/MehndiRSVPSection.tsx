@@ -246,13 +246,13 @@ export default function MehndiRSVPSection({ audience }: { audience: Audience }) 
                               {t.mehndiGuestNameLabel} {idx + 2}
                             </span>
                             <button type="button" onClick={() => removeGuest(g.id)}
-                              className="font-sans text-charcoal/50 hover:text-burgundy transition-colors" style={{ fontSize: '0.85rem' }}>
+                              className="min-h-[44px] -my-2 font-sans text-charcoal/50 hover:text-burgundy transition-colors" style={{ fontSize: '0.85rem' }}>
                               {t.mehndiRemoveGuest} ✕
                             </button>
                           </div>
 
                           <input type="text" value={g.name} onChange={(e) => updateGuest(g.id, { name: e.target.value })}
-                            required placeholder={t.mehndiGuestNameLabel} className={inputCls} style={inputStyle} />
+                            required autoCapitalize="words" autoComplete="off" placeholder={t.mehndiGuestNameLabel} className={inputCls} style={inputStyle} />
 
                           <div className="space-y-2">
                             <label className={labelCls} style={labelStyle}>{t.mehndiStatusLabel}</label>
@@ -280,7 +280,7 @@ export default function MehndiRSVPSection({ audience }: { audience: Audience }) 
                     </div>
 
                     <button type="button" onClick={addGuest}
-                      className="font-sans uppercase text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-[#5c0a1c] transition-colors"
+                      className="min-h-[44px] font-sans uppercase text-burgundy underline decoration-gold/60 underline-offset-4 hover:text-[#5c0a1c] transition-colors"
                       style={{ fontSize: '0.82rem', letterSpacing: '0.14em' }}>
                       {t.mehndiAddGuest}
                     </button>
