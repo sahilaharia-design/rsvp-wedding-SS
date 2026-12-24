@@ -7,6 +7,10 @@ import './globals.css'
 
 const GA_MEASUREMENT_ID = 'G-7WGRCWNRZ6'
 
+// Runs before first paint: no arrival curtain for someone who has seen it this
+// visit, or who followed a link to a particular section.
+const SKIP_CURTAIN = "try{if(location.hash||sessionStorage.getItem('ss-curtain'))document.documentElement.classList.add('ss-seen')}catch(e){}"
+
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
@@ -53,8 +57,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} ${allura.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${inter.variable} ${allura.variable}`} suppressHydrationWarning>
       <body className="bg-cream text-charcoal antialiased">
+        <script dangerouslySetInnerHTML={{ __html: SKIP_CURTAIN }} />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`

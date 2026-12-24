@@ -19,6 +19,7 @@ import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
 import SaveDates from '@/components/home/SaveDates'
 import GameZone from '@/components/home/GameZone'
+import Curtain from '@/components/home/Curtain'
 import { useBackToClose } from '@/lib/useBackToClose'
 
 // The story and the two forms load only when a guest opens them.
@@ -127,6 +128,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
 
   return (
     <>
+      <Curtain audience={audience} />
       <SiteHeader audience={audience} />
       <main className="pt-[97px] md:pt-[57px] pb-16">
         <PartyHero audience={audience} played={peeked} onPlay={playStory} onSkip={showTimings} onGame={setGame} />

@@ -11,6 +11,7 @@ import type { Audience } from '@/lib/audience'
 import Countdown from '@/components/Countdown'
 import Party from '@/components/fx/Party'
 import GameBubbles from '@/components/peek/GameBubbles'
+import Toran from '@/components/fx/Toran'
 import type { EventId } from '@/lib/events'
 
 const GOLD = '#FFD97A'
@@ -29,6 +30,9 @@ const FLOATERS = [
 // A CSS entrance, not a script one: the first screen must show even while a
 // slow phone is still loading the page's code.
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
+
+// Sparkles sitting on the arch's gold frame.
+const GLINTS = ['-top-3 left-1/2 -translate-x-1/2', 'top-[16%] -left-3', 'top-[22%] -right-3', 'bottom-[24%] -left-3', 'bottom-[30%] -right-3']
 
 interface Props {
   audience: Audience | null
@@ -51,10 +55,11 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
     <section id="hero" className="relative overflow-hidden text-center" style={{ overflow: 'clip', color: CREAM, background: 'radial-gradient(120% 62% at 50% 30%, #dc2a70 0%, #b0105a 46%, #700a48 100%)' }}>
       <div aria-hidden="true" className="sunburst opacity-60" />
       <Party theme="petals" rain={4} />
+      <div className="ss-sway relative -mt-1"><Toran id="toran-hero" /></div>
 
-      <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-4 lg:pt-10 pb-9 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:items-center">
+      <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-0 lg:pt-4 pb-9 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <p className="ss-rise font-display leading-none" style={{ ...rise(0.05), fontSize: 'clamp(1.45rem, 6.2vw, 2.4rem)', color: GOLD }}>
+          <p className="ss-rise ss-shine inline-block font-display leading-none" style={{ fontSize: 'clamp(1.45rem, 6.2vw, 2.4rem)', color: GOLD }}>
             #SakshiKoMilaKinara
           </p>
           <h1 className="ss-rise font-serif italic leading-[1.05] mt-1.5 text-balance" style={{ ...rise(0.1), fontSize: 'clamp(2.1rem, 9.5vw, 4.4rem)' }}>
@@ -64,7 +69,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
         </div>
 
         {/* The couple under the floral arch, with the play button on its sill. */}
-        <div style={rise(0.2)} className="ss-rise relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-590px),420px)] w-[min(80vw,max(232px,calc((100svh-590px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
+        <div style={rise(0.2)} className="ss-rise relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-614px),420px)] w-[min(80vw,max(232px,calc((100svh-614px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
           {FLOATERS.map((f, i) => (
             <motion.span key={f.icon} aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 12, delay: 0.5 + i * 0.12 }}
               className={`absolute pointer-events-none select-none ${f.place}`}>
@@ -75,6 +80,12 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
           <button type="button" onClick={onPlay} aria-label={`${t.plPress}. ${t.pkPlaySub}`} className="absolute inset-0 rounded-t-full rounded-b-2xl overflow-hidden">
             <Image src="/photos/us-hall-gaze.jpg" alt="Sakshi and Dr. Sahil beneath a floral arch" fill priority sizes="(min-width: 1024px) 480px, 80vw" className="object-cover ken-burns" style={{ objectPosition: '50% 30%' }} />
           </button>
+          <span aria-hidden="true" className="absolute inset-0 rounded-t-full rounded-b-2xl overflow-hidden pointer-events-none"><span className="ss-sweep" /></span>
+          {GLINTS.map((place, i) => (
+            <span key={place} aria-hidden="true" className={`absolute pointer-events-none select-none ${place}`}>
+              <span className="twinkle block leading-none" style={{ color: CREAM, fontSize: i % 2 ? '1rem' : '1.35rem', animationDelay: `${i * -0.47}s`, textShadow: '0 0 10px #FFD97A' }}>&#10022;</span>
+            </span>
+          ))}
           <div className="absolute inset-x-0 -bottom-6 flex justify-center pointer-events-none">
             <motion.button type="button" onClick={onPlay} tabIndex={-1} aria-hidden="true" whileTap={{ scale: 0.95 }}
               className="soft-pulse pointer-events-auto flex items-center gap-2.5 rounded-full pl-1.5 pr-5 py-1.5 shadow-xl whitespace-nowrap text-burgundy" style={{ background: CREAM }}>

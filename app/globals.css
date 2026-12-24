@@ -325,3 +325,48 @@ select {
 /* Bonus game: flowers falling through the box. */
 @keyframes gz-fall { from { top: -60px; rotate: 0deg; } to { top: 100%; rotate: 200deg; } }
 .gz-fall { top: -60px; animation: gz-fall linear forwards; }
+
+/* ── Arrival curtain ─────────────────────────────────────────────────────── */
+:root { --ss-open: 1.9s; }
+.ss-curtain { touch-action: none; cursor: pointer; animation: ss-gone 0s linear calc(var(--ss-open) + 0.95s) forwards; }
+@keyframes ss-gone { to { visibility: hidden; } }
+.ss-drape {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0, transparent 22px, rgba(255,255,255,0.08) 34px, transparent 46px, rgba(0,0,0,0.22) 62px),
+    linear-gradient(180deg, #c01663 0%, #8d0c4e 55%, #560636 100%);
+  animation: 0.9s cubic-bezier(0.7,0,0.25,1) var(--ss-open) forwards;
+}
+.ss-drape-l { left: 0; border-right: 3px solid transparent; box-shadow: 8px 0 24px rgba(0,0,0,0.35); animation-name: ss-part-l; }
+.ss-drape-r { right: 0; border-left: 3px solid transparent; box-shadow: -8px 0 24px rgba(0,0,0,0.35); animation-name: ss-part-r; }
+/* the gold hem appears as they part, so no line crosses the names */
+@keyframes ss-part-l { from { border-color: #FFD97A; } to { border-color: #FFD97A; transform: translateX(-106%); } }
+@keyframes ss-part-r { from { border-color: #FFD97A; } to { border-color: #FFD97A; transform: translateX(106%); } }
+.ss-curtain-words { animation: ss-words-out 0.35s ease-in calc(var(--ss-open) - 0.1s) forwards; }
+@keyframes ss-words-out { to { opacity: 0; transform: scale(1.12); } }
+.ss-write { animation: ss-write 0.75s ease-out both; }
+@keyframes ss-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+.ss-burst { animation: ss-words-out 0.8s ease-in 3.2s forwards; }
+.ss-seen .ss-curtain { display: none; }
+@media (prefers-reduced-motion: reduce) { .ss-curtain, .ss-burst { display: none; } }
+
+/* Gold light passing over the hashtag and the couple's photo. */
+@keyframes ss-shine { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
+.ss-shine {
+  background-image: linear-gradient(105deg, #FFD97A 40%, #ffffff 50%, #FFD97A 60%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ss-rise.ss-shine { animation: ss-rise 0.55s ease-out both, ss-shine 6s ease-in-out 3s infinite; }
+@media (prefers-reduced-motion: reduce) { .ss-rise.ss-shine { animation: none; } }
+.ss-shine { padding: 0.08em 0.15em; }
+@keyframes ss-sweep { 0%, 62% { transform: translateX(-180%) skewX(-18deg); } 88%, 100% { transform: translateX(420%) skewX(-18deg); } }
+.ss-sweep {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255,240,200,0.34), transparent);
+  animation: ss-sweep 6s ease-in-out 2.8s infinite both;
+}
+@keyframes ss-sway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+.ss-sway { animation: ss-sway 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ss-sweep { display: none; } .ss-sway { animation: none; } }
