@@ -47,7 +47,7 @@ export default function GameBubbles({ played, onOpen }: Props) {
           const x = text(e)
           const done = played.includes(e.id)
           return (
-            <motion.li key={e.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 + i * 0.1 }}>
+            <li key={e.id} className="ss-rise" style={{ animationDelay: `${0.3 + i * 0.08}s` }}>
               <motion.button type="button" whileTap={{ scale: 0.93 }} onClick={() => onOpen(i)} aria-label={`${t.pkPlay}: ${x.title}, ${copy[e.id].event}`}
                 className="w-full flex flex-col items-center touch-manipulation">
                 <span className={`relative block w-[60px] h-[60px] rounded-full p-[3px] border-[3px] ${e.id === next ? 'soft-pulse' : ''}`} style={{ borderColor: RING[e.id] }}>
@@ -61,7 +61,7 @@ export default function GameBubbles({ played, onOpen }: Props) {
                 <span className="font-serif italic leading-none mt-1.5 text-[#FFF3E0]" style={{ fontSize: '1rem' }}>{x.title}</span>
                 <span className="font-sans leading-tight mt-0.5 whitespace-nowrap text-[#FFF3E0]/90" style={{ fontSize: '0.66rem' }}>{copy[e.id].event}</span>
               </motion.button>
-            </motion.li>
+            </li>
           )
         })}
       </ul>

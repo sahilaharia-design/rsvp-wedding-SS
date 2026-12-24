@@ -25,9 +25,10 @@ interface Props {
   onDone: (id: EventId) => void
   onClose: () => void
   onWatch: () => void
+  onBonus: () => void
 }
 
-export default function GameShow({ start, played, onDone, onClose, onWatch }: Props) {
+export default function GameShow({ start, played, onDone, onClose, onWatch, onBonus }: Props) {
   const { t, lang } = useLang()
   const text = useEventText()
   const copy = useGameCopy()
@@ -63,10 +64,13 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
   const share = async () => {
     const message = passSide === 'bride' ? t.pkShareBride : passSide === 'groom' ? t.pkShareGroom : t.pkShareText
     const data = { title: '#SakshiKoMilaKinara', text: message, url: window.location.origin + (passSide ? AUDIENCE_CONFIG[passSide].route : '/') }
-    try {
-      if (navigator.share) await navigator.share(data)
-      else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); setCopied(true) }
-    } catch { /* the guest closed the share sheet */ }
+    if (navigator.share) {
+      try { await navigator.share(data) } catch { /* the guest closed the share sheet */ }
+      return
+    }
+    // In-app browsers often have neither sharing nor the clipboard.
+    try { await navigator.clipboard.writeText(`${data.text} ${data.url}`); setCopied(true) }
+    catch { window.location.href = `https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}` }
   }
 
   return (
@@ -86,7 +90,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
 
         {event && x && Game ? (
           <>
-            <div key={event.id} className="relative flex-1 min-h-0 overflow-y-auto flex flex-col items-center px-4">
+            <div key={event.id} className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col items-center px-4">
               <div className="my-auto w-full flex flex-col items-center py-2">
                 <p className="font-sans font-semibold uppercase" style={{ fontSize: '0.7rem', letterSpacing: '0.2em' }}>{t.pkGameOf.replace('{n}', String(index + 1))}</p>
                 <h2 className="font-serif italic leading-none mt-1" style={{ fontSize: '2.7rem', textShadow: '0 3px 0 rgba(0,0,0,0.25)' }}>{x.title}</h2>
@@ -113,11 +117,11 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
             </div>
           </>
         ) : (
-          <div className="relative flex-1 min-h-0 overflow-y-auto flex flex-col px-5">
+          <div className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col px-5 py-3">
             <motion.div initial={{ scale: 0.7, rotate: -5 }} animate={{ scale: 1, rotate: -1.5 }} transition={{ type: 'spring', stiffness: 180, damping: 12 }}
-              className="my-auto rounded-3xl px-5 py-6 text-burgundy shadow-2xl" style={{ background: 'linear-gradient(135deg,#fff1b8,#ffd84d 55%,#ffb000)' }}>
+              className="my-auto shrink-0 rounded-3xl px-5 py-5 text-burgundy shadow-2xl" style={{ background: 'linear-gradient(135deg,#fff1b8,#ffd84d 55%,#ffb000)' }}>
               <p className="font-sans font-bold uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.24em' }}>&#127903; {passName}</p>
-              <p className="font-display leading-none mt-2" style={{ fontSize: '2.1rem' }}>#SakshiKoMilaKinara</p>
+              <p className="font-display leading-none mt-2" style={{ fontSize: 'min(2.1rem, 8.8vw)' }}>#SakshiKoMilaKinara</p>
               <p className="font-sans mt-2" style={{ fontSize: '0.92rem' }}>{played.length === PASS ? t.pkPassBody : t.pkPassSoon}</p>
               <p className="font-sans font-semibold border-y border-dashed border-burgundy/50 py-2 mt-3" style={{ fontSize: '0.84rem' }}>20 &ndash; 21 January 2027 &middot; Pitampura, Delhi</p>
               {!side && (
@@ -138,6 +142,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch }: Pr
                 <button type="button" onClick={share} className="min-h-[46px] rounded-full bg-white font-sans font-bold px-2" style={{ fontSize: '0.8rem' }}>{copied ? t.pkCopied : t.pkShare}</button>
                 <button type="button" onClick={() => downloadCalendar(undefined, passSide)} className="min-h-[46px] rounded-full bg-white font-sans font-bold px-2" style={{ fontSize: '0.8rem' }}>{t.scAddCal}</button>
               </div>
+              <button type="button" onClick={onBonus} className="w-full min-h-[44px] mt-1 font-sans font-bold underline underline-offset-4" style={{ fontSize: '0.84rem' }}>{t.gzBonusCta} &rarr;</button>
             </motion.div>
           </div>
         )}

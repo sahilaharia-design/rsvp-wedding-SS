@@ -26,11 +26,9 @@ const FLOATERS = [
   { icon: '\u{1F48D}', place: 'left-full ml-6 top-[69%]' },
 ]
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: 'easeOut' as const, delay },
-})
+// A CSS entrance, not a script one: the first screen must show even while a
+// slow phone is still loading the page's code.
+const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 
 interface Props {
   audience: Audience | null
@@ -56,17 +54,17 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
 
       <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-4 lg:pt-10 pb-9 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <motion.p {...rise(0.05)} className="font-display leading-none" style={{ fontSize: 'clamp(1.45rem, 6.2vw, 2.4rem)', color: GOLD }}>
+          <p className="ss-rise font-display leading-none" style={{ ...rise(0.05), fontSize: 'clamp(1.45rem, 6.2vw, 2.4rem)', color: GOLD }}>
             #SakshiKoMilaKinara
-          </motion.p>
-          <motion.h1 {...rise(0.15)} className="font-serif italic leading-[1.05] mt-1.5 text-balance" style={{ fontSize: 'clamp(2.1rem, 9.5vw, 4.4rem)' }}>
+          </p>
+          <h1 className="ss-rise font-serif italic leading-[1.05] mt-1.5 text-balance" style={{ ...rise(0.1), fontSize: 'clamp(2.1rem, 9.5vw, 4.4rem)' }}>
             {t.hpExcited}
-          </motion.h1>
-          <motion.p {...rise(0.25)} className="font-sans mt-1 opacity-85" style={{ fontSize: '0.82rem' }}>{audience === 'bride' ? t.pkMarriedBride : audience === 'groom' ? t.pkMarriedGroom : t.pkMarried}</motion.p>
+          </h1>
+          <p className="ss-rise font-sans mt-1" style={{ ...rise(0.15), fontSize: '0.82rem' }}>{audience === 'bride' ? t.pkMarriedBride : audience === 'groom' ? t.pkMarriedGroom : t.pkMarried}</p>
         </div>
 
         {/* The couple under the floral arch, with the play button on its sill. */}
-        <motion.div {...rise(0.3)} className="relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-590px),420px)] w-[min(80vw,max(232px,calc((100svh-590px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
+        <div style={rise(0.2)} className="ss-rise relative mx-auto mt-3 mb-9 h-[clamp(188px,calc(100svh-590px),420px)] w-[min(80vw,max(232px,calc((100svh-590px)*0.82)))] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:h-[clamp(430px,74svh,640px)] lg:w-[clamp(340px,57svh,480px)]">
           {FLOATERS.map((f, i) => (
             <motion.span key={f.icon} aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 12, delay: 0.5 + i * 0.12 }}
               className={`absolute pointer-events-none select-none ${f.place}`}>
@@ -89,13 +87,13 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
               </span>
             </motion.button>
           </div>
-        </motion.div>
+        </div>
 
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
           <div className="mt-1"><GameBubbles played={played} onOpen={onGame} /></div>
 
           {/* The two days at a glance. */}
-          <motion.dl {...rise(0.45)} className="grid grid-cols-2 max-w-[420px] mx-auto mt-5">
+          <dl style={rise(0.3)} className="ss-rise grid grid-cols-2 max-w-[420px] mx-auto mt-5">
             {days.map((d, i) => (
               <div key={d.date} className={`px-1 ${i ? 'border-l' : ''}`} style={{ borderColor: 'rgba(255,217,122,0.45)' }}>
                 <dt className="mb-1"><span className={`inline-block rounded-full px-2.5 py-0.5 font-sans font-bold uppercase ${d.tag}`} style={{ fontSize: '0.64rem', letterSpacing: '0.1em' }}>{tt.dow[d.date]}</span></dt>
@@ -104,7 +102,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
                 ))}
               </div>
             ))}
-          </motion.dl>
+          </dl>
 
           <div className="mt-8 min-h-[76px]"><Countdown light /></div>
           <p className="font-sans mt-2 opacity-85" style={{ fontSize: '0.84rem' }}>

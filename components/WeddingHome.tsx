@@ -18,12 +18,15 @@ import Venues from '@/components/home/Venues'
 import Checklist from '@/components/home/Checklist'
 import PhotoLove from '@/components/home/PhotoLove'
 import SaveDates from '@/components/home/SaveDates'
+import GameZone from '@/components/home/GameZone'
+import { useBackToClose } from '@/lib/useBackToClose'
 
 // The story and the two forms load only when a guest opens them.
 const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
 const MehndiRSVPSection = dynamic(() => import('@/components/MehndiRSVPSection'), { ssr: false })
 const TravelDetailsSection = dynamic(() => import('@/components/TravelDetailsSection'), { ssr: false })
 const GameShow = dynamic(() => import('@/components/peek/GameShow'), { ssr: false })
+const BonusShow = dynamic(() => import('@/components/peek/BonusShow'), { ssr: false })
 const PlayNudge = dynamic(() => import('@/components/peek/PlayNudge'), { ssr: false })
 
 // Which celebrations this guest has already unwrapped (kept on their device).
@@ -50,6 +53,9 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   // Which game is open: an index into EVENTS, EVENTS.length for the pass.
   const [game, setGame] = useState<number | null>(null)
   const closeGame = useCallback(() => setGame(null), [])
+  // Which bonus game is open: an index into BONUS.
+  const [bonus, setBonus] = useState<number | null>(null)
+  const closeBonus = useCallback(() => setBonus(null), [])
 
   useEffect(() => {
     try { setPeeked(JSON.parse(localStorage.getItem(PEEKED_KEY) ?? '[]')) } catch { /* storage blocked */ }
@@ -81,7 +87,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
 
   const showTimings = useCallback(() => {
     unwrap(EVENTS.map((e) => e.id))
-    setTimeout(() => document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' }), 80)
+    setTimeout(() => document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' }), 150)
   }, [unwrap])
 
   // Music has to start inside the click that opens the story. If it was off
@@ -89,6 +95,13 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   const startedMusic = useRef(false)
   const playStory = () => { startedMusic.current = !music.playing; music.play(); setStory(true) }
   const closeStory = () => { if (startedMusic.current) music.pause(); setStory(false) }
+
+  // The phone's back button closes whichever popup is up.
+  useBackToClose(story || game !== null || bonus !== null, () => {
+    if (story) closeStory()
+    setGame(null)
+    setBonus(null)
+  })
 
   const openPanel = useCallback((id: Panel) => {
     setOpen((s) => ({ ...s, [id]: true }))
@@ -125,6 +138,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         {open['travel-details'] && <TravelDetailsSection />}
         {open['mehndi-rsvp'] && audience && <MehndiRSVPSection audience={audience} />}
 
+        <GameZone onPlay={setBonus} />
         <PhotoLove />
         <HashtagMarquee audience={audience ?? 'groom'} />
 
@@ -136,8 +150,9 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         </footer>
       </main>
       <BottomTabBar audience={audience} />
-      <PlayNudge played={peeked} busy={game !== null || story} onPlay={setGame} />
-      {game !== null && <GameShow start={game} played={peeked} onDone={played} onClose={closeGame} onWatch={() => { closeGame(); playStory() }} />}
+      <PlayNudge played={peeked} busy={game !== null || bonus !== null || story} quiet={open['mehndi-rsvp'] || open['travel-details']} onPlay={setGame} />
+      {game !== null && <GameShow start={game} played={peeked} onDone={played} onClose={closeGame} onWatch={() => { closeGame(); playStory() }} onBonus={() => { closeGame(); setBonus(0) }} />}
+      {bonus !== null && <BonusShow start={bonus} onClose={closeBonus} />}
       {story && <StoryPlayer audience={audience} onClose={closeStory} onDetails={showTimings} />}
     </>
   )

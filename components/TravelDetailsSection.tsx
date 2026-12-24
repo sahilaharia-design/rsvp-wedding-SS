@@ -481,7 +481,7 @@ export default function TravelDetailsSection() {
 
                       <div className="space-y-2">
                         <label htmlFor="field-name" className={labelCls} style={labelStyle}>{t.fullName}</label>
-                        <input id="field-name" type="text" value={fields.full_name} onChange={setField('full_name')} required
+                        <input id="field-name" type="text" autoCapitalize="words" value={fields.full_name} onChange={setField('full_name')} required
                           autoComplete="name" maxLength={100} aria-invalid={!!errors.name}
                           placeholder={t.namePlaceholder} className={`${inputCls} ${errors.name ? errorBorderCls : ''}`} style={inputStyle} />
                         {errors.name && <p className="font-sans text-rose-700" style={{ fontSize: '0.9rem' }}>{errors.name}</p>}

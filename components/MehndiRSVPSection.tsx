@@ -204,12 +204,12 @@ export default function MehndiRSVPSection({ audience }: { audience: Audience }) 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className={labelCls} style={labelStyle}>{t.mehndiYourName}</label>
-                        <input type="text" value={submittedByName} onChange={(e) => setSubmittedByName(e.target.value)}
+                        <input type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" value={submittedByName} onChange={(e) => setSubmittedByName(e.target.value)}
                           required placeholder="Your name" className={inputCls} style={inputStyle} />
                       </div>
                       <div className="space-y-2">
                         <label className={labelCls} style={labelStyle}>{t.mehndiYourMobile}</label>
-                        <input type="tel" value={submittedByMobile} onChange={(e) => setSubmittedByMobile(e.target.value)}
+                        <input type="tel" autoComplete="tel" inputMode="tel" enterKeyHint="next" value={submittedByMobile} onChange={(e) => setSubmittedByMobile(e.target.value)}
                           placeholder="10-digit mobile number" className={inputCls} style={inputStyle} />
                       </div>
                     </div>

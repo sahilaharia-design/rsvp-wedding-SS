@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useRef, useState, useCallback, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, useCallback, ReactNode } from 'react'
 
 const MUTE_KEY = 'std-music-muted'
 
@@ -61,6 +61,25 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const position = useCallback(() => audioRef.current?.currentTime ?? 0, [])
+
+  // A guest who switches apps should not keep hearing the band; it picks up
+  // again when they come back.
+  useEffect(() => {
+    let resume = false
+    const onVisibility = () => {
+      const audio = audioRef.current
+      if (!audio) return
+      if (document.hidden) {
+        resume = !audio.paused
+        if (resume) { audio.pause(); setPlaying(false) }
+      } else if (resume) {
+        resume = false
+        audio.play().then(() => setPlaying(true)).catch(() => {})
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
 
   return (
     <MusicContext.Provider value={{ playing, toggle, play, pause, seek, position }}>

@@ -52,6 +52,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
   const [days, setDays] = useState(0)
   const [waited, setWaited] = useState(false)
   const pressedAt = useRef(0)
+  const startedAt = useRef({ x: 0, y: 0 })
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   // Hold the first scene until the track is actually playing (or give up).
   const running = !held && (music.playing || !sound || waited)
@@ -134,15 +135,21 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
         )}
 
         {/* Tap zones: left third goes back, the rest forward; holding pauses. */}
-        <div className="absolute inset-0 z-10 cursor-pointer"
-          onPointerDown={() => {
+        {/* Swiping works too: left and right move, down closes. */}
+        <div className="absolute inset-0 z-10 cursor-pointer touch-none" style={{ WebkitTouchCallout: 'none' }}
+          onPointerDown={(e) => {
             pressedAt.current = Date.now()
+            startedAt.current = { x: e.clientX, y: e.clientY }
             holdTimer.current = setTimeout(() => { setHeld(true); pause() }, 280)
           }}
           onPointerCancel={release}
           onPointerLeave={release}
           onPointerUp={(e) => {
             release()
+            const dx = e.clientX - startedAt.current.x
+            const dy = e.clientY - startedAt.current.y
+            if (dy > 90 && dy > Math.abs(dx)) { close(); return }
+            if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); return }
             if (Date.now() - pressedAt.current >= 280 || index === last) return
             const box = e.currentTarget.getBoundingClientRect()
             if (e.clientX - box.left < box.width / 3) prev(); else next()
@@ -155,7 +162,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
           rain={event ? 16 : index === 0 ? 14 : 22} cannons={index > 0} />
         {!reduce && <motion.div key={`flash-${index}`} aria-hidden="true" initial={{ opacity: 0.75 }} animate={{ opacity: 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 z-[16] bg-white pointer-events-none" />}
 
-        <div key={index} className="absolute inset-0 flex flex-col items-center text-center px-5 pt-20 text-white">
+        <div key={index} className="absolute inset-0 flex flex-col items-center text-center px-5 pt-[4.5rem] text-white">
           {index === 0 && (
             <div className="mt-auto pb-14" style={{ textShadow: '0 3px 14px rgba(40,0,20,0.8)' }}>
               <motion.p {...slam(0.05, -220, 0)} className="font-display leading-none" style={{ fontSize: 'clamp(4rem,21vw,5.6rem)' }}>Sakshi</motion.p>
@@ -190,7 +197,7 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
           )}
 
           {event && x && look && (
-            <div className={`my-auto pb-10 w-full ${ink}`}>
+            <div className={`my-auto pb-3 w-full ${ink}`}>
               {look.stickers.map((sticker, i) => (
                 <motion.span key={sticker} aria-hidden="true" initial={{ scale: 0, rotate: -60 }} animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 11, delay: BEAT * (i + 1) }}
@@ -202,16 +209,16 @@ export default function StoryPlayer({ audience, onClose, onDetails }: { audience
                 {[t.itDay1, t.itDay2][DAY_DATES.indexOf(event.date)]}
               </motion.p>
               <motion.div initial={{ y: -60, opacity: 0, scale: 0.8 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 130, damping: 15 }}
-                className="relative mx-auto mt-3 w-[68%] max-h-[31vh] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl">
+                className="relative mx-auto mt-2 h-[clamp(110px,27svh,270px)] max-w-[68%] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-white shadow-2xl">
                 <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="800px" loading="eager" className="object-cover ken-burns" />
               </motion.div>
-              <motion.p {...slam(0.25, -160, 0)} className="font-serif leading-[1.02] mt-4" style={{ fontSize: 'clamp(2.4rem,12vw,3.3rem)' }}>{x.name}</motion.p>
+              <motion.p {...slam(0.25, -160, 0)} className="font-serif leading-[1.02] mt-[1.6svh]" style={{ fontSize: 'clamp(1.9rem,min(12vw,6.4svh),3.3rem)' }}>{x.name}</motion.p>
               <motion.p {...slam(BEAT)} className="font-sans font-bold text-[#FFE3A3] mb-1" style={{ fontSize: '0.98rem' }}>{games[event.id].hype}</motion.p>
-              <motion.div {...slam(0.55)} className="mt-2">
+              <motion.div {...slam(0.55)} className="mt-[0.8svh]">
                 <span className="beat inline-block rounded-full bg-white text-burgundy font-sans font-bold px-5 py-2 -rotate-2 shadow-lg" style={{ fontSize: 'clamp(1.2rem,6vw,1.6rem)' }}>{x.time}</span>
               </motion.div>
-              <motion.p {...slam(0.8)} className="font-sans font-medium mt-3" style={{ fontSize: '1rem' }}>{VENUES[event.venue].short}</motion.p>
-              <motion.div {...slam(1)} className="mt-3">
+              <motion.p {...slam(0.8)} className="font-sans font-medium mt-[1.2svh]" style={{ fontSize: '1rem' }}>{VENUES[event.venue].short}</motion.p>
+              <motion.div {...slam(1)} className="mt-[1.2svh]">
                 <div className="flex justify-center gap-2">
                   {x.chapter.palette.map((p) => <span key={p} className="w-7 h-7 rounded-full border-2 border-white shadow" style={{ background: PALETTE_HEX[p] }} />)}
                 </div>

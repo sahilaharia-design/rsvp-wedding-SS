@@ -1,7 +1,7 @@
 'use client'
 
-// A banner that rises above the tab bar once a guest scrolls past the first
-// screen without finishing the games. One tap starts the next game; the cross
+// A banner that rises above the tab bar once a guest scrolls well down
+// without finishing the games. One tap starts the next game; the cross
 // hides it for the rest of the visit.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -16,9 +16,11 @@ interface Props {
   busy: boolean
   /** Index into EVENTS of the game to start. */
   onPlay: (index: number) => void
+  /** True once a form is open: the banner must never sit over its button. */
+  quiet: boolean
 }
 
-export default function PlayNudge({ played, busy, onPlay }: Props) {
+export default function PlayNudge({ played, busy, quiet, onPlay }: Props) {
   const { t } = useLang()
   const [pastHero, setPastHero] = useState(false)
   const [off, setOff] = useState(true)
@@ -27,24 +29,31 @@ export default function PlayNudge({ played, busy, onPlay }: Props) {
     try { setOff(sessionStorage.getItem(OFF_KEY) === '1') } catch { setOff(false) }
   }, [])
 
-  // Past the first screen = its bottom edge is above the top of the window.
+  // Wait until the guest is past "Save your spot" too, so the banner never
+  // covers the calendar buttons.
   useEffect(() => {
-    const hero = document.getElementById('hero')
-    if (!hero) return
     let timer: ReturnType<typeof setTimeout> | undefined
-    const io = new IntersectionObserver(([entry]) => {
+    let was = false
+    const check = () => {
+      const mark = document.getElementById('save') ?? document.getElementById('hero')
+      // Not over the games section either: the games are already in front of them.
+      const games = document.getElementById('games')?.getBoundingClientRect()
+      const atGames = !!games && games.top < window.innerHeight - 120 && games.bottom > 120
+      const gone = !!mark && mark.getBoundingClientRect().bottom < 110 && !atGames
+      if (gone === was) return
+      was = gone
       clearTimeout(timer)
-      if (entry.isIntersecting) { setPastHero(false); return }
-      const gone = entry.boundingClientRect.bottom < 0
-      timer = setTimeout(() => setPastHero(gone), gone ? 900 : 0)
-    })
-    io.observe(hero)
-    return () => { io.disconnect(); clearTimeout(timer) }
+      if (gone) timer = setTimeout(() => setPastHero(true), 900)
+      else setPastHero(false)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => { window.removeEventListener('scroll', check); clearTimeout(timer) }
   }, [])
 
   const left = EVENTS.length - played.length
   const nextIndex = EVENTS.findIndex((e) => !played.includes(e.id))
-  const show = pastHero && !off && !busy && left > 0
+  const show = pastHero && !off && !busy && !quiet && left > 0
 
   const dismiss = () => {
     setOff(true)

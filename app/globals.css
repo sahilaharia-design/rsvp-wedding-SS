@@ -316,3 +316,12 @@ select {
 @keyframes floaty { 0%, 100% { translate: 0 0; rotate: -9deg; } 50% { translate: 0 -11px; rotate: 9deg; } }
 .floaty { animation: floaty 4.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .floaty { animation: none; } }
+
+/* Entrance for the first screen, without waiting for the page's code. */
+@keyframes ss-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ss-rise { animation: ss-rise 0.55s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ss-rise { animation: none; } }
+
+/* Bonus game: flowers falling through the box. */
+@keyframes gz-fall { from { top: -60px; rotate: 0deg; } to { top: 100%; rotate: 200deg; } }
+.gz-fall { top: -60px; animation: gz-fall linear forwards; }
