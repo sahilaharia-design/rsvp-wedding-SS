@@ -94,7 +94,7 @@ export default function BottomTabBar({ audience }: { audience: Audience | null }
     <nav
       className={`fixed bottom-0 left-0 right-0 z-[70] bg-paper/95 backdrop-blur border-t border-thread-border/60 transition-transform duration-200 ${typing ? 'translate-y-full pointer-events-none' : ''}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      aria-label="Site navigation"
+      aria-label={t.navAria}
     >
       <div className="max-w-md mx-auto grid grid-cols-5">
         {tabs.map((tab) => {

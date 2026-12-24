@@ -33,7 +33,7 @@ function Step({ n, done, title, body, children }: { n: number; done: boolean; ti
 }
 
 export default function SaveDates({ audience, onOpen }: { audience: Audience | null; onOpen: (id: 'mehndi-rsvp' | 'travel-details') => void }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const text = useEventText()
   const done = useDone()
   const [google, setGoogle] = useState(false)
@@ -74,7 +74,7 @@ export default function SaveDates({ audience, onOpen }: { audience: Audience | n
                 <ul className="grid sm:grid-cols-2 gap-1.5">
                   {EVENTS.map((e) => (
                     <li key={e.id}>
-                      <a href={googleUrl(e, audience)} target="_blank" rel="noopener noreferrer" onClick={() => markDone('calendar')}
+                      <a href={googleUrl(e, audience, lang === 'ko')} target="_blank" rel="noopener noreferrer" onClick={() => markDone('calendar')}
                         className="min-h-[44px] flex items-center justify-between gap-2 rounded-xl border border-thread-border bg-white px-3 font-sans text-ink" style={{ fontSize: '0.84rem' }}>
                         <span>{text(e).name}</span><span className="text-[#c2115c] font-bold">+</span>
                       </a>

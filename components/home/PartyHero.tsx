@@ -117,7 +117,7 @@ export default function PartyHero({ audience, played, onPlay, onSkip, onGame }: 
 
           <div className="mt-8 min-h-[76px]"><Countdown light /></div>
           <p className="font-sans mt-2 opacity-85" style={{ fontSize: '0.84rem' }}>
-            {audience === 'bride' ? t.brideEventDates : t.eventDates} · Delhi
+            {audience === 'bride' ? t.brideEventDates : t.eventDates} · {t.city}
           </p>
           <button type="button" onClick={onSkip} className="mt-4 min-h-[44px] rounded-full border font-sans px-5 hover:bg-white/10 transition-colors" style={{ fontSize: '0.82rem', borderColor: 'rgba(231,197,131,0.6)' }}>
             {t.plSkip} &darr;

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { PALETTE_HEX } from '@/lib/palette'
+import { PALETTE_HEX, PALETTE_KO } from '@/lib/palette'
 import { useLang, themesStrings } from '@/contexts/Language'
 import Party from '@/components/fx/Party'
 import { useEventText } from '@/components/home/useEventText'
@@ -179,7 +179,7 @@ export default function ThemesChapter({
                 <span key={name} className="inline-flex items-center gap-1.5 bg-white/60 rounded-full pl-1 pr-2.5 py-1">
                   <span className="w-3.5 h-3.5 rounded-full inline-block border border-black/10"
                     style={{ background: PALETTE_HEX[name] ?? '#ccc' }} />
-                  <span className="font-sans text-ink/70" style={{ fontSize: '0.8rem' }}>{name}</span>
+                  <span className="font-sans text-ink/70" style={{ fontSize: '0.8rem' }}>{lang === 'ko' ? PALETTE_KO[name] ?? name : name}</span>
                 </span>
               ))}
             </div>

@@ -6,6 +6,7 @@ const LANGS: { code: Lang; label: string }[] = [
   { code: 'en', label: 'EN' },
   { code: 'hi', label: 'हिं' },
   { code: 'gu', label: 'ગુ' },
+  { code: 'ko', label: '한' },
 ]
 
 interface LanguageSwitcherProps {

@@ -123,7 +123,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch, onBo
               <p className="font-sans font-bold uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.24em' }}>&#127903; {passName}</p>
               <p className="font-display leading-none mt-2" style={{ fontSize: 'min(2.1rem, 8.8vw)' }}>#SakshiKoMilaKinara</p>
               <p className="font-sans mt-2" style={{ fontSize: '0.92rem' }}>{played.length === PASS ? t.pkPassBody : t.pkPassSoon}</p>
-              <p className="font-sans font-semibold border-y border-dashed border-burgundy/50 py-2 mt-3" style={{ fontSize: '0.84rem' }}>20 &ndash; 21 January 2027 &middot; Pitampura, Delhi</p>
+              <p className="font-sans font-semibold border-y border-dashed border-burgundy/50 py-2 mt-3" style={{ fontSize: '0.84rem' }}>{t.passDates} &middot; {t.cityFull}</p>
               {!side && (
                 <div className="mt-3">
                   <p className="font-sans font-bold" style={{ fontSize: '0.82rem' }}>{t.svSideTitle}</p>

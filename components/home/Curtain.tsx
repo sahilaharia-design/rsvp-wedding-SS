@@ -67,7 +67,7 @@ export default function Curtain({ audience }: { audience: Audience | null }) {
             <span className="ss-rise font-sans font-bold uppercase mt-4" style={{ animationDelay: '1.05s', fontSize: '0.78rem', letterSpacing: '0.18em' }}>
               {audience === 'bride' ? t.brideEventDates : t.eventDates}
             </span>
-            <span className="ss-rise font-serif italic mt-1" style={{ animationDelay: '1.15s', fontSize: '1.2rem' }}>Delhi</span>
+            <span className="ss-rise font-serif italic mt-1" style={{ animationDelay: '1.15s', fontSize: '1.2rem' }}>{t.city}</span>
           </div>
         </div>
       </div>

@@ -147,7 +147,7 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
         <footer className="px-6 py-6 text-center bg-paper border-t border-thread-border/60">
           <p className="font-sans text-stone" style={{ fontSize: '0.86rem' }}>
             <span className="font-display text-burgundy mr-2" style={{ fontSize: '1.4rem' }}>S&nbsp;&amp;&nbsp;S</span>
-            {audience === 'bride' ? t.brideEventDates : t.eventDates} &middot; Pitampura, Delhi
+            {audience === 'bride' ? t.brideEventDates : t.eventDates} &middot; {t.cityFull}
           </p>
         </footer>
       </main>

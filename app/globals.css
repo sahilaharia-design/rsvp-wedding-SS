@@ -370,3 +370,13 @@ select {
 @keyframes ss-sway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
 .ss-sway { animation: ss-sway 3.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ss-sweep { display: none; } .ss-sway { animation: none; } }
+
+/* ── Korean ─────────────────────────────────────────────────────────────
+   The Latin fonts have no Hangul, so name the Korean faces behind them.
+   Words must not break mid-word, and slanted or widely tracked Hangul
+   reads badly. */
+html[lang='ko'] body { word-break: keep-all; overflow-wrap: break-word; }
+html[lang='ko'] .font-serif { font-family: var(--font-cormorant), 'Gowun Batang', 'Apple SD Gothic Neo', 'Noto Serif CJK KR', serif; }
+html[lang='ko'] .font-sans { font-family: var(--font-inter), 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+html[lang='ko'] .italic { font-style: normal; }
+html[lang='ko'] :not(.font-display) { letter-spacing: normal !important; }

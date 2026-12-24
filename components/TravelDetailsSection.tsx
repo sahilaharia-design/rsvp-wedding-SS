@@ -599,7 +599,7 @@ export default function TravelDetailsSection() {
                         </label>
                         <p className="font-sans leading-[1.6] text-stone" style={{ fontSize: '0.85rem' }}>{t.travelNumberHint}</p>
                         <input type="text" value={fields.travel_number} onChange={setField('travel_number')} maxLength={80} autoComplete="off"
-                          placeholder="e.g. AI-2401" className={inputCls} style={inputStyle} />
+                          placeholder={t.flightPlaceholder} className={inputCls} style={inputStyle} />
                       </div>
 
                       <div className="space-y-2">

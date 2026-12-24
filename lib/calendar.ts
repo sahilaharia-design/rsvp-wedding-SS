@@ -7,7 +7,8 @@ export { googleUrl } from '@/lib/ics'
 
 export function downloadCalendar(only?: EventId, side = sideFromPath(window.location.pathname)) {
   const a = document.createElement('a')
-  a.href = `/calendar/${side ?? 'all'}${only ? `-${only}` : ''}.ics`
+  const prefix = document.documentElement.lang === 'ko' ? 'ko-' : ''
+  a.href = `/calendar/${prefix}${side ?? 'all'}${only ? `-${only}` : ''}.ics`
   document.body.appendChild(a)
   a.click()
   a.remove()

@@ -1,8 +1,14 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from 'react'
+import { ko, koThemes } from './ko'
 
-export type Lang = 'en' | 'hi' | 'gu'
+export type Lang = 'en' | 'hi' | 'gu' | 'ko'
+
+const LANG_KEY = 'ss-lang'
+const isLang = (v: unknown): v is Lang => v === 'en' || v === 'hi' || v === 'gu' || v === 'ko'
+// Korean headings, fetched only by guests reading in Korean.
+const KO_FONT = 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap'
 
 export const strings = {
   en: {
@@ -122,7 +128,7 @@ export const strings = {
     faqEyebrow:        'We’ve Got You',
     faqHeading:        'Got Questions? We’ve Got Answers',
     faqIntro:          'Tap a topic below, or search for anything.',
-    faqLanguageNote:   'This FAQ is also available in Hindi and Gujarati — switch using the buttons above.',
+    faqLanguageNote:   'This FAQ is also available in Hindi, Gujarati and Korean — switch using the buttons above.',
     faqSearchPlaceholder: 'Search a question…',
     faqSearchNoResults: 'No matching questions — try a different word.',
     faqJumpToTop:      'Jump to a topic',
@@ -191,7 +197,7 @@ export const strings = {
     tlHeading:          'Are you excited? We are!',
     tlSub:              'The wedding is getting close and we can’t wait to see you. If you haven’t shared your travel details yet, it takes about 2 minutes and helps us look after your stay and pickup.',
     tlCTA:              'Confirm my travel — 2 minutes',
-    tlMicro:            'No sign-up needed · works on your phone · available in Hindi & Gujarati',
+    tlMicro:            'No sign-up needed · works on your phone · available in Hindi, Gujarati & Korean',
     tlStepsTitle:       'Just 3 quick steps',
     tlStep1:            'Your name & mobile number',
     tlStep2:            'Your arrival time — an estimate is fine',
@@ -461,6 +467,13 @@ export const strings = {
     forMen:            'For Men',
     forWomen:          'For Women',
     wardrobeCTAHeading: 'See exactly what to wear, chapter by chapter.',
+    city:              'Delhi',
+    cityFull:          'Pitampura, Delhi',
+    passDates:         '20 – 21 January 2027',
+    flightPlaceholder: 'e.g. AI-2401',
+    musicPlay:         'Play music',
+    musicMute:         'Mute music',
+    navAria:           'Site navigation',
   },
   hi: {
     eventDates:        'बुध 20 – शुक्र 22 जनवरी 2027',
@@ -568,7 +581,7 @@ export const strings = {
     faqEyebrow:        'हम आपके साथ हैं',
     faqHeading:        'सवाल हैं? जवाब यहाँ हैं',
     faqIntro:          'नीचे किसी विषय पर टैप करें, या कुछ भी खोजें।',
-    faqLanguageNote:   'यह सवाल-जवाब हिंदी और गुजराती में भी उपलब्ध है — ऊपर दिए बटन से भाषा बदलें।',
+    faqLanguageNote:   'यह सवाल-जवाब हिंदी, गुजराती और कोरियन में भी उपलब्ध है — ऊपर दिए बटन से भाषा बदलें।',
     faqSearchPlaceholder: 'कोई सवाल खोजें…',
     faqSearchNoResults: 'कोई मेल खाता सवाल नहीं मिला — कोई और शब्द आज़माएं।',
     faqJumpToTop:      'किसी विषय पर जाएं',
@@ -632,7 +645,7 @@ export const strings = {
     tlHeading:          'क्या आप उत्साहित हैं? हम तो हैं!',
     tlSub:              'शादी अब क़रीब है और हमें आपका बेसब्री से इंतज़ार है। अगर आपने अभी तक यात्रा जानकारी नहीं भेजी है, तो इसमें लगभग 2 मिनट लगते हैं — इससे हम आपके ठहरने और पिकअप की व्यवस्था कर पाएँगे।',
     tlCTA:              'मेरी यात्रा की पुष्टि करें — 2 मिनट',
-    tlMicro:            'साइन-अप की ज़रूरत नहीं · फ़ोन पर आसानी से · हिंदी और गुजराती में उपलब्ध',
+    tlMicro:            'साइन-अप की ज़रूरत नहीं · फ़ोन पर आसानी से · हिंदी, गुजराती और कोरियन में उपलब्ध',
     tlStepsTitle:       'बस 3 आसान स्टेप',
     tlStep1:            'आपका नाम और मोबाइल नंबर',
     tlStep2:            'आपके पहुँचने का समय — अंदाज़ा भी चलेगा',
@@ -902,6 +915,13 @@ export const strings = {
     forMen:            'पुरुषों के लिए',
     forWomen:          'महिलाओं के लिए',
     wardrobeCTAHeading: 'हर अध्याय का पूरा ड्रेस कोड यहाँ देखें।',
+    city:              'Delhi',
+    cityFull:          'Pitampura, Delhi',
+    passDates:         '20 – 21 January 2027',
+    flightPlaceholder: 'e.g. AI-2401',
+    musicPlay:         'संगीत चलाएँ',
+    musicMute:         'संगीत बंद करें',
+    navAria:           'साइट मेनू',
   },
   gu: {
     eventDates:        'બુધ 20 – શુક્ર 22 જાન્યુઆરી 2027',
@@ -1009,7 +1029,7 @@ export const strings = {
     faqEyebrow:        'અમે તમારી સાથે છીએ',
     faqHeading:        'પ્રશ્નો છે? જવાબ અહીં છે',
     faqIntro:          'નીચે કોઈ વિષય પર ટેપ કરો, અથવા કંઈપણ શોધો.',
-    faqLanguageNote:   'આ પ્રશ્નો હિન્દી અને ગુજરાતીમાં પણ ઉપલબ્ધ છે — ઉપર આપેલા બટનથી ભાષા બદલો.',
+    faqLanguageNote:   'આ પ્રશ્નો હિન્દી, ગુજરાતી અને કોરિયનમાં પણ ઉપલબ્ધ છે — ઉપર આપેલા બટનથી ભાષા બદલો.',
     faqSearchPlaceholder: 'કોઈ પ્રશ્ન શોધો…',
     faqSearchNoResults: 'કોઈ મેળ ખાતો પ્રશ્ન ન મળ્યો — બીજો શબ્દ અજમાવો.',
     faqJumpToTop:      'કોઈ વિષય પર જાઓ',
@@ -1073,7 +1093,7 @@ export const strings = {
     tlHeading:          'તમે ઉત્સાહિત છો? અમે તો છીએ!',
     tlSub:              'લગ્ન હવે નજીક છે અને અમે તમારી રાહ જોઈ રહ્યા છીએ. જો તમે હજુ મુસાફરીની વિગતો નથી મોકલી, તો તેમાં લગભગ 2 મિનિટ લાગે છે — તેનાથી અમે તમારા રોકાણ અને પિકઅપની વ્યવસ્થા કરી શકીશું.',
     tlCTA:              'મારી મુસાફરી કન્ફર્મ કરો — 2 મિનિટ',
-    tlMicro:            'સાઇન-અપની જરૂર નથી · ફોન પર સરળતાથી · હિન્દી અને ગુજરાતીમાં ઉપલબ્ધ',
+    tlMicro:            'સાઇન-અપની જરૂર નથી · ફોન પર સરળતાથી · હિન્દી, ગુજરાતી અને કોરિયનમાં ઉપલબ્ધ',
     tlStepsTitle:       'બસ 3 સરળ સ્ટેપ',
     tlStep1:            'તમારું નામ અને મોબાઇલ નંબર',
     tlStep2:            'તમારા પહોંચવાનો સમય — અંદાજ પણ ચાલશે',
@@ -1343,12 +1363,20 @@ export const strings = {
     forMen:            'પુરુષો માટે',
     forWomen:          'મહિલાઓ માટે',
     wardrobeCTAHeading: 'દરેક પ્રકરણનો સંપૂર્ણ ડ્રેસ કોડ અહીં જુઓ.',
+    city:              'Delhi',
+    cityFull:          'Pitampura, Delhi',
+    passDates:         '20 – 21 January 2027',
+    flightPlaceholder: 'e.g. AI-2401',
+    musicPlay:         'સંગીત ચલાવો',
+    musicMute:         'સંગીત બંધ કરો',
+    navAria:           'સાઇટ મેનૂ',
   },
+  ko,
 }
 
 // ── Themes / wardrobe page content ────────────────────────────────────────
-// English is the reviewed source (from the handoff brief). Hindi and
-// Gujarati are AI-drafted translations, not yet human-reviewed — flagged
+// English is the reviewed source (from the handoff brief). Hindi, Gujarati
+// and Korean are AI-drafted translations, not yet human-reviewed — flagged
 // in the delivery notes.
 export const themesStrings = {
   en: {
@@ -1501,6 +1529,7 @@ export const themesStrings = {
       },
     },
   },
+  ko: koThemes,
 }
 
 export type Strings = typeof strings.en
@@ -1511,7 +1540,37 @@ const LanguageContext = createContext<{
 }>({ lang: 'en', setLang: () => {}, t: strings.en })
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en')
+  const [lang, setLangState] = useState<Lang>('en')
+
+  // A ?lang=ko link wins, then the guest's last choice, then a Korean phone.
+  useEffect(() => {
+    const linked = new URLSearchParams(window.location.search).get('lang')
+    let saved: string | null = null
+    try { saved = localStorage.getItem(LANG_KEY) } catch { /* storage blocked */ }
+    const next = [linked, saved, navigator.language.startsWith('ko') ? 'ko' : null].find(isLang)
+    if (next) setLangState(next)
+    // Remembered, so the link's language survives a reload.
+    if (isLang(linked)) { try { localStorage.setItem(LANG_KEY, linked) } catch { /* storage blocked */ } }
+  }, [])
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l)
+    try { localStorage.setItem(LANG_KEY, l) } catch { /* storage blocked */ }
+    // Otherwise a reload of a ?lang= link would undo the choice just made.
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.delete('lang')
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    if (lang !== 'ko' || document.getElementById('ko-font')) return
+    const link = Object.assign(document.createElement('link'), { id: 'ko-font', rel: 'stylesheet', href: KO_FONT })
+    document.head.appendChild(link)
+  }, [lang])
+
   return (
     <LanguageContext.Provider value={{ lang, setLang, t: strings[lang] }}>
       {children}

@@ -16,3 +16,8 @@ export const PALETTE_HEX: Record<string, string> = {
   Champagne: '#DDC8A5',
   Gold: '#A17B3D',
 }
+
+export const PALETTE_KO: Record<string, string> = {
+  Sage: '세이지', Blush: '블러시', Peach: '피치', Ivory: '아이보리', Navy: '네이비', Emerald: '에메랄드',
+  Plum: '자두색', Ruby: '루비', 'Hot pink': '핫핑크', Rose: '로즈', Champagne: '샴페인', Gold: '골드',
+}

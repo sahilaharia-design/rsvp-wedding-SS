@@ -2,14 +2,16 @@
 
 import { motion } from 'framer-motion'
 import { useMusic } from '@/contexts/Music'
+import { useLang } from '@/contexts/Language'
 
 export default function MusicToggle() {
   const { playing, toggle } = useMusic()
+  const { t } = useLang()
 
   return (
     <button
       onClick={toggle}
-      aria-label={playing ? 'Mute music' : 'Play music'}
+      aria-label={playing ? t.musicMute : t.musicPlay}
       className="relative flex items-center justify-center rounded-full flex-shrink-0"
       style={{
         width: 44,

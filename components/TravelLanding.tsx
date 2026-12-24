@@ -133,7 +133,7 @@ export default function TravelLanding() {
 
               <motion.p variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
                 className="font-sans text-paper-light/85 mb-6" style={{ fontSize: '0.92rem', ...textShadow }}>
-                {t.eventDates} &nbsp;·&nbsp; Pitampura, Delhi
+                {t.eventDates} &nbsp;·&nbsp; {t.cityFull}
               </motion.p>
 
               <motion.div variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}>

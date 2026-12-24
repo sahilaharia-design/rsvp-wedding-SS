@@ -16,7 +16,7 @@ export default function HashtagMarquee({ audience }: { audience: Audience }) {
       <span className="text-gold" aria-hidden="true">&#10022;</span>
       <span className="font-sans uppercase whitespace-nowrap text-paper-light/90" style={{ fontSize: '0.78rem', letterSpacing: '0.28em' }}>{dates}</span>
       <span className="text-gold" aria-hidden="true">&#10022;</span>
-      <span className="font-sans uppercase whitespace-nowrap text-paper-light/90" style={{ fontSize: '0.78rem', letterSpacing: '0.28em' }}>Pitampura, Delhi</span>
+      <span className="font-sans uppercase whitespace-nowrap text-paper-light/90" style={{ fontSize: '0.78rem', letterSpacing: '0.28em' }}>{t.cityFull}</span>
       <span className="text-gold" aria-hidden="true">&#10022;</span>
     </>
   )

@@ -1,5 +1,6 @@
 import type { Lang } from '@/contexts/Language'
 import type { Audience } from '@/lib/audience'
+import { faqKo } from './faqKo'
 
 // Resolved to an actual href + button label in FaqPageClient, using
 // AUDIENCE_CONFIG and the existing translated CTA strings — kept as a type
@@ -361,7 +362,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'languages',
           question: 'Is the site available in other languages?',
-          answer: 'Yes — switch between English, Hindi and Gujarati using the language switcher in the header.',
+          answer: 'Yes — switch between English, Hindi, Gujarati and Korean using the language switcher in the header.',
         },
         {
           id: 'switch-side',
@@ -716,7 +717,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'languages',
           question: 'क्या यह साइट अन्य भाषाओं में भी उपलब्ध है?',
-          answer: 'जी हाँ — हेडर में भाषा बदलने वाले बटन से अंग्रेज़ी, हिंदी और गुजराती के बीच बदल सकते हैं।',
+          answer: 'जी हाँ — हेडर में भाषा बदलने वाले बटन से अंग्रेज़ी, हिंदी, गुजराती और कोरियन के बीच बदल सकते हैं।',
         },
         {
           id: 'switch-side',
@@ -1071,7 +1072,7 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
         {
           id: 'languages',
           question: 'શું આ સાઇટ બીજી ભાષાઓમાં પણ ઉપલબ્ધ છે?',
-          answer: 'હા — હેડરમાં આપેલ ભાષા સ્વિચરથી અંગ્રેજી, હિન્દી અને ગુજરાતી વચ્ચે બદલી શકો છો.',
+          answer: 'હા — હેડરમાં આપેલ ભાષા સ્વિચરથી અંગ્રેજી, હિન્દી, ગુજરાતી અને કોરિયન વચ્ચે બદલી શકો છો.',
         },
         {
           id: 'switch-side',
@@ -1098,4 +1099,5 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
       ],
     },
   ],
+  ko: faqKo,
 }
