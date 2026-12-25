@@ -141,6 +141,15 @@ function CategoryIcon({ id, className }: { id: string; className?: string }) {
           <rect x="14" y="22" width="36" height="30" rx="4" />
         </svg>
       )
+    case 'from-korea':
+      // passport
+      return (
+        <svg viewBox="0 0 64 64" className={className} {...stroke}>
+          <rect x="14" y="8" width="36" height="48" rx="5" />
+          <circle cx="32" cy="28" r="9" />
+          <line x1="23" y1="46" x2="41" y2="46" />
+        </svg>
+      )
     default:
       return null
   }
@@ -212,7 +221,7 @@ function FaqRow({ item, link, open, onToggle }: { item: FaqItem; link?: Resolved
             className="overflow-hidden"
           >
             <div className="pb-6 pr-8">
-              <p className="font-sans leading-[1.75] text-stone" style={{ fontSize: '1.03rem' }}>
+              <p className="font-sans leading-[1.75] text-stone whitespace-pre-line" style={{ fontSize: '1.03rem' }}>
                 {item.answer}
               </p>
               {link && (
@@ -419,7 +428,7 @@ export default function FaqPageClient({ audience }: { audience: Audience }) {
                     <FaqRow
                       key={item.id}
                       item={item}
-                      link={item.link ? resolveFaqLink(item.link, audience, t) : undefined}
+                      link={item.source ? { ...item.source, external: true } : item.link ? resolveFaqLink(item.link, audience, t) : undefined}
                       open={openIds.has(item.id)}
                       onToggle={() => toggleItem(item.id)}
                     />

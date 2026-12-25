@@ -21,6 +21,8 @@ export interface FaqItem {
   audience?: Audience
   // Shows a button under the answer linking to the page/section it refers to.
   link?: FaqLinkType
+  // Same button, pointing at an outside official page instead.
+  source?: { href: string; label: string }
 }
 
 export interface FaqCategory {

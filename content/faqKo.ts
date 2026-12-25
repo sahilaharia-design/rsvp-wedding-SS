@@ -1,5 +1,7 @@
 // Korean FAQ. Same ids, audiences and links as the English list in
-// faqContent.ts; keep the two in step. AI-drafted.
+// faqContent.ts; keep the two in step. AI-drafted. The one extra category,
+// 'from-korea', is Korean only. Its visa and arrival-card facts come from the
+// Indian government pages linked there, checked 25 December 2026.
 import type { FaqCategory } from './faqContent'
 
 export const faqKo: FaqCategory[] = [
@@ -13,6 +15,16 @@ export const faqKo: FaqCategory[] = [
       { id: 'wedding-date-groom', audience: 'groom', question: '결혼식은 언제인가요?', answer: '결혼 예식은 2027년 1월 21일(목)입니다. 하루 전인 1월 20일(수)부터 다른 결혼 행사들이 시작됩니다.' },
       { id: 'schedule', question: '행사 일정이 어떻게 되나요?', answer: '네 번의 축하 행사가 있습니다. 1월 20일(수): 메헨디 오전 11시 – 오후 2시, 약혼식 & 칵테일 오후 5:30 – 11:30. 1월 21일(목): 할디 오전 10:30 – 오후 2:30, 결혼식(바라트 오후 7시). 각 행사의 이야기는 테마와 의상 안내 페이지에서 볼 수 있습니다.', link: 'themes' },
       { id: 'hashtag', question: '#SakshiKoMilaKinara는 무엇인가요?', answer: '저희 결혼식 해시태그입니다. 행사 사진을 공유하실 때 사용해 주세요.' },
+    ],
+  },
+  {
+    id: 'from-korea',
+    title: '한국에서 오시는 분',
+    items: [
+      { id: 'korea-visa', question: '인도 비자가 필요한가요?', answer: '네, 필요합니다. 한국 국적자는 델리 공항에서 도착비자(Visa-on-Arrival)를 받을 수 있습니다.\n\n• 대상: 관광·사업·회의·의료 목적, 60일 이내\n• 여권: 유효기간 6개월 이상\n• 준비물: 도착비자 신청서(VoA Application Form), 왕복 또는 다음 목적지 항공권, 체류 경비\n• 수수료: 1인당 2,000루피 또는 이에 해당하는 외화\n• 이용 불가: 외교·관용 여권 소지자, 인도에 거주하거나 직업이 있는 분, 본인이나 부모·조부모가 파키스탄에서 태어났거나 영주권이 있는 분\n\n규정은 바뀔 수 있으니 출발 전에 공식 안내를 확인해 주세요(2026년 12월 기준).', source: { href: 'https://indianvisaonline.gov.in/visa/visa-on-arrival.html', label: '비자 공식 안내 (영어)' } },
+      { id: 'korea-arrival-card', question: '출발 전에 작성해야 하는 것이 있나요?', answer: '네. 외국인은 인도 도착 전 72시간 이내에 온라인으로 e-Arrival Card(전자 입국신고서)를 작성해야 합니다. 무료이며 비자를 대신하지는 않습니다.', source: { href: 'https://indianvisaonline.gov.in/earrival/', label: 'e-Arrival Card 작성 (영어)' } },
+      { id: 'korea-time', question: '한국과 시차가 얼마나 되나요?', answer: '델리는 한국보다 3시간 30분 느립니다. 예를 들어 델리의 오전 11시는 한국의 오후 2시 30분입니다. 이 사이트의 행사 시간은 모두 델리 현지 시간입니다.' },
+      { id: 'korea-power', question: '콘센트 어댑터가 필요한가요?', answer: '인도의 전압은 230V이며 콘센트 모양이 한국과 다를 수 있습니다. 멀티 어댑터를 챙기시길 권합니다.' },
     ],
   },
   {
