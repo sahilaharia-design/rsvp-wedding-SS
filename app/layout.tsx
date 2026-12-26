@@ -7,9 +7,10 @@ import './globals.css'
 
 const GA_MEASUREMENT_ID = 'G-7WGRCWNRZ6'
 
-// Runs before first paint: no arrival curtain for someone who has seen it this
-// visit, or who followed a link to a particular section.
-const SKIP_CURTAIN = "try{if(location.hash||sessionStorage.getItem('ss-curtain'))document.documentElement.classList.add('ss-seen')}catch(e){}"
+// Runs before first paint. Someone who has already told us whose guest they are
+// goes from "/" to their own page. No arrival curtain for someone who has seen
+// it this visit, or who followed a link to a particular section.
+const SKIP_CURTAIN = "try{var s=localStorage.getItem('ss-side');if(location.pathname==='/'&&!location.hash&&(s==='bride'||s==='groom'))location.replace('/'+s+location.search);if(location.hash||sessionStorage.getItem('ss-curtain'))document.documentElement.classList.add('ss-seen')}catch(e){}"
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],

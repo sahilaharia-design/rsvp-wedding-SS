@@ -271,6 +271,8 @@ export const ko = {
   svSideBody:         '회신하려면 측을 선택해 주세요. 알림은 누구나 받을 수 있어요.',
   svGharati:          '가라티 (신부 측)',
   svBaraati:          '바라티 (신랑 측)',
+    swLooking:          '그냥 둘러볼게요',
+    swPick:             '해당 측 페이지에서 참석 회신(RSVP)과 방문 안내를 확인하세요.',
   svRemindTitle:      '알림 받기',
   svRemindBody:       '네 가지 행사를 휴대폰 캘린더에 담으세요.',
   svApple:            '아이폰 캘린더',

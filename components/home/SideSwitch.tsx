@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import type { Audience } from '@/lib/audience'
+import { clearSide } from '@/lib/savedSide'
 
 export default function SideSwitch({ audience }: { audience: Audience | null }) {
   const { t } = useLang()
@@ -25,7 +26,7 @@ export default function SideSwitch({ audience }: { audience: Audience | null }) 
         {options.map((o) => {
           const on = audience === o.key
           return (
-            <Link key={o.href} href={o.href} aria-current={on ? 'page' : undefined}
+            <Link key={o.href} href={o.href} onClick={o.key === null ? clearSide : undefined} aria-current={on ? 'page' : undefined}
               className={`relative flex items-center justify-center min-h-[40px] md:min-h-[34px] rounded-full font-sans px-1 touch-manipulation whitespace-nowrap transition-colors ${on ? 'text-paper-light' : 'text-ink/70 hover:text-ink'}`}
               style={{ fontSize: '0.8rem' }}>
               {on && <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className="absolute inset-0 rounded-full bg-burgundy" />}

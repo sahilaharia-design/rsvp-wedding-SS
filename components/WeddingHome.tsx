@@ -21,6 +21,7 @@ import SaveDates from '@/components/home/SaveDates'
 import GameZone from '@/components/home/GameZone'
 import Curtain from '@/components/home/Curtain'
 import { useBackToClose } from '@/lib/useBackToClose'
+import { saveSide } from '@/lib/savedSide'
 
 // The story and the two forms load only when a guest opens them.
 const StoryPlayer = dynamic(() => import('@/components/story/StoryPlayer'), { ssr: false })
@@ -57,6 +58,8 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   // Which bonus game is open: an index into BONUS.
   const [bonus, setBonus] = useState<number | null>(null)
   const closeBonus = useCallback(() => setBonus(null), [])
+
+  useEffect(() => { if (audience) saveSide(audience) }, [audience])
 
   useEffect(() => {
     try { setPeeked(JSON.parse(localStorage.getItem(PEEKED_KEY) ?? '[]')) } catch { /* storage blocked */ }

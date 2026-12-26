@@ -349,6 +349,10 @@ select {
 .ss-burst { animation: ss-words-out 0.8s ease-in 3.2s forwards; }
 .ss-seen .ss-curtain { display: none; }
 @media (prefers-reduced-motion: reduce) { .ss-curtain, .ss-burst { display: none; } }
+/* On "/" it holds, closed, until the guest says whose they are. */
+.ss-curtain.ss-ask, .ss-ask .ss-drape, .ss-ask .ss-curtain-words { animation: none; }
+.ss-ask { cursor: default; }
+@media (prefers-reduced-motion: reduce) { html:not(.ss-seen) .ss-curtain.ss-ask { display: block; } }
 
 /* Gold light passing over the hashtag and the couple's photo. */
 @keyframes ss-shine { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }

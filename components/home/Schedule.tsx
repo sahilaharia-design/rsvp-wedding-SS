@@ -148,6 +148,20 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props)
           ))}
         </div>
 
+        {!audience && (
+          <div className="mt-8 rounded-3xl border border-gold/60 bg-paper-light px-4 py-4 text-center shadow-[0_10px_30px_rgba(58,15,34,0.10)] md:max-w-xl md:mx-auto">
+            <h3 className="font-serif text-ink leading-tight" style={{ fontSize: '1.45rem' }}>{t.svSideTitle}</h3>
+            <p className="font-sans text-stone leading-[1.5] mt-1" style={{ fontSize: '0.86rem' }}>{t.swPick}</p>
+            <div className="grid grid-cols-2 gap-2 mt-3">
+              {(['bride', 'groom'] as const).map((side) => (
+                <Link key={side} href={`${AUDIENCE_CONFIG[side].route}#schedule`} className={`${pill} bg-burgundy text-paper-light`} style={{ fontSize: '0.86rem' }}>
+                  {side === 'bride' ? t.swSakshi : t.swSahil}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Sahil's side stays at the hotel, so the printed itinerary meets them there. */}
         {audience === 'groom' && (
           <div className="mt-8 flex items-start gap-3.5 rounded-3xl border border-gold/60 bg-paper-light px-4 py-4 shadow-[0_10px_30px_rgba(58,15,34,0.10)] md:max-w-xl md:mx-auto">
