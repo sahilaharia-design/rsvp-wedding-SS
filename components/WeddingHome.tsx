@@ -20,6 +20,7 @@ import PhotoLove from '@/components/home/PhotoLove'
 import SaveDates from '@/components/home/SaveDates'
 import GameZone from '@/components/home/GameZone'
 import Curtain from '@/components/home/Curtain'
+import SidePicker from '@/components/home/SidePicker'
 import { useBackToClose } from '@/lib/useBackToClose'
 import { saveSide } from '@/lib/savedSide'
 
@@ -61,6 +62,11 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
 
   useEffect(() => { if (audience) saveSide(audience) }, [audience])
 
+  // On "/" an Outfits tap asks whose guest this is first; null when not asking.
+  const [wear, setWear] = useState<string | null>(null)
+  const closeWear = useCallback(() => setWear(null), [])
+  const askSide = audience ? undefined : (hash: string) => setWear(hash)
+
   useEffect(() => {
     try { setPeeked(JSON.parse(localStorage.getItem(PEEKED_KEY) ?? '[]')) } catch { /* storage blocked */ }
   }, [])
@@ -101,10 +107,11 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
   const closeStory = () => { if (startedMusic.current) music.pause(); setStory(false) }
 
   // The phone's back button closes whichever popup is up.
-  useBackToClose(story || game !== null || bonus !== null, () => {
+  useBackToClose(story || game !== null || bonus !== null || wear !== null, () => {
     if (story) closeStory()
     setGame(null)
     setBonus(null)
+    setWear(null)
   })
 
   const openPanel = useCallback((id: Panel) => {
@@ -136,9 +143,9 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
       <main className="pt-[108px] md:pt-[62px] pb-16">
         <PartyHero audience={audience} played={peeked} onPlay={playStory} onSkip={showTimings} onGame={setGame} />
         <SaveDates audience={audience} onOpen={openPanel} />
-        <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} />
+        <Schedule audience={audience} opened={opened} onOpen={(id) => unwrap([id])} onOpenAll={() => unwrap(EVENTS.map((e) => e.id))} onWear={askSide} />
         <Venues audience={audience} />
-        <Checklist audience={audience} onOpen={openPanel} />
+        <Checklist audience={audience} onOpen={openPanel} onWear={askSide} />
 
         {open['travel-details'] && <TravelDetailsSection />}
         {open['mehndi-rsvp'] && audience && <MehndiRSVPSection audience={audience} />}
@@ -154,8 +161,9 @@ export default function WeddingHome({ audience }: { audience: Audience | null })
           </p>
         </footer>
       </main>
-      <BottomTabBar audience={audience} />
-      <PlayNudge played={peeked} busy={game !== null || bonus !== null || story} quiet={open['mehndi-rsvp'] || open['travel-details']} onPlay={setGame} />
+      <BottomTabBar audience={audience} onWear={askSide} />
+      {wear !== null && <SidePicker hash={wear} onClose={closeWear} />}
+      <PlayNudge played={peeked} busy={game !== null || bonus !== null || story || wear !== null} quiet={open['mehndi-rsvp'] || open['travel-details']} onPlay={setGame} />
       {game !== null && <GameShow start={game} played={peeked} onDone={played} onClose={closeGame} onWatch={() => { closeGame(); playStory() }} onBonus={() => { closeGame(); setBonus(0) }} />}
       {bonus !== null && <BonusShow start={bonus} onClose={closeBonus} />}
       {story && <StoryPlayer audience={audience} onClose={closeStory} onDetails={showTimings} />}

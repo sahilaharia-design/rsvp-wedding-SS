@@ -24,9 +24,11 @@ interface Props {
   opened: EventId[]
   onOpen: (id: EventId) => void
   onOpenAll: () => void
+  // Set on "/": asks whose guest this is before showing outfits.
+  onWear?: (hash: string) => void
 }
 
-export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props) {
+export default function Schedule({ audience, opened, onOpen, onOpenAll, onWear }: Props) {
   const { t } = useLang()
   const text = useEventText()
   const games = useGameCopy()
@@ -120,7 +122,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props)
                           ))}
                         </div>
                         <div className="flex items-stretch gap-2 mt-3">
-                          <Link href={`${themesRoute}#${e.id}`} className={`${pill} flex-1 bg-burgundy text-paper-light`} style={{ fontSize: '0.8rem' }}>
+                          <Link href={`${themesRoute}#${e.id}`} onClick={onWear && ((ev) => { ev.preventDefault(); onWear(`#${e.id}`) })} className={`${pill} flex-1 bg-burgundy text-paper-light`} style={{ fontSize: '0.8rem' }}>
                             {t.dkWear}
                           </Link>
                           <button type="button" onClick={() => downloadCalendar(e.id)} aria-label={`${t.scAddCal}: ${x.name}`} title={t.scAddCal}

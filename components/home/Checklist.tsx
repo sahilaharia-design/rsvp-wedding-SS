@@ -33,7 +33,7 @@ function Inner({ icon, title, body }: { icon: keyof typeof ICONS; title: string;
   )
 }
 
-export default function Checklist({ audience, onOpen }: { audience: Audience | null; onOpen: (id: 'mehndi-rsvp' | 'travel-details') => void }) {
+export default function Checklist({ audience, onOpen, onWear }: { audience: Audience | null; onOpen: (id: 'mehndi-rsvp' | 'travel-details') => void; onWear?: (hash: string) => void }) {
   const { t } = useLang()
   const cfg = AUDIENCE_CONFIG[audience ?? 'bride']
 
@@ -62,7 +62,7 @@ export default function Checklist({ audience, onOpen }: { audience: Audience | n
           {audience === 'groom' && (
             <li><button type="button" onClick={() => onOpen('travel-details')} className={rowCls}><Inner icon="travel" title={t.mrTravelTitle} body={t.mrTravelBody} /></button></li>
           )}
-          <li><Link href={cfg.themesRoute} className={rowCls}><Inner icon="dress" title={t.navDress} body={t.mrDressBody} /></Link></li>
+          <li><Link href={cfg.themesRoute} onClick={onWear && ((ev) => { ev.preventDefault(); onWear('') })} className={rowCls}><Inner icon="dress" title={t.navDress} body={t.mrDressBody} /></Link></li>
           <li><button type="button" onClick={() => downloadCalendar()} className={rowCls}><Inner icon="calendar" title={t.ckCalTitle} body={t.ckCalBody} /></button></li>
           <li><Link href={cfg.makeupRoute} className={rowCls}><Inner icon="makeup" title={t.navMakeup} body={t.mrMakeupBody} /></Link></li>
           {audience && (

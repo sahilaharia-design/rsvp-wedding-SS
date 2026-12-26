@@ -40,7 +40,7 @@ interface Tab {
   anchorId?: string
 }
 
-export default function BottomTabBar({ audience }: { audience: Audience | null }) {
+export default function BottomTabBar({ audience, onWear }: { audience: Audience | null; onWear?: (hash: string) => void }) {
   const { t } = useLang()
   const pathname = usePathname()
   const config = AUDIENCE_CONFIG[audience ?? 'bride']
@@ -76,6 +76,7 @@ export default function BottomTabBar({ audience }: { audience: Audience | null }
 
   const onTabClick = useCallback(
     (tab: Tab) => (e: React.MouseEvent) => {
+      if (tab.icon === 'dress' && onWear) { e.preventDefault(); onWear(''); return }
       if (pathname !== home) return
       if (tab.href === home) {
         e.preventDefault()
@@ -87,7 +88,7 @@ export default function BottomTabBar({ audience }: { audience: Audience | null }
       if (tab.anchorId === 'mehndi-rsvp') window.dispatchEvent(new CustomEvent('ss-open', { detail: '#mehndi-rsvp' }))
       else document.getElementById(tab.anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     },
-    [pathname, home]
+    [pathname, home, onWear]
   )
 
   return (
