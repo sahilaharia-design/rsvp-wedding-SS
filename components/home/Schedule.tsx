@@ -147,6 +147,18 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll }: Props)
             </div>
           ))}
         </div>
+
+        {/* Sahil's side stays at the hotel, so the printed itinerary meets them there. */}
+        {audience === 'groom' && (
+          <div className="mt-8 flex items-start gap-3.5 rounded-3xl border border-gold/60 bg-paper-light px-4 py-4 shadow-[0_10px_30px_rgba(58,15,34,0.10)] md:max-w-xl md:mx-auto">
+            <span aria-hidden="true" className="sticker-bob flex-shrink-0" style={{ fontSize: '2.2rem' }}>&#127873;</span>
+            <div className="min-w-0">
+              <p className="font-sans font-medium uppercase text-burgundy" style={{ fontSize: '0.7rem', letterSpacing: '0.14em' }}>{t.kitWhen}</p>
+              <h3 className="font-serif text-ink leading-tight mt-1 text-balance" style={{ fontSize: '1.45rem' }}>{t.kitTitle}</h3>
+              <p className="font-sans text-stone leading-[1.5] mt-1.5" style={{ fontSize: '0.86rem' }}>{t.kitBody}</p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

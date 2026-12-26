@@ -14,6 +14,7 @@ export const faqKo: FaqCategory[] = [
       { id: 'event-dates-groom', audience: 'groom', question: '행사 날짜가 어떻게 되나요?', answer: '2027년 1월 20일(수)부터 22일(금)까지 델리 피탐푸라에서 진행됩니다. 주요 행사는 20일과 21일이며, 22일은 별도 행사가 아닌 체크아웃 날입니다. 저희의 초대와 축제는 전날이 아닌 20일부터 시작합니다.' },
       { id: 'wedding-date-groom', audience: 'groom', question: '결혼식은 언제인가요?', answer: '결혼 예식은 2027년 1월 21일(목)입니다. 하루 전인 1월 20일(수)부터 다른 결혼 행사들이 시작됩니다.' },
       { id: 'schedule', question: '행사 일정이 어떻게 되나요?', answer: '네 번의 축하 행사가 있습니다. 1월 20일(수): 메헨디 오전 11시 – 오후 2시, 약혼식 & 칵테일 오후 5:30 – 11:30. 1월 21일(목): 할디 오전 10:30 – 오후 2:30, 결혼식(바라트 오후 7시). 각 행사의 이야기는 테마와 의상 안내 페이지에서 볼 수 있습니다.', link: 'themes' },
+      { id: 'printed-itinerary', audience: 'groom', question: '상세 일정표를 받을 수 있나요?', answer: '네. 1월 20일(수)에 도착해서 체크인하실 때, 인쇄된 상세 일정표와 결혼 기념품을 함께 드립니다.' },
       { id: 'hashtag', question: '#SakshiKoMilaKinara는 무엇인가요?', answer: '저희 결혼식 해시태그입니다. 행사 사진을 공유하실 때 사용해 주세요.' },
     ],
   },

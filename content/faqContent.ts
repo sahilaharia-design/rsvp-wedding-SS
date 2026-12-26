@@ -72,6 +72,12 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           link: 'themes',
         },
         {
+          id: 'printed-itinerary',
+          audience: 'groom',
+          question: 'Will there be a detailed itinerary?',
+          answer: 'Yes. When you arrive and check in on Wednesday 20 January, we’ll hand you a printed, detailed itinerary, along with a keepsake from the wedding.',
+        },
+        {
           id: 'hashtag',
           question: 'What’s #SakshiKoMilaKinara?',
           answer: 'Our wedding hashtag — feel free to use it if you’re sharing photos from the celebrations.',
@@ -427,6 +433,12 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           link: 'themes',
         },
         {
+          id: 'printed-itinerary',
+          audience: 'groom',
+          question: 'क्या विस्तृत कार्यक्रम मिलेगा?',
+          answer: 'हाँ। बुधवार 20 जनवरी को पहुँचकर चेक-इन करते समय हम आपको छपा हुआ विस्तृत कार्यक्रम और शादी की एक यादगार भेंट देंगे।',
+        },
+        {
           id: 'hashtag',
           question: '#SakshiKoMilaKinara क्या है?',
           answer: 'हमारा शादी का हैशटैग — उत्सव की तस्वीरें साझा करते समय बेझिझक इसका उपयोग करें।',
@@ -780,6 +792,12 @@ export const faqContent: Record<Lang, FaqCategory[]> = {
           question: 'કાર્યક્રમોનું શેડ્યૂલ શું છે?',
           answer: 'ચાર ઉત્સવ. બુધવાર 20 જાન્યુઆરી: મહેંદી, સવારે 11 – બપોરે 2, અને સગાઈ અને કોકટેલ, સાંજે 5:30 – રાત્રે 11:30. ગુરુવાર 21 જાન્યુઆરી: હલ્દી, સવારે 10:30 – બપોરે 2:30, અને લગ્ન, બારાત સાંજે 7 વાગ્યે. દરેક ઉત્સવની પૂરી વાત ‘થીમ અને શું પહેરવું’ પેજ પર છે.',
           link: 'themes',
+        },
+        {
+          id: 'printed-itinerary',
+          audience: 'groom',
+          question: 'શું વિગતવાર કાર્યક્રમ મળશે?',
+          answer: 'હા. બુધવાર 20 જાન્યુઆરીએ આવીને ચેક-ઇન કરો ત્યારે અમે તમને છાપેલો વિગતવાર કાર્યક્રમ અને લગ્નની એક યાદગીરી ભેટ આપીશું.',
         },
         {
           id: 'hashtag',
