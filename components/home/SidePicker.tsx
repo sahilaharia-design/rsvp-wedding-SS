@@ -1,15 +1,17 @@
 'use client'
 
-// Outfits differ by side, and "/" has none: ask whose guest this is, then go
-// to that side's outfits.
+// Outfits and makeup live on each side's own pages, and "/" has none: ask whose
+// guest this is, then go to that side's page.
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { saveSide } from '@/lib/savedSide'
 
-// `hash` is the celebration asked about ("#haldi"), or '' for all of them.
-export default function SidePicker({ hash, onClose }: { hash: string; onClose: () => void }) {
+// `hash` is the celebration asked about ("#romance"), or '' for the whole page.
+export interface SideAsk { page: 'themes' | 'makeup'; hash: string }
+
+export default function SidePicker({ page, hash, onClose }: SideAsk & { onClose: () => void }) {
   const { t } = useLang()
   useEffect(() => {
     const was = document.body.style.overflow
@@ -32,11 +34,11 @@ export default function SidePicker({ hash, onClose }: { hash: string; onClose: (
       <button type="button" aria-label={t.plClose} onClick={onClose} className="absolute inset-0 bg-ink/60" />
       <div className="relative w-full max-w-md rounded-t-3xl md:rounded-3xl bg-paper-light px-5 pt-5 text-center shadow-2xl"
         style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
-        <p className="font-sans font-medium uppercase text-burgundy" style={{ fontSize: '0.72rem', letterSpacing: '0.14em' }}>{t.navDress}</p>
+        <p className="font-sans font-medium uppercase text-burgundy" style={{ fontSize: '0.72rem', letterSpacing: '0.14em' }}>{page === 'makeup' ? t.navMakeup : t.navDress}</p>
         <h2 className="font-serif text-ink leading-tight mt-1" style={{ fontSize: '1.6rem' }}>{t.svSideTitle}</h2>
         <div className="grid grid-cols-2 gap-2 mt-4">
           {(['bride', 'groom'] as const).map((side) => (
-            <Link key={side} replace href={`${AUDIENCE_CONFIG[side].themesRoute}${hash}`} onClick={() => choose(side)}
+            <Link key={side} replace href={`${AUDIENCE_CONFIG[side][page === 'makeup' ? 'makeupRoute' : 'themesRoute']}${hash}`} onClick={() => choose(side)}
               className="min-h-[60px] rounded-2xl bg-burgundy text-paper-light flex flex-col items-center justify-center leading-tight px-2 active:scale-95 transition-transform">
               <span className="font-sans font-bold" style={{ fontSize: '0.95rem' }}>{side === 'bride' ? t.swSakshi : t.swSahil}</span>
               <span className="font-sans opacity-80" style={{ fontSize: '0.72rem' }}>{side === 'bride' ? t.svGharati : t.svBaraati}</span>
