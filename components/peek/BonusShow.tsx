@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '@/contexts/Language'
 import { BONUS, useBonusText } from '@/components/peek/bonus'
+import { buzz, spark } from '@/lib/haptic'
 
 export default function BonusShow({ start, onClose }: { start: number; onClose: () => void }) {
   const { t } = useLang()
@@ -26,7 +27,7 @@ export default function BonusShow({ start, onClose }: { start: number; onClose: 
   }, [onClose])
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={names[id]} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
+    <div role="dialog" aria-modal="true" aria-label={names[id]} onPointerDownCapture={spark} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
       <div className="relative w-full max-w-[440px] h-full flex flex-col" style={{ overflow: 'clip', background: 'linear-gradient(165deg,#3d0626,#a20d55 62%,#ff5a36)' }}>
         <div aria-hidden="true" className="sunburst" />
         <div className="relative flex items-center justify-between gap-3 px-4 pt-3">
@@ -40,7 +41,7 @@ export default function BonusShow({ start, onClose }: { start: number; onClose: 
           </div>
         </div>
         <div className="relative px-4 pt-2" style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
-          <button type="button" onClick={() => setIndex(next)} className="w-full min-h-[50px] font-sans font-medium text-white underline underline-offset-4" style={{ fontSize: '0.9rem' }}>
+          <button type="button" onClick={() => { buzz('tap'); setIndex(next) }} className="w-full min-h-[50px] font-sans font-medium text-white underline underline-offset-4" style={{ fontSize: '0.9rem' }}>
             {t.pkNext}: {names[BONUS[next].id]} &rarr;
           </button>
         </div>

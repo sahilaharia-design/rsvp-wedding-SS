@@ -13,6 +13,7 @@ import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { PALETTE_HEX } from '@/lib/palette'
 import { downloadCalendar } from '@/lib/calendar'
+import { buzz } from '@/lib/haptic'
 import { DAY_DATES, EVENTS, VENUES, type EventId } from '@/lib/events'
 import { useEventText } from '@/components/home/useEventText'
 import HeartBurst from '@/components/home/HeartBurst'
@@ -51,7 +52,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll, onWear }
         <div className="flex items-center justify-between gap-3 mt-1 mb-5">
           <p className="font-sans text-stone" style={{ fontSize: '0.9rem' }} aria-live="polite">{t.rvCount.replace('{n}', String(opened.length))}</p>
           {opened.length < EVENTS.length && (
-            <button type="button" onClick={() => { onOpenAll(); celebrate('party') }} className="min-h-[40px] rounded-full bg-burgundy text-paper-light font-sans px-4" style={{ fontSize: '0.82rem' }}>{t.rvAll}</button>
+            <button type="button" onClick={() => { buzz('win'); onOpenAll(); celebrate('party') }} className="min-h-[40px] rounded-full bg-burgundy text-paper-light font-sans px-4" style={{ fontSize: '0.82rem' }}>{t.rvAll}</button>
           )}
         </div>
 
@@ -73,7 +74,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll, onWear }
                       initial={{ opacity: 0, y: 40, rotate: i % 2 ? 3 : -3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                       viewport={{ once: true, margin: '-40px' }} transition={{ type: 'spring', stiffness: 170, damping: 16 }}>
                       {!isOpen ? (
-                        <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={() => { onOpen(e.id); celebrate(e.id) }}
+                        <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={() => { buzz('good'); onOpen(e.id); celebrate(e.id) }}
                           aria-label={`${x.name}. ${t.rvTap}`}
                           className="relative block w-full h-56 rounded-3xl overflow-hidden text-white shadow-[0_14px_34px_rgba(58,15,34,0.28)]">
                           <Image src={`/artwork/${x.chapter.art}`} alt="" fill sizes="(min-width: 768px) 500px, 100vw" className="object-cover ken-burns" />
@@ -131,7 +132,7 @@ export default function Schedule({ audience, opened, onOpen, onOpenAll, onWear }
                               <rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
                             </svg>
                           </button>
-                          <button type="button" onClick={() => setTaps((s) => ({ ...s, [e.id]: (s[e.id] ?? 0) + 1 }))}
+                          <button type="button" onClick={() => { buzz('tap'); setTaps((s) => ({ ...s, [e.id]: (s[e.id] ?? 0) + 1 })) }}
                             aria-label={`${t.dkCantWait}: ${x.name}`} title={t.dkCantWait}
                             className={`${pill} relative min-w-11 px-3 border border-thread-border text-burgundy hover:border-burgundy`}>
                             <span aria-hidden="true" style={{ color: taps[e.id] ? '#ED237A' : undefined }}>&#9829;</span>

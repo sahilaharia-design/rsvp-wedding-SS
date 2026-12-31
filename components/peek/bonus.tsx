@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLang } from '@/contexts/Language'
 import Party from '@/components/fx/Party'
 import { saveBest, useBest, type BonusId } from '@/lib/best'
+import { buzz } from '@/lib/haptic'
 
 const pill = 'min-h-[48px] rounded-full bg-white text-burgundy font-sans font-bold px-7 shadow-xl touch-manipulation'
 const status = 'font-sans font-semibold text-white min-h-[26px] mt-3'
@@ -26,6 +27,7 @@ export function JootaChupai() {
   useEffect(() => clear, [])
 
   const start = () => {
+    buzz('tap')
     clear()
     setPicked(null)
     setShoe(Math.floor(Math.random() * 3))
@@ -37,6 +39,7 @@ export function JootaChupai() {
       timers.current.push(setTimeout(() => {
         const a = Math.floor(Math.random() * 3)
         const b = (a + 1 + Math.floor(Math.random() * 2)) % 3
+        buzz('tap')
         setSlots((s) => { const n = [...s]; [n[a], n[b]] = [n[b], n[a]]; return n })
       }, 1200 + i * speed))
     }
@@ -46,6 +49,7 @@ export function JootaChupai() {
   const pick = (cover: number) => {
     if (phase !== 'pick') return
     setPicked(cover)
+    buzz(cover === shoe ? 'win' : 'miss')
     if (cover === shoe) {
       const next = streak + 1
       setStreak(next)
@@ -115,10 +119,11 @@ export function MarigoldCatch() {
     if (running || !played) return
     setDrops([])
     saveBest('catch', score, 'high')
+    if (score > 0) buzz('win')
   }, [running, played, score])
 
   const remove = useCallback((id: number) => setDrops((d) => d.filter((x) => x.id !== id)), [])
-  const start = () => { setScore(0); setDrops([]); setLeft(ROUND); setPlayed(true) }
+  const start = () => { buzz('tap'); setScore(0); setDrops([]); setLeft(ROUND); setPlayed(true) }
 
   return (
     <div className="flex flex-col items-center w-full">
@@ -129,7 +134,7 @@ export function MarigoldCatch() {
         </div>
         {drops.map((d) => (
           <button key={d.id} type="button" tabIndex={-1} aria-label={d.laddoo ? '+3' : '+1'}
-            onPointerDown={() => { setScore((s) => s + (d.laddoo ? 3 : 1)); remove(d.id) }} onAnimationEnd={() => remove(d.id)}
+            onPointerDown={() => { buzz(d.laddoo ? 'good' : 'tap'); setScore((s) => s + (d.laddoo ? 3 : 1)); remove(d.id) }} onAnimationEnd={() => remove(d.id)}
             className="gz-fall absolute w-14 h-14 flex items-center justify-center touch-none leading-none"
             style={{ left: `${d.x}%`, animationDuration: `${d.seconds}s`, fontSize: d.laddoo ? '2.4rem' : '2.6rem' }}>
             {d.laddoo ? <span className="w-10 h-10 rounded-full shadow-lg" style={{ background: 'radial-gradient(circle at 35% 30%,#ffd86b,#e8890c)' }} /> : '\u{1F3F5}️'}
@@ -173,22 +178,24 @@ export function JodiMatch() {
   const tap = (i: number) => {
     if (open.includes(i) || matched.includes(cards[i])) return
     // A third tap turns the unmatched pair back without waiting.
-    if (open.length === 2) { clearTimeout(flipBack.current); setOpen([i]); return }
+    if (open.length === 2) { buzz('tap'); clearTimeout(flipBack.current); setOpen([i]); return }
     const next = [...open, i]
     setOpen(next)
-    if (next.length < 2) return
+    if (next.length < 2) { buzz('tap'); return }
     const tries = moves + 1
     setMoves(tries)
     if (cards[next[0]] === cards[next[1]]) {
       const found = [...matched, cards[i]]
       setMatched(found)
       setOpen([])
+      buzz(found.length === FACES.length ? 'win' : 'good')
       if (found.length === FACES.length) saveBest('jodi', tries, 'low')
     } else {
+      buzz('miss')
       flipBack.current = setTimeout(() => setOpen([]), 800)
     }
   }
-  const again = () => { clearTimeout(flipBack.current); setCards(deal()); setOpen([]); setMatched([]); setMoves(0) }
+  const again = () => { buzz('tap'); clearTimeout(flipBack.current); setCards(deal()); setOpen([]); setMatched([]); setMoves(0) }
 
   return (
     <div className="flex flex-col items-center w-full">

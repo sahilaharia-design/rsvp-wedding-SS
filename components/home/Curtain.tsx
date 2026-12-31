@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { useLang } from '@/contexts/Language'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { saveSide } from '@/lib/savedSide'
+import { buzz } from '@/lib/haptic'
 import Party from '@/components/fx/Party'
 import Toran from '@/components/fx/Toran'
 
@@ -67,7 +68,7 @@ export default function Curtain({ audience }: { audience: Audience | null }) {
     return () => pending.current.forEach(clearTimeout)
   }, [done, ask, finishIn, skip])
 
-  const choose = (side: Audience) => { parting = true; saveSide(side); remember() }
+  const choose = (side: Audience) => { buzz('good'); parting = true; saveSide(side); remember() }
   const justLooking = () => { parting = true; setAsk(false) }
 
   if (done) return null

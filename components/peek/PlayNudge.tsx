@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLang } from '@/contexts/Language'
 import { EVENTS, type EventId } from '@/lib/events'
+import { buzz } from '@/lib/haptic'
 
 const OFF_KEY = 'ss-nudge-off'
 
@@ -73,7 +74,7 @@ export default function PlayNudge({ played, busy, quiet, onPlay }: Props) {
               <p className="font-serif italic leading-tight" style={{ fontSize: '1.05rem' }}>{t.pkNudgeTitle}</p>
               <p className="font-sans leading-snug opacity-90" style={{ fontSize: '0.74rem' }}>{left === EVENTS.length ? t.pkNudgeBody : t.pkNudgeLeft.replace('{n}', String(left))}</p>
             </div>
-            <button type="button" onClick={() => onPlay(nextIndex)} className="soft-pulse shrink-0 rounded-full bg-[#FFD97A] text-burgundy font-sans font-bold px-4 min-h-[44px] touch-manipulation" style={{ fontSize: '0.86rem' }}>
+            <button type="button" onClick={() => { buzz('tap'); onPlay(nextIndex) }} className="soft-pulse shrink-0 rounded-full bg-[#FFD97A] text-burgundy font-sans font-bold px-4 min-h-[44px] touch-manipulation" style={{ fontSize: '0.86rem' }}>
               {t.pkPlay} &rarr;
             </button>
             <button type="button" onClick={dismiss} aria-label={t.pkNudgeClose} className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[#FFF3E0]/80 hover:bg-white/10" style={{ fontSize: '1.2rem' }}>

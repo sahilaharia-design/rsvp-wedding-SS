@@ -12,6 +12,7 @@ import { useEventText } from '@/components/home/useEventText'
 import Party from '@/components/fx/Party'
 import { useGameCopy } from '@/components/peek/copy'
 import { useSide } from '@/lib/side'
+import { buzz, spark } from '@/lib/haptic'
 import { AUDIENCE_CONFIG, type Audience } from '@/lib/audience'
 import { DanceFloor, HaldiCards, HennaHunt, NightLamps } from '@/components/peek/games'
 
@@ -53,6 +54,9 @@ export default function GameShow({ start, played, onDone, onClose, onWatch, onBo
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  const atPass = index === PASS
+  useEffect(() => { if (atPass) buzz('win') }, [atPass])
+
   const event = EVENTS[index]
   const x = event ? text(event) : null
   const Game = event ? GAMES[event.id] : null
@@ -74,7 +78,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch, onBo
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={x ? `${x.title}, ${copy[event.id].event}` : passName} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
+    <div role="dialog" aria-modal="true" aria-label={x ? `${x.title}, ${copy[event.id].event}` : passName} onPointerDownCapture={spark} className="fixed inset-0 z-[100] flex justify-center bg-[#14070f] text-white text-center">
       <div className="relative w-full max-w-[440px] h-full flex flex-col" style={{ overflow: 'clip', background: event ? LOOK[event.id].background : PASS_BG }}>
         <div aria-hidden="true" className="sunburst" />
         <Party key={index} theme={event?.id ?? 'party'} rain={event ? 4 : 9} cannons={!event} />
@@ -105,12 +109,12 @@ export default function GameShow({ start, played, onDone, onClose, onWatch, onBo
             </div>
             <div className="relative px-4 pt-2 pb-4">
               {done ? (
-                <motion.button key="go" initial={{ scale: 0.7 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} type="button" onClick={() => setIndex(nextIndex)}
+                <motion.button key="go" initial={{ scale: 0.7 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} type="button" onClick={() => { buzz('tap'); setIndex(nextIndex) }}
                   className="play-pulse w-full min-h-[52px] rounded-full bg-white text-burgundy font-sans font-bold px-4" style={{ fontSize: '1rem' }}>
                   {nextIndex === PASS ? `🎟 ${t.pkGetPass.replace('{pass}', passName)}` : `${t.pkNext}: ${text(EVENTS[nextIndex]).title} · ${copy[EVENTS[nextIndex].id].event} →`}
                 </motion.button>
               ) : (
-                <button type="button" onClick={() => setIndex(index === PASS - 1 ? PASS : index + 1)} className="w-full min-h-[52px] font-sans font-medium text-white underline underline-offset-4" style={{ fontSize: '0.9rem' }}>
+                <button type="button" onClick={() => { buzz('tap'); setIndex(index === PASS - 1 ? PASS : index + 1) }} className="w-full min-h-[52px] font-sans font-medium text-white underline underline-offset-4" style={{ fontSize: '0.9rem' }}>
                   {t.pkSkip} &rarr;
                 </button>
               )}
@@ -129,7 +133,7 @@ export default function GameShow({ start, played, onDone, onClose, onWatch, onBo
                   <p className="font-sans font-bold" style={{ fontSize: '0.82rem' }}>{t.svSideTitle}</p>
                   <div className="grid grid-cols-2 gap-2 mt-1.5">
                     {(['bride', 'groom'] as const).map((s) => (
-                      <button key={s} type="button" aria-pressed={picked === s} onClick={() => setPicked(s)}
+                      <button key={s} type="button" aria-pressed={picked === s} onClick={() => { buzz('tap'); setPicked(s) }}
                         className={`min-h-[44px] rounded-full border-2 border-burgundy font-sans font-bold px-2 ${picked === s ? 'bg-burgundy text-white' : ''}`} style={{ fontSize: '0.8rem' }}>
                         {s === 'bride' ? t.swSakshi : t.swSahil}
                       </button>

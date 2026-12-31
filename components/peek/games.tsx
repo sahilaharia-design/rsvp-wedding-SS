@@ -8,6 +8,7 @@ import { useLang } from '@/contexts/Language'
 import { BEAT_SECONDS, useMusic } from '@/contexts/Music'
 import Party from '@/components/fx/Party'
 import { useSide } from '@/lib/side'
+import { buzz } from '@/lib/haptic'
 
 interface GameProps { onDone: () => void }
 
@@ -35,7 +36,8 @@ export function HennaHunt({ onDone }: GameProps) {
     const y = ((e.clientY - box.top) / box.height) * 200 - 100
     const away = Math.hypot(x - sx, y - sy)
     // e.detail is 0 when pressed from a keyboard: reveal it for them.
-    if (e.detail === 0 || away < 14) { setFound(true); setHint(t.pkFound); onDone(); return }
+    if (e.detail === 0 || away < 14) { buzz('win'); setFound(true); setHint(t.pkFound); onDone(); return }
+    buzz(away < 34 ? 'near' : away < 66 ? 'warm' : 'tap')
     setMisses((m) => m + 1)
     setHint(away < 34 ? t.pkClose : away < 66 ? t.pkWarm : t.pkCold)
   }
@@ -109,10 +111,13 @@ export function DanceFloor({ onDone }: GameProps) {
   const toggle = (i: number) => {
     const next = lit.map((v, j) => (j === i ? !v : v))
     setLit(next)
+    buzz(next[i] && next.filter(Boolean).length === 8 ? 'win' : 'tap')
     if (next.filter(Boolean).length >= 8) onDone()
   }
   const drop = () => {
-    if (live) { pause(); setDancing(false); stop.current = () => {}; return }
+    if (live) { buzz('tap'); pause(); setDancing(false); stop.current = () => {}; return }
+    // Eight beats in the hand as the music drops.
+    buzz(Array.from({ length: 8 }, () => [60, Math.round(BEAT_SECONDS * 1000) - 60]).flat())
     if (!playing) stop.current = pause
     seek(0); play(); setDancing(true); onDone()
   }
@@ -144,6 +149,7 @@ export function HaldiCards({ onDone }: GameProps) {
   const missions = [t.pkM1, t.pkM2, t.pkM3, t.pkM4, t.pkM5, t.pkM6]
   const [drawn, setDrawn] = useState<{ i: number; n: number } | null>(null)
   const draw = () => {
+    buzz('flip')
     setDrawn((d) => {
       let i = Math.floor(Math.random() * missions.length)
       if (d && i === d.i) i = (i + 1) % missions.length
@@ -188,6 +194,8 @@ export function NightLamps({ onDone }: GameProps) {
     if (lit.includes(i)) return
     const next = [...lit, i]
     setLit(next)
+    // Each lamp lands a little heavier than the last.
+    buzz(next.length === 7 ? 'win' : [10 + next.length * 7])
     if (next.length === 7) onDone()
   }
 

@@ -5,6 +5,7 @@
 import { useLang } from '@/contexts/Language'
 import { BONUS, useBonusText } from '@/components/peek/bonus'
 import { useBest, type BonusId } from '@/lib/best'
+import { buzz } from '@/lib/haptic'
 
 function Best({ id }: { id: BonusId }) {
   const { t } = useLang()
@@ -23,7 +24,7 @@ export default function GameZone({ onPlay }: { onPlay: (index: number) => void }
         <ul className="grid grid-cols-3 gap-2.5">
           {BONUS.map((b, i) => (
             <li key={b.id} className="flex">
-              <button type="button" onClick={() => onPlay(i)}
+              <button type="button" onClick={() => { buzz('tap'); onPlay(i) }}
                 className="w-full flex flex-col items-center rounded-3xl border-2 border-[#FFD97A] bg-white/10 px-1.5 pt-4 pb-2.5 touch-manipulation transition-transform active:scale-95">
                 <span aria-hidden="true" className="leading-none" style={{ fontSize: '2.4rem' }}>{b.icon}</span>
                 <span className="font-serif leading-tight mt-2 text-balance" style={{ fontSize: '1.02rem' }}>{names[b.id]}</span>

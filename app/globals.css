@@ -384,3 +384,15 @@ html[lang='ko'] .font-serif { font-family: var(--font-cormorant), 'Gowun Batang'
 html[lang='ko'] .font-sans { font-family: var(--font-inter), 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
 html[lang='ko'] .italic { font-style: normal; }
 html[lang='ko'] :not(.font-display) { letter-spacing: normal !important; }
+
+/* ── Tap spark: a ring and eight sparks under the finger (lib/haptic.ts) ── */
+.tap-spark { position: fixed; z-index: 120; width: 0; height: 0; pointer-events: none; }
+.tap-spark::before, .tap-spark::after { content: ''; position: absolute; border-radius: 9999px; }
+.tap-spark::before { left: -22px; top: -22px; width: 44px; height: 44px; border: 3px solid #FFD97A; animation: tap-ring 0.45s ease-out both; }
+.tap-spark::after {
+  left: -3px; top: -3px; width: 6px; height: 6px; background: #fff;
+  box-shadow: 0 -14px #FFD84D, 10px -10px #ff5fa2, 14px 0 #4fe39a, 10px 10px #c79bff, 0 14px #FFD84D, -10px 10px #ff5fa2, -14px 0 #35b8ff, -10px -10px #ff8a1f;
+  animation: tap-burst 0.5s ease-out both;
+}
+@keyframes tap-ring { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes tap-burst { from { transform: scale(0.4); opacity: 1; } 60% { opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
